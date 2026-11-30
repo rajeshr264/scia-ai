@@ -27,10 +27,10 @@ jobs:
       # A throwaway value for the tests. Not a real secret.
       SCIA_TOKEN_SECRET: ci-only-not-a-secret-0000000000000000000000000000000000
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v10.4.0
       - name: Install the locked packages
         run: uv sync --locked
       - name: Build the synthetic patient database
