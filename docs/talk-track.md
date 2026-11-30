@@ -26,7 +26,7 @@ The clinical harness is the example. The claim is about any AI system an enterpr
 
 1. Build the database and start the web app (see [the live walkthrough](#the-live-walkthrough-five-use-cases), step 0).
 2. Log in once to check it answers. A login lasts 15 minutes, and a reload logs you out, so log in again just before you go on.
-3. Open the demo pictures in a second tab.
+3. Open the demo pictures in a second tab. They are not kept in this repo. Build them again from the eval runs before the talk.
 4. Open a terminal in the repo for use case 5.
 
 ## The 5-minute track
