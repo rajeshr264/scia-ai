@@ -2,11 +2,12 @@
 
 If AI is going to automate the numerous Business Processes inside any company, then it will handle sensitive data: customer records, finances, contracts, health records etc. All of these are subject to some form of compliance regulation. 
 
+**SCIA** (pronounced "SKEE-yah", /ˈskiːjɑː/) is the Secure Clinical Information Assistant: a clinical harness where hospital staff ask questions about one patient's record in plain English. A harness is the software around an AI model. It decides what the model can see and do, and what the user sees, the way Claude Code does for developers.
+
 SCIA takes one example, a hospital, and asks the question every regulated organization must answer before it goes live:
 
 > **An AI agent on sensitive data, built in-house or bought from a vendor, behaved well in every test. What else does it take to confirm it is safe?**
 
-**SCIA** (pronounced "SKEE-yah", /ˈskiːjɑː/) is the Secure Clinical Information Assistant: a clinical harness where hospital staff ask questions about one patient's record in plain English. A harness is the software around an AI model. It decides what the model can see and do, and what the user sees, the way Claude Code does for developers.
 
 > **This is a demo, with measurements.** Every patient, name, social security number and address in it are made up (synthetic data). Do not use it with real patient data or in a real clinic.
 
