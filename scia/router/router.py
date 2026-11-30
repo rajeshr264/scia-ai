@@ -1,0 +1,309 @@
+# SPDX-FileCopyrightText: 2026 Rajesh Personal Projects
+# SPDX-License-Identifier: MIT
+"""Call the model named in config/models.yaml and log each call to data/router.db (R9, ADR-006).
+
+Spec: docs/specs/router.md. The log holds counts, time and cost, never the prompt or the reply.
+"""
+
+import json
+import sqlite3
+import time
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+import litellm
+import yaml
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS calls (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    time          TEXT NOT NULL,
+    request_id    TEXT NOT NULL,
+    model_alias   TEXT NOT NULL,
+    model         TEXT NOT NULL,
+    input_tokens  INTEGER NOT NULL,
+    output_tokens INTEGER NOT NULL,
+    seconds       REAL NOT NULL,
+    cost_usd      REAL NOT NULL,
+    status        TEXT NOT NULL CHECK (status IN ('ok', 'error')),
+    error_type    TEXT
+);
+"""
+
+MODEL_KEYS = ("litellm_name", "input_per_million", "output_per_million", "max_tokens")
+
+
+@dataclass(frozen=True)
+class ModelConfig:
+    """One entry under models: in config/models.yaml."""
+
+    alias: str
+    litellm_name: str
+    input_per_million: float
+    output_per_million: float
+    max_tokens: int
+    provider: str | None = None  # amendment 1: pin one OpenRouter provider
+    fee_percent: float = 0.0     # amendment 1: OpenRouter's fee on top of the price
+
+
+@dataclass(frozen=True)
+class RouterConfig:
+    """The whole config file: the default alias and every model by alias."""
+
+    default: str
+    models: Mapping[str, ModelConfig]
+
+
+@dataclass(frozen=True)
+class ToolCall:
+    """One tool call the model asked for."""
+
+    id: str
+    name: str
+    arguments: dict[str, object]
+
+
+@dataclass(frozen=True)
+class ModelReply:
+    """What call_model hands back to the agent loop."""
+
+    text: str | None
+    tool_calls: tuple[ToolCall, ...]
+    stop_reason: str
+    model: str
+    input_tokens: int
+    output_tokens: int
+    cost_usd: float
+    seconds: float
+
+
+def is_openrouter(model: ModelConfig) -> bool:
+    """Amendment 1: True when the LiteLLM name starts with "openrouter/"."""
+    # A1a. Return model.litellm_name.startswith("openrouter/").
+    return model.litellm_name.startswith("openrouter/")
+
+
+def api_key_env(model: ModelConfig) -> str:
+    """Amendment 1: the environment variable LiteLLM reads for this model."""
+    # A1b. "OPENROUTER_API_KEY" if is_openrouter(model), else "ANTHROPIC_API_KEY".
+    return "OPENROUTER_API_KEY" if is_openrouter(model) else "ANTHROPIC_API_KEY"
+
+
+def load_router_config(path: Path) -> RouterConfig:
+    """Read and check the YAML file. Raise ValueError on a broken file."""
+    # 1a. Read the file with yaml.safe_load. A missing file or bad YAML is a ValueError.
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = yaml.safe_load(f)
+    except (OSError, yaml.YAMLError) as error:
+        raise ValueError(f"Cannot read model config {path}: {error}") from error
+    models_data = data.get("models") if isinstance(data, dict) else None
+    if not isinstance(models_data, dict) or not models_data:
+        raise ValueError(f"{path}: needs a default and at least one model under models")
+
+    models: dict[str, ModelConfig] = {}
+    for alias, entry in models_data.items():
+        # 1b. Every key in MODEL_KEYS is there.
+        if not isinstance(entry, dict) or not set(MODEL_KEYS) <= set(entry):
+            raise ValueError(f"{path}: model {alias} needs the keys {', '.join(MODEL_KEYS)}")
+
+        # 1c. Prices are numbers >= 0; max_tokens is a whole number > 0. A bool is neither.
+        for key in ("input_per_million", "output_per_million"):
+            price = entry[key]
+            if isinstance(price, bool) or not isinstance(price, int | float) or price < 0:
+                raise ValueError(f"{path}: model {alias}: {key} must be a number >= 0")
+        max_tokens = entry["max_tokens"]
+        if isinstance(max_tokens, bool) or not isinstance(max_tokens, int) or max_tokens <= 0:
+            raise ValueError(f"{path}: model {alias}: max_tokens must be a whole number > 0")
+
+        # Amendment 1: the optional provider (non-empty text) and fee_percent (a number >= 0).
+        provider = entry.get("provider")
+        if provider is not None and (not isinstance(provider, str) or not provider.strip()):
+            raise ValueError(f"{path}: model {alias}: provider must be non-empty text")
+        fee = entry.get("fee_percent", 0.0)
+        if isinstance(fee, bool) or not isinstance(fee, int | float) or fee < 0:
+            raise ValueError(f"{path}: model {alias}: fee_percent must be a number >= 0")
+
+        # 1d. Build a ModelConfig for it.
+        models[alias] = ModelConfig(
+            alias=alias,
+            litellm_name=str(entry["litellm_name"]),
+            input_per_million=float(entry["input_per_million"]),
+            output_per_million=float(entry["output_per_million"]),
+            max_tokens=max_tokens,
+            provider=provider,
+            fee_percent=float(fee),
+        )
+
+    # 1e. The default alias is one of the models.
+    default = data.get("default")
+    if default not in models:
+        raise ValueError(f"{path}: default {default!r} is not one of the models")
+
+    # 1f. Return the RouterConfig.
+    return RouterConfig(default=default, models=models)
+
+
+def cost_usd(model: ModelConfig, input_tokens: int, output_tokens: int) -> float:
+    """Tokens times the per-million prices in the config, plus the fee (amendment 1)."""
+    # 2a. input_tokens * input price / 1,000,000, plus the same for output.
+    input_cost = input_tokens * model.input_per_million / 1_000_000
+    output_cost = output_tokens * model.output_per_million / 1_000_000
+    return (input_cost + output_cost) * (1 + model.fee_percent / 100)
+
+def init_router_db(db_path: Path) -> None:
+    """Create the file and table if missing. Never deletes old rows."""
+    # 3a. Make the parent folder if it is missing.
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    # 3b. Open, run SCHEMA, commit, close.
+    conn = sqlite3.connect(db_path)
+    try:
+        conn.executescript(SCHEMA)
+        conn.commit()
+    finally:
+        conn.close()
+
+def _write_row(db_path: Path, row: dict[str, object]) -> None:
+    """Insert one row into calls, commit and close."""
+    # 4a. Open, INSERT with ? parameters (named after the columns), commit, close.
+    conn = sqlite3.connect(db_path)
+    try:
+        conn.execute(
+            """
+            INSERT INTO calls (
+                time, request_id, model_alias, model, input_tokens,
+                output_tokens, seconds, cost_usd, status, error_type
+            ) VALUES (
+                :time, :request_id, :model_alias, :model, :input_tokens,
+                :output_tokens, :seconds, :cost_usd, :status, :error_type
+            )
+            """,
+            row,
+        )
+        conn.commit()
+    finally:
+        conn.close()
+
+def _parse_reply(response: Any) -> tuple[str | None, tuple[ToolCall, ...], str, int, int]:
+    """Pull text, tool calls, stop reason and token counts out of a LiteLLM response."""
+    # 5a. choice = response.choices[0]; message = choice.message.
+    choice = response.choices[0]
+    message = choice.message
+    # 5b. For each of message.tool_calls (it may be None): a ToolCall, arguments json.loads'd.
+    tool_calls = tuple(
+        ToolCall(
+            id=call.id,
+            name=call.function.name,
+            arguments=json.loads(call.function.arguments or "{}"),
+        )
+        for call in message.tool_calls or []
+    )
+    # 5c. Tokens from response.usage.prompt_tokens and .completion_tokens.
+    input_tokens = response.usage.prompt_tokens
+    output_tokens = response.usage.completion_tokens
+    # 5d. Return text, tool calls, choice.finish_reason, input tokens, output tokens.
+    return message.content, tool_calls, choice.finish_reason, input_tokens, output_tokens
+
+
+def call_model(
+    config: RouterConfig,
+    db_path: Path,
+    request_id: str,
+    messages: list[dict[str, Any]],
+    tools: list[dict[str, Any]] | None = None,
+    model: str | None = None,
+    complete: Callable[..., Any] = litellm.completion,
+    clock: Callable[[], float] = time.perf_counter,
+) -> ModelReply:
+    """Pick the model, call it, write one log row, return the reply."""
+    # 6a. Empty request_id: ValueError. Alias = model or config.default; unknown: ValueError.
+    if not request_id:
+        raise ValueError("request_id must not be empty")
+    alias = model or config.default
+    if alias not in config.models:
+        raise ValueError(f"Unknown model alias {alias!r}")
+    chosen = config.models[alias]
+
+    # 6b. Note the start time as ISO UTC text ending in Z, and start = clock().
+    started_at = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    start = clock()
+
+    # 6c. Build the keyword arguments: model, messages, max_tokens; add tools only if given.
+    kwargs: dict[str, Any] = {
+        "model": chosen.litellm_name,
+        "messages": messages,
+        "max_tokens": chosen.max_tokens,
+    }
+    if tools:
+        kwargs["tools"] = tools
+    # Amendment 1: a pinned OpenRouter provider, with no fallback to another one.
+    if chosen.provider:
+        kwargs["extra_body"] = {"provider": {"order": [chosen.provider], "allow_fallbacks": False}}
+
+    # The four columns every row shares, ok or error.
+    row: dict[str, object] = {
+        "time": started_at,
+        "request_id": request_id,
+        "model_alias": alias,
+        "model": chosen.litellm_name,
+    }
+
+    # 6d. try: response = complete(**kwargs).
+    try:
+        response = complete(**kwargs)
+    # 6e. except: seconds = clock() - start; write an error row (0 tokens, 0 cost,
+    #     type(exc).__name__); then raise again with a bare `raise`.
+    except Exception as error:
+        _write_row(db_path, row | {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "seconds": clock() - start,
+            "cost_usd": 0.0,
+            "status": "error",
+            "error_type": type(error).__name__,
+        })
+        raise
+
+    # 6f. seconds = clock() - start; parse the reply; work out the cost.
+    seconds = clock() - start
+    text, tool_calls, stop_reason, input_tokens, output_tokens = _parse_reply(response)
+    cost = cost_usd(chosen, input_tokens, output_tokens)
+
+    # 6g. Write the ok row, then return the ModelReply.
+    _write_row(db_path, row | {
+        "input_tokens": input_tokens,
+        "output_tokens": output_tokens,
+        "seconds": seconds,
+        "cost_usd": cost,
+        "status": "ok",
+        "error_type": None,
+    })
+    return ModelReply(
+        text=text,
+        tool_calls=tool_calls,
+        stop_reason=stop_reason,
+        model=chosen.litellm_name,
+        input_tokens=input_tokens,
+        output_tokens=output_tokens,
+        cost_usd=cost,
+        seconds=seconds,
+    )
+
+
+def calls_for_request(db_path: Path, request_id: str) -> list[dict[str, object]]:
+    """Every log row for one request ID, oldest first."""
+    # 7a. SELECT * ... WHERE request_id = ? ORDER BY id.
+    conn = sqlite3.connect(db_path)
+    conn.row_factory = sqlite3.Row
+    try:
+        rows = conn.execute(
+            "SELECT * FROM calls WHERE request_id = ? ORDER BY id",
+            (request_id,),
+        ).fetchall()
+    finally:
+        conn.close()
+    # 7b. Turn each row into a dict keyed by column name; return the list.
+    return [dict(row) for row in rows]

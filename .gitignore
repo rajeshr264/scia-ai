@@ -1,0 +1,20 @@
+.obsidian/
+data/*.db
+__pycache__/
+.sessions/
+.claude/settings.local.json
+.venv
+.pytest_cache
+.ruff_cache
+*.log
+reports/
+
+# Keys and local files that must never be committed
+.env
+.env.*
+*.env
+.DS_Store
+/*.pdf
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm

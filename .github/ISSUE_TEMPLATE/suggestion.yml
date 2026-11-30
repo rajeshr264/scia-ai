@@ -1,0 +1,17 @@
+name: Suggestion
+description: An idea for the demo, the evals or the docs.
+labels: ["suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: The Developer makes all changes himself. A clear idea in an issue is worth more than a pull request. See CONTRIBUTING.md.
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Who it helps, and how

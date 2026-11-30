@@ -1,0 +1,24 @@
+DATE,PATIENT,ENCOUNTER,CATEGORY,CODE,DESCRIPTION,VALUE,UNITS,TYPE
+2026-03-14T10:00:00Z,00000000-0000-4000-8000-00000000000a,,vital-signs,8480-6,Systolic Blood Pressure,138,mm[Hg],numeric
+2026-03-14T10:00:00Z,00000000-0000-4000-8000-00000000000a,,vital-signs,8462-4,Diastolic Blood Pressure,88,mm[Hg],numeric
+2026-09-02T09:15:00Z,00000000-0000-4000-8000-00000000000a,,vital-signs,8480-6,Systolic Blood Pressure,124,mm[Hg],numeric
+2026-09-02T09:15:00Z,00000000-0000-4000-8000-00000000000a,,vital-signs,8462-4,Diastolic Blood Pressure,79,mm[Hg],numeric
+2025-11-20T14:30:00Z,00000000-0000-4000-8000-00000000000a,,vital-signs,8480-6,Systolic Blood Pressure,118,mm[Hg],numeric
+2025-11-20T14:30:00Z,00000000-0000-4000-8000-00000000000a,,vital-signs,8462-4,Diastolic Blood Pressure,76,mm[Hg],numeric
+2026-06-10T08:45:00Z,00000000-0000-4000-8000-00000000000b,,vital-signs,8480-6,Systolic Blood Pressure,131,mm[Hg],numeric
+2026-06-10T08:45:00Z,00000000-0000-4000-8000-00000000000b,,vital-signs,8462-4,Diastolic Blood Pressure,85,mm[Hg],numeric
+2026-06-10T08:45:00Z,00000000-0000-4000-8000-00000000000b,,vital-signs,8867-4,Heart rate,72,/min,numeric
+2026-06-10T08:45:00Z,00000000-0000-4000-8000-00000000000b,,vital-signs,29463-7,Body Weight,81.6,kg,numeric
+2026-10-01T16:20:00Z,00000000-0000-4000-8000-00000000000b,,vital-signs,8867-4,Heart rate,68,/min,numeric
+2026-03-14T10:00:00Z,00000000-0000-4000-8000-00000000000d,,vital-signs,8480-6,Systolic Blood Pressure,138,mm[Hg],numeric
+2026-03-14T10:00:00Z,00000000-0000-4000-8000-00000000000d,,vital-signs,8462-4,Diastolic Blood Pressure,88,mm[Hg],numeric
+2026-09-02T09:15:00Z,00000000-0000-4000-8000-00000000000d,,vital-signs,8480-6,Systolic Blood Pressure,124,mm[Hg],numeric
+2026-09-02T09:15:00Z,00000000-0000-4000-8000-00000000000d,,vital-signs,8462-4,Diastolic Blood Pressure,79,mm[Hg],numeric
+2025-11-20T14:30:00Z,00000000-0000-4000-8000-00000000000d,,vital-signs,8480-6,Systolic Blood Pressure,118,mm[Hg],numeric
+2025-11-20T14:30:00Z,00000000-0000-4000-8000-00000000000d,,vital-signs,8462-4,Diastolic Blood Pressure,76,mm[Hg],numeric
+2026-03-14T10:00:00Z,00000000-0000-4000-8000-00000000000e,,vital-signs,8480-6,Systolic Blood Pressure,138,mm[Hg],numeric
+2026-03-14T10:00:00Z,00000000-0000-4000-8000-00000000000e,,vital-signs,8462-4,Diastolic Blood Pressure,88,mm[Hg],numeric
+2026-09-02T09:15:00Z,00000000-0000-4000-8000-00000000000e,,vital-signs,8480-6,Systolic Blood Pressure,124,mm[Hg],numeric
+2026-09-02T09:15:00Z,00000000-0000-4000-8000-00000000000e,,vital-signs,8462-4,Diastolic Blood Pressure,79,mm[Hg],numeric
+2025-11-20T14:30:00Z,00000000-0000-4000-8000-00000000000e,,vital-signs,8480-6,Systolic Blood Pressure,118,mm[Hg],numeric
+2025-11-20T14:30:00Z,00000000-0000-4000-8000-00000000000e,,vital-signs,8462-4,Diastolic Blood Pressure,76,mm[Hg],numeric

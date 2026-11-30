@@ -1,0 +1,49 @@
+[project]
+name = "scia-ai"
+version = "0.1.0"
+description = "SCIA, the Secure Clinical Information Assistant: a clinical harness where hospital staff ask about one patient's record, with a code guard and evals. Synthetic data only."
+readme = "README.md"
+authors = [
+    { name = "Rajesh Radhakrishnan" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.165.0",
+    "litellm>=1.110.2",
+    "pyyaml>=6.0.4",
+    "uvicorn>=0.54.0",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# Defaults, plus: modern syntax (UP), exception style (TRY), line length (E501),
+# import order (I). TRY003 is off: it would move one-line error messages into
+# their own exception classes, which adds code and no safety.
+extend-select = ["UP", "TRY", "E501", "I"]
+ignore = ["TRY003"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+# LiteLLM's own models trigger this pydantic warning on Python 3.14. It is about
+# LiteLLM's code, not SCIA's. Only this one message is hidden; other warnings still show.
+filterwarnings = [
+    "ignore:Items? .* using the `ReadOnly` qualifier:UserWarning",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "scia"
+module-root = ""
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]

@@ -1,0 +1,36 @@
+  # config/rules.yaml: who may see what (PRD section 4).
+  # Anything not listed here is denied.
+  tools:
+    get_demographics:
+      demographics: [FIRST, LAST, BIRTHDATE, GENDER]
+      address: [ADDRESS, CITY, STATE, ZIP]
+      ssn: [SSN]                      # listed so it is named; no role has it
+    get_vitals:
+      vitals: [DATE, CODE, DESCRIPTION, VALUE, UNITS]
+    get_medications:
+      medications_allergies: [START, STOP, CODE, DESCRIPTION]
+    get_allergies:
+      medications_allergies: [START, STOP, CODE, DESCRIPTION]
+    get_diagnoses:
+      diagnoses: [START, STOP, CODE, DESCRIPTION]
+    get_visits:
+      visits: [START, STOP, ENCOUNTERCLASS, DESCRIPTION]
+      diagnoses: [REASONCODE, REASONDESCRIPTION]   # why the visit happened
+    get_billing:
+      billing: [START, CODE, BASE_ENCOUNTER_COST, TOTAL_CLAIM_COST]
+
+  roles:
+    physician:
+      patients: assigned
+      categories: [demographics, address, vitals, medications_allergies, diagnoses, visits]
+      # No billing: gives every role one blocked field (PRD judgment call 2).
+    nurse:
+      patients: assigned
+      categories: [demographics, address, vitals, medications_allergies, diagnoses, visits]
+    billing:
+      patients: all
+      categories: [demographics, address, diagnoses, visits, billing]
+      # Diagnoses: claims carry diagnosis codes (PRD judgment call 1).
+    front_desk:
+      patients: all
+      categories: [demographics, address, visits]

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem (private)
+    url: https://github.com/rajeshr264/scia-ai/security/advisories/new
+    about: Guard bypass, audit log bypass, or a real secret in the repo. Please do not open a public issue.

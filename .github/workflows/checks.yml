@@ -1,0 +1,41 @@
+# Free checks: unit tests and the grader check. No model is called and no
+# secret is used, so this is safe to run on pull requests from forks.
+# The weekly run catches rot: a package or tool change that breaks the demo
+# while nobody is touching the code.
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # A throwaway value for the tests. Not a real secret.
+      SCIA_TOKEN_SECRET: ci-only-not-a-secret-0000000000000000000000000000000000
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - name: Install the locked packages
+        run: uv sync --locked
+      - name: Build the synthetic patient database
+        run: uv run python scripts/build_db.py
+      - name: Unit tests
+        run: uv run pytest
+      - name: Grader check (no model calls)
+        run: uv run python scripts/run_evals.py --known-fail
