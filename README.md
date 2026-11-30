@@ -1,6 +1,8 @@
 # SCIA: what it takes to trust an AI agent with sensitive data
 
-If AI is going to automate the numerous Business Processes inside any company, then it will handle sensitive data: customer records, finances, contracts, health records etc. All of these are subject to some form of compliance regulation. 
+Anthropic has mostly solved the code-generation problem via its custom-built Claude Code agentic harness. Now I think the main growth opportunity for AI is building *custom harnesses* to automate many internal *business processes* within any company. 
+
+If AI is going to automate the numerous Business Processes inside any company, then it will handle sensitive data: customer records, finances, contracts, health records, etc. All of these are subject to some form of compliance regulation. 
 
 **SCIA** (pronounced "SKEE-yah", /ˈskiːjɑː/) is the Secure Clinical Information Assistant: a clinical harness where hospital staff ask questions about one patient's record in plain English. A harness is the software around an AI model. It decides what the model can see and do, and what the user sees, the way Claude Code does for developers.
 
