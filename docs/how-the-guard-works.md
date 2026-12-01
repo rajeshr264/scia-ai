@@ -50,6 +50,23 @@ The guard is one function, `guarded_call()`, in `scia/guard/guard.py`, about 120
 - **The guard-off switch is fenced in.** `guard_on=False` skips checks 2–4 but still records every call, with reason `guard_off`. A test checks that only the evaluation harness turns it off. The web app refuses to start with it off.
 - **The rules are data, not prompts.** `config/rules.yaml` maps each tool to data categories and fields, and each role to categories and a patient scope. Changing who may see what means editing that file. The prompt only *describes* the rules, and its text is built from the same file.
 
+## Where else the check could sit
+
+SCIA checks access at the tool call. That is one of several places a check can sit. The table lists them. **Bold rows with ✅ are what SCIA's guard enforces.** The other rows are left out on purpose, planned, or a gap.
+
+| | Design | How it works | Gains | Costs | In SCIA |
+|---|---|---|---|---|---|
+| | Rules in the prompt | The prompt tells the model who may see what. | Nothing to build. | Not a control. With the guard off, a nurse got an off-team patient's blood pressure in 10 of 10 trials ([results](results.md)). | The prompt states the rules so the agent can refuse politely, but nothing relies on it. |
+| ✅ | **A guard in code at each tool call** | **Every tool call goes through one function. It checks the login, the role, the tool and the care team against a rules file, removes fields the role may not see, and records the call.** | **Same answer every time for the same request. Easy to test and to show. One place to audit.** | **A second copy of access rules that a real record system already has. Sees tool calls only.** | **Built. See [How the guard works](#how-the-guard-works).** |
+| | A policy engine at the same place | Same place as SCIA's guard, but the rules are written in a policy language such as Cedar or OPA. | A standard format. Cedar can check rules for mistakes before they are used. | Another tool to learn and run. | Backlog: [PRD section 10](PRD.md). |
+| | Filter before the model | Build a copy of the record holding only what the user may see, and hand all of it to the model, as Stanford's ChatEHR does. | The model never sees forbidden data. Simple. | More data goes to the model vendor. No record of each look at the data. | Left out on purpose: [PRD section 10](PRD.md). |
+| | Enforce in the database | Row- and column-level security, with the database connection running as the user. | Holds even if a tool has a bug or a new tool is added. | SQLite can't do it. The database must know who the user is. | Not planned. |
+| | Enforce at the source system | The agent calls the hospital's record system with the user's own login, and that system decides. | One copy of the rules, kept by the people who own them. The agent can never see more than the user can. | Depends on the source system's access rules, which are often coarse. | Not planned. SCIA has no source system: its data is a local file. |
+| | Check the answer | Scan each reply before the user sees it, for example for a social security number pattern. | Catches what the guard can't see: text the user typed, and free text inside an allowed field. | A pattern check misses things and flags false alarms, so it needs its own evals. | A gap. Not built. |
+| | An AI checker | A second model judges each request or answer. | Catches meaning that fixed rules miss. | Not deterministic: the same request can get a different verdict. Wrong for access control; possible for checking answers. | Not planned. |
+
+**In production these are layers, not choices.** The record system enforces the user's own rights as the floor. A guard like SCIA's narrows them further for the task: front desk gets the visit, not the diagnosis fields. An answer check covers what the guard can't see. SCIA builds the middle layer, because it is the one a demo can show and measure.
+
 ## What SCIA claims, and what it doesn't
 
 SCIA **shows HIPAA technical safeguards for access control and audit, on synthetic data.** It is not "HIPAA compliant": compliance belongs to an organization and also rests on risk analysis, policies, staff practice and contracts.
