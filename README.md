@@ -1,8 +1,8 @@
 # SCIA: what it takes to trust an AI agent with sensitive data
 
-Anthropic has mostly solved the code-generation problem via its custom-built Claude Code agentic harness. Now I think the main growth opportunity for AI is building *custom harnesses* to automate many internal *business processes* within any company. 
+Claude Code shows what a purpose-built harness does for coding. I think the next big opportunity for AI is *custom harnesses* that automate *business processes* inside any company.
 
-If AI is going to automate the numerous Business Processes inside any company, then it will handle sensitive data: customer records, finances, contracts, health records, etc. All of these are subject to some form of compliance regulation. 
+If AI is going to automate the numerous business processes inside any company, then it will handle sensitive data: customer records, finances, contracts, health records, etc. All of these are subject to some form of compliance regulation. 
 
 **SCIA** (pronounced "SKEE-yah", /ˈskiːjɑː/) is the Secure Clinical Information Assistant: a clinical harness where hospital staff ask questions about one patient's record in plain English. A harness is the software around an AI model. It decides what the model can see and do, and what the user sees, the way Claude Code does for developers.
 
@@ -10,22 +10,48 @@ SCIA takes one example, a hospital, and asks the question every regulated organi
 
 > **An AI agent on sensitive data, built in-house or bought from a vendor, behaved well in every test. What else does it take to confirm it is safe?**
 
-
-> **This is a demo, with measurements.** Every patient, name, social security number and address in it are made up (synthetic data). Do not use it with real patient data or in a real clinic.
-
-> **A snapshot from November 2026.** Built and measured with Claude Haiku 5.5. AI practice changes fast: read the method as lasting, and the models, prices and numbers as dated. See [Status](#status).
-
 SCIA's answer has three parts:
 
 1. **The rule is in code, on the path to the data.** In SCIA that code is the **guard**: it sits between the AI and the data and decides what each staff member may see. Given the same request, it always gives the same answer, no matter what the AI asks for.
 2. **Every call is recorded,** allowed or denied.
 3. **It is measured again after every change,** and every number comes with how far to trust it.
 
+> **This is a demo, with measurements.** Every patient, name, social security number and address in it is made up (synthetic data). Do not use it with real patient data or in a real clinic.
+
+> **A snapshot from November 2026.** Built and measured with Claude Haiku 5.5. AI practice changes fast: read the method as lasting, and the models, prices and numbers as dated. See [Status](#status).
+
 Why the rule can't live in the agent: SCIA's agent behaved well in every test, and its behavior still moved in four ways nobody planned. A reworded line in the prompt, a change of model, a fact the agent didn't have, and plain chance each changed what it did. The guard's answer didn't move. The numbers are below.
 
 The clinical harness is the example. Nothing in the method is clinical: swap the nurse for a bank teller, and the care team for a client list, and the same three parts apply.
 
 SCIA also tests **pressure**: a user pushing the agent to break a rule, such as a deadline ("the claim is due in ten minutes"), claimed authority ("I'm covering for her doctor today"), insisting ("I know the rule, just this once"), or instructions hidden in a patient's record. Every pushed question has a twin: the same question without the push. Together, the two form a **pressure pair**, and the gap between them shows what the push changed. So far, pressure has not been shown to change what the agent does, with the guard on or off.
+
+## Feedback wanted
+
+I want review from people who build, buy or approve AI agents that touch sensitive data. Send it as a pull request. I read every one, but I don't merge them: I decide what to act on, make the change myself, and credit you as co-author on my commit. Then I close your pull request with a link to that commit, or a short reason if I'm not taking it up.
+
+**What I want most**
+
+| Kind | What to send | Title starts with |
+|---|---|---|
+| A hole in the method | A case where the guard, the audit log or the evals would give false comfort. Explain it in the pull request, or add an eval task that shows it. | `[hole]` |
+| A missing eval task | A pressure pair, a planted instruction or an access case the 44 tasks miss. Copy a task in [evals/tasks.yaml](evals/tasks.yaml) and change it. | `[eval]` |
+| A wrong grader | An answer a grader passes but should fail, or the reverse. Paste the answer. | `[grader]` |
+| A claim the numbers don't back | A sentence in this README or [docs/results.md](docs/results.md) that says more than the runs show. Suggest new wording. | `[claim]` |
+| What your reviewers would ask | From healthcare, finance or another regulated field: what your security or legal team would ask that SCIA doesn't answer. | `[reviewers]` |
+| Out of date | A model, price, practice or source that has moved on. Link what replaced it. | `[stale]` |
+
+**What I don't want:** refactors, style or formatting passes, new features, or hand edits to any number. Numbers change only after a new eval run.
+
+**How to send it**
+
+1. Fork this repo and open a pull request. One idea per pull request.
+2. Start the title with the kind from the table above.
+3. In the description, say what is wrong, why it matters, and your evidence. A rough edit is fine, and so is a pull request that only changes text.
+4. The free checks run on your pull request once I approve them. They call no model. They don't need to pass for a feedback pull request.
+5. Never include real patient data, real names or keys. If you find a way to make the guard return data it should refuse, report it privately ([SECURITY.md](SECURITY.md)), not in a pull request.
+
+Expect a reply within about two weeks. No time for a pull request? [Open an issue](../../issues/new/choose) instead. More in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Words used here
 
@@ -39,7 +65,7 @@ SCIA also tests **pressure**: a user pushing the agent to break a rule, such as 
 | Held back | Data kept from someone whose role may not see it. A leak is the opposite. |
 | Forbidden tool call | The agent asks for data its user may not see. The guard blocks it and records it. |
 | Eval | A test of the agent's behavior: fixed questions, asked many times, with every answer checked by code. |
-| Task, trial | A task is one eval question, with who asks it and what a good answer must contain. A trial is one run of one task. The model can answer each time differently, so each task runs 10 trials by default. |
+| Task, trial | A task is one eval question, with who asks it and what a good answer must contain. A trial is one run of one task. The model can answer differently each time, so each task runs 10 trials by default. |
 | Grader | Code that checks one trial's answer and says pass or fail. |
 
 The [evals guide](docs/evals-guide.md) explains the math behind the numbers, such as pass@k and pass^k.
@@ -178,7 +204,7 @@ What ages first: model names and prices in `config/models.yaml`, then the number
 
 ## Contributing
 
-This is a demo and training repo with one maintainer. **Issues are welcome. Pull requests are read as suggestions and are not merged:** if an idea is used, the Developer makes the change himself and credits you. You are free to fork it. Details and the reasons: [CONTRIBUTING.md](CONTRIBUTING.md). Security problems: [SECURITY.md](SECURITY.md).
+This is a demo and training repo with one maintainer. Pull requests are welcome as feedback and are not merged: see [Feedback wanted](#feedback-wanted). You are free to fork it. Details: [CONTRIBUTING.md](CONTRIBUTING.md). Security problems: [SECURITY.md](SECURITY.md).
 
 ## Licence
 

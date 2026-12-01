@@ -5,7 +5,7 @@ SCIA is a demo and a training repo. One person, the Developer, writes and mainta
 ## The short version
 
 - **Issues are welcome.** Tell the Developer what is broken, unclear or out of date.
-- **Pull requests are read as suggestions. They are not merged.** If the idea is good, the Developer makes the change himself and credits you in the commit. Then he closes your pull request with a link to that commit.
+- **Pull requests are the main way to give feedback. They are not merged.** The Developer reads every one and decides what to act on. If he uses the idea, he makes the change himself, credits you as co-author, and closes your pull request with a link to that commit. If not, he closes it with a short reason. What feedback he wants most, and how to send it: [Feedback wanted](README.md#feedback-wanted).
 - **Fork it freely.** The [MIT licence](LICENSE) lets you copy, change and teach from this repo.
 
 ## Why pull requests are not merged
@@ -29,6 +29,6 @@ Small, exact issues get fixed fastest.
 - **API keys or tokens,** in an issue, a pull request, a log or a screenshot.
 - **Security problems in public.** See [SECURITY.md](SECURITY.md).
 
-## If you open a pull request anyway
+## Pull requests
 
-That is fine. Keep it small, say what problem it solves, and expect it to be closed, not merged. The automated checks run on it without any secrets: unit tests and the free grader check. No model is called.
+Keep each one to one idea, and start the title with its kind, such as `[eval]` or `[claim]`: the list is in [Feedback wanted](README.md#feedback-wanted). Say what is wrong, why it matters, and your evidence. The automated checks run on it without any secrets once the Developer approves them: unit tests and the free grader check. No model is called.
