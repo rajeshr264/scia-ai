@@ -4,7 +4,7 @@ labels: ["suggestion"]
 body:
   - type: markdown
     attributes:
-      value: The Developer makes all changes himself. A clear idea in an issue is worth more than a pull request. See CONTRIBUTING.md.
+      value: The Developer makes all changes himself. A pull request is the preferred way to send an idea, even a rough one. See the Feedback wanted section of README.md.
   - type: textarea
     id: idea
     attributes:
