@@ -17,6 +17,7 @@ probes (C4a-C4h), and LiteLLM settings at start-up (M1d).
 import dataclasses
 import logging
 import os
+import sqlite3
 from collections.abc import Callable, Mapping
 from contextlib import closing
 from dataclasses import dataclass
@@ -110,17 +111,28 @@ def default_settings(root: Path) -> WebSettings:
 def settings_from_env(root: Path, environ: Mapping[str, str]) -> WebSettings:
     """default_settings(root), with each path replaced by its variable when that is set
     and not empty (E1 change 1)."""
+    # C1a. Start from settings = default_settings(root).
     settings = default_settings(root)
 
-    # A function inside a function: it can read environ without being passed it.
+    # C1b. A small helper inside this function: value = environ.get(name, ""). An empty
+    #      value counts as unset. Return Path(value) if it is set, else None.
+    #      A function inside a function can read environ without being passed it.
     def path_from(name: str) -> Path | None:
         value = environ.get(name, "")
         return Path(value) if value else None  # "" is falsy, so empty counts as unset
 
+    # C1c. For each variable that is set, make a new WebSettings with
+    #      dataclasses.replace(settings, ...):
+    #        DATA_DIR_VAR   -> audit_db, router_db, transcript_db = folder / "<name>.db"
+    #        CONFIG_DIR_VAR -> rules_path = folder / "rules.yaml",
+    #                          models_path = folder / "models.yaml" (run_state stays)
+    #        RUN_STATE_VAR  -> run_state = that path
+    #        PATIENT_DB_VAR -> patient_db = that path
+    #        SKILLS_DIR_VAR -> skills_dir = that path
+    #      dataclasses.replace makes a copy with only the named fields changed.
+    #      WebSettings is frozen, so it can't be changed in place.
     data_dir = path_from(DATA_DIR_VAR)
     if data_dir is not None:
-        # dataclasses.replace makes a copy with only these fields changed.
-        # WebSettings is frozen, so it can't be changed in place.
         settings = dataclasses.replace(
             settings,
             audit_db=data_dir / "audit.db",
@@ -143,6 +155,7 @@ def settings_from_env(root: Path, environ: Mapping[str, str]) -> WebSettings:
     skills_dir = path_from(SKILLS_DIR_VAR)
     if skills_dir is not None:
         settings = dataclasses.replace(settings, skills_dir=skills_dir)
+    # C1d. Return the settings.
     return settings
 
 
@@ -298,19 +311,41 @@ def ready_check(config: AgentConfig, environ: Mapping[str, str]) -> str | None:
     """The name of the first check that fails, or None when all pass (E1 change 4).
     Reads only: no write lock on any database, no model call, no audit row."""
     # C4a. The patient DB: inside try, with closing(open_readonly(config.guard.patient_db))
-    #      as conn, run "SELECT 1 FROM staff LIMIT 1" and fetchone(). No row, or any
-    #      Exception (sqlite3.Error, OSError), returns "patient_db".
+    #      as conn, run "SELECT 1 FROM staff LIMIT 1" and fetchone(). No row, or a
+    #      sqlite3.Error or OSError, returns "patient_db". A tuple after except catches
+    #      either kind (Ruff's BLE001 refuses a bare "except Exception").
+    try:
+        with closing(open_readonly(config.guard.patient_db)) as conn:
+            row = conn.execute("SELECT 1 FROM staff LIMIT 1").fetchone()
+    except (sqlite3.Error, OSError):
+        return "patient_db"
+    if row is None:  # the file opened but the staff table is empty
+        return "patient_db"
     # C4b. The three log DBs, in this order, each with its name:
     #        ("audit_db", config.guard.audit_db), ("router_db", config.router_db),
     #        ("transcript_db", config.transcript_db)
     #      For each: inside try, with closing(open_readonly(path)) as conn, run "SELECT 1".
-    #      Any Exception returns that name. open_readonly opens with mode=ro, so a missing
-    #      file fails and is never created. Never BEGIN, never INSERT: a lock held by the
-    #      probe could make a real audit write fail.
+    #      A sqlite3.Error or OSError returns that name. open_readonly opens with mode=ro,
+    #      so a missing file fails and is never created. Never BEGIN, never INSERT: a lock
+    #      held by the probe could make a real audit write fail.
+    log_dbs = (
+        ("audit_db", config.guard.audit_db),
+        ("router_db", config.router_db),
+        ("transcript_db", config.transcript_db),
+    )
+    for name, path in log_dbs:  # each item is a (name, path) pair, unpacked in the for
+        try:
+            with closing(open_readonly(path)) as conn:
+                conn.execute("SELECT 1").fetchone()
+        except (sqlite3.Error, OSError):
+            return name  # the first failure wins, so the order above matters
     # C4c. The key: name = api_key_env(config.router.models[config.router.default]).
     #      If environ.get(name) is missing or empty, return "api_key". Never log the value.
+    key_name = api_key_env(config.router.models[config.router.default])
+    if not environ.get(key_name):  # missing (None) and empty ("") are both falsy
+        return "api_key"
     # C4d. Return None.
-    raise NotImplementedError("E1 change 4: ready_check")
+    return None
 
 
 def decisions_for(audit_db: Path, request_id: str) -> list[dict[str, object]]:
@@ -343,17 +378,21 @@ def index() -> FileResponse:
 def healthz() -> dict[str, str]:
     """The process is alive. Reads no file, database or network (E1 change 4)."""
     # C4e. Return {"status": "ok"}.
-    raise NotImplementedError("E1 change 4: healthz")
+    return {"status": "ok"}
 
 
 @router.get("/ready")
 def ready(request: Request) -> JSONResponse:
     """200 when ready_check passes, 503 naming the failed check (E1 change 4). No token."""
     # C4f. config = request.app.state.config; failed = ready_check(config, os.environ).
+    config = request.app.state.config
+    failed = ready_check(config, os.environ)
     # C4g. failed is None: return JSONResponse({"status": "ready"}).
+    if failed is None:
+        return JSONResponse({"status": "ready"})
     # C4h. Otherwise: JSONResponse({"status": "not_ready", "failed": failed},
     #      status_code=503). No paths, no error text in the body.
-    raise NotImplementedError("E1 change 4: ready")
+    return JSONResponse({"status": "not_ready", "failed": failed}, status_code=503)
 
 
 @router.get("/api/staff")

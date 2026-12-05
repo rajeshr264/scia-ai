@@ -105,16 +105,21 @@ def api_key_env(model: ModelConfig) -> str:
 def configure_litellm(environ: Mapping[str, str]) -> None:
     """Turn on LiteLLM's redaction switches, refuse LITELLM_LOG=DEBUG, and remove LiteLLM's
     own stderr handler (E1 change 3). Called first thing in create_app."""
-    # M1a. Refuse debug logging before changing anything.
+    # M1a. value = environ.get(LITELLM_LOG_VAR, ""). If value.strip().upper() == "DEBUG",
+    #      raise RuntimeError with a message that names LITELLM_LOG and says debug logging
+    #      prints every prompt. Do this before changing anything.
     value = environ.get(LITELLM_LOG_VAR, "")
     if value.strip().upper() == "DEBUG":  # strip() drops spaces, so " debug " counts too
         raise RuntimeError(
             f"{LITELLM_LOG_VAR} must not be DEBUG: debug logging prints every prompt."
         )
-    # M1b. setattr(obj, "name", value) is the same as obj.name = value, with the name as text.
+    # M1b. For each name in LITELLM_FLAGS: setattr(litellm, name, True).
+    #      setattr(obj, "name", value) is obj.name = value, with the name as text.
     for name in LITELLM_FLAGS:
         setattr(litellm, name, True)
-    # M1c. Remove only LiteLLM's own handler; any other handler stays.
+    # M1c. For each name in LITELLM_LOGGERS: logger = logging.getLogger(name), then
+    #      logger.removeHandler(litellm._logging.handler). removeHandler does nothing if
+    #      the handler isn't there, and leaves every other handler.
     for name in LITELLM_LOGGERS:
         logging.getLogger(name).removeHandler(litellm._logging.handler)
 
