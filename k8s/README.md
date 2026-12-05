@@ -1,0 +1,110 @@
+# Running SCIA on Kubernetes
+
+The runbook for the files in this folder. Spec: [containers E3](../docs/specs/containerize-e3-kubernetes.md). Run every command from the repo root.
+
+Today this targets k3s inside Colima on the laptop: one node, arm64. It uses synthetic data only.
+
+## Never in git
+
+Three objects are made by the commands below and are never kept in this folder:
+
+- **Secret `scia-secrets`:** the API key and the token secret.
+- **ConfigMap `scia-config`:** made from `config/rules.yaml` and `config/models.yaml`, so git keeps one copy of each.
+- **ConfigMap `scia-run-state`:** the kill switch. If it were in git, a routine `kubectl apply` could turn a stopped SCIA back on.
+
+## 1. Cluster and image
+
+```sh
+brew install kubectl
+colima stop
+colima start --kubernetes
+kubectl get nodes                      # one node, Ready
+docker build -t scia:dev .             # k3s uses Colima's Docker images: no registry
+```
+
+## 2. Namespace, Secret and ConfigMaps
+
+```sh
+kubectl apply -f k8s/namespace.yaml
+```
+
+**The Secret, with a dummy key** (for checks that make no model call):
+
+```sh
+kubectl create secret generic scia-secrets -n scia \
+  --from-literal=ANTHROPIC_API_KEY=not-a-real-key \
+  --from-literal=SCIA_TOKEN_SECRET="$(python3 -c 'import secrets; print(secrets.token_hex(32))')"
+```
+
+**The Secret, with the real key.** The Developer runs this himself, with the key already in his shell. `printf` is built into the shell, so the key never shows up as a process argument:
+
+```sh
+kubectl create secret generic scia-secrets -n scia --from-env-file=<(printf \
+  'ANTHROPIC_API_KEY=%s\nSCIA_TOKEN_SECRET=%s\n' \
+  "$ANTHROPIC_API_KEY" "$(python3 -c 'import secrets; print(secrets.token_hex(32))')")
+```
+
+To swap one Secret for the other, `kubectl delete secret scia-secrets -n scia` first, then `kubectl rollout restart deployment/scia-web -n scia` after.
+
+**The config, and the kill switch, created stopped:**
+
+```sh
+kubectl create configmap scia-config -n scia \
+  --from-file=config/rules.yaml --from-file=config/models.yaml
+kubectl create configmap scia-run-state -n scia --from-literal=run_state=stop
+```
+
+## 3. Volumes and the patient database
+
+```sh
+kubectl apply -f k8s/volumes.yaml
+kubectl apply -f k8s/job-build-db.yaml
+kubectl wait --for=condition=complete job/scia-build-db -n scia --timeout=120s
+kubectl logs job/scia-build-db -n scia          # Built /app/patients/scia.db: ...
+```
+
+## 4. The web app
+
+```sh
+kubectl apply -f k8s/deployment.yaml -f k8s/service.yaml
+kubectl rollout status deployment/scia-web -n scia
+kubectl port-forward -n scia service/scia-web 8000:8000
+```
+
+Then open http://localhost:8000.
+
+## The kill switch
+
+```sh
+kubectl patch configmap scia-run-state -n scia --type merge -p '{"data":{"run_state":"run"}}'
+kubectl patch configmap scia-run-state -n scia --type merge -p '{"data":{"run_state":"stop"}}'
+```
+
+The pod sees the change after the kubelet's sync delay. Anything but `run` stops every model call and tool call.
+
+## Changing the config
+
+```sh
+kubectl create configmap scia-config -n scia \
+  --from-file=config/rules.yaml --from-file=config/models.yaml \
+  --dry-run=client -o yaml | kubectl apply -f -
+kubectl rollout restart deployment/scia-web -n scia    # the files are read once, at start-up
+```
+
+## Rebuilding the patient database
+
+`build_db` deletes and rewrites `scia.db`, so the web app must not be running:
+
+```sh
+kubectl scale deployment/scia-web -n scia --replicas=0
+kubectl delete job scia-build-db -n scia
+kubectl apply -f k8s/job-build-db.yaml
+kubectl wait --for=condition=complete job/scia-build-db -n scia --timeout=120s
+kubectl scale deployment/scia-web -n scia --replicas=1
+```
+
+## Removing it all
+
+```sh
+kubectl delete namespace scia      # deletes the volumes too: the audit log goes with them
+```

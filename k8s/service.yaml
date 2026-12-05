@@ -1,0 +1,15 @@
+# Reaches the web pod inside the cluster. No Ingress: use kubectl port-forward.
+# Spec: docs/specs/containerize-e3-kubernetes.md.
+apiVersion: v1
+kind: Service
+metadata:
+  name: scia-web
+  namespace: scia
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: scia-web
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http

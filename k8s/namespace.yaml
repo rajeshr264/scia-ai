@@ -1,0 +1,10 @@
+# SCIA's namespace. Spec: docs/specs/containerize-e3-kubernetes.md.
+# Pod security "restricted": the cluster refuses any pod that runs as root, keeps
+# capabilities, allows privilege escalation or lacks a seccomp profile.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: scia
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/warn: restricted

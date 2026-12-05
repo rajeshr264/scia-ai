@@ -1,0 +1,54 @@
+# Builds scia.db on the scia-patients volume, from the CSVs in the image.
+# Spec: docs/specs/containerize-e3-kubernetes.md.
+# Run it before the Deployment, and again only with scia-web scaled to 0: build_db
+# deletes and rewrites the file. Needs no Secret.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: scia-build-db
+  namespace: scia
+spec:
+  backoffLimit: 2
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: scia-build-db
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: build-db
+          image: scia:dev
+          imagePullPolicy: Never
+          command: ["/app/.venv/bin/python", "scripts/build_db.py"]
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 256Mi
+          volumeMounts:
+            - name: patients
+              mountPath: /app/patients
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: patients
+          persistentVolumeClaim:
+            claimName: scia-patients
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi
