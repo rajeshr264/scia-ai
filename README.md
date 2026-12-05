@@ -199,6 +199,7 @@ The web app never runs with the guard off. Only the evaluation harness can turn 
 | Model the numbers come from | Claude Haiku 5.5 (`anthropic/claude-haiku-5-5`), with one comparison run on `gpt-oss-20b` |
 | Python and packages | Python 3.14, packages pinned in `uv.lock` |
 | In design, not built | Temporal workflows, containers and a simulated clinic: [decision log, 2026-12-04](docs/devlog/2026-12-04-temporal-containers-simulation-decisions.md) |
+| Containers, in progress | The code changes the image needs are built (2026-12-05): paths from the environment, JSON logs to stdout, LiteLLM settings at start-up, `/healthz` and `/ready`, and a model call timeout. The image and the Kubernetes files are not built yet. Spec: [containers Phase 1](docs/specs/containerize-phase1.md) |
 | Kept up by | One person, in his own time |
 
 What ages first: model names and prices in `config/models.yaml`, then the numbers, then the advice. The design, a guard in code with an audit log and repeated evals, is the part meant to last. If a step here no longer runs, please [open an issue](../../issues/new/choose). More in [docs/upkeep.md](docs/upkeep.md).
