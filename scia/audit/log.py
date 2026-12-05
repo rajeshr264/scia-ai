@@ -66,6 +66,8 @@ class AuditRecord:
 def init_audit_db(db_path: Path) -> None:
     """Create the file, table and triggers if they are missing. Never deletes old records."""
     # --- 1. Create the table and triggers ---
+    # C1f (E1 change 1). Before 1a: make the parent folder if it is missing, the way
+    #     init_router_db and init_transcript_db do (mkdir with parents and exist_ok).
     # 1a. Open a connection to db_path. Do NOT delete the file first: unlike
     #     build_db, the log must survive a restart.
     conn = sqlite3.connect(db_path)

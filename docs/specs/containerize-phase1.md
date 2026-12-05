@@ -184,7 +184,7 @@ The container can't be built cleanly without these. **The Developer writes all f
 
 **Change 3. LiteLLM settings at start-up (fixes D2, D3).** In the router module, since all model calls go through it (R9). Tests: `tests/test_litellm_settings.py`.
 
-- `scia/router/router.py`: `configure_litellm(environ: Mapping[str, str]) -> None`. It sets `litellm.redact_messages_in_exceptions = True`, `litellm.turn_off_message_logging = True` and `litellm.suppress_debug_info = True`. It raises `RuntimeError` naming `LITELLM_LOG` if that variable is `debug` in any case.
+- `scia/router/router.py`: `configure_litellm(environ: Mapping[str, str]) -> None`. It sets `litellm.redact_messages_in_exceptions = True`, `litellm.turn_off_message_logging = True` and `litellm.suppress_debug_info = True`. It raises `RuntimeError` naming `LITELLM_LOG` if that variable is `debug` in any case. It also removes LiteLLM's own stderr handler (`litellm._logging.handler`) from the loggers `LiteLLM`, `LiteLLM Router` and `LiteLLM Proxy`, and leaves any other handler. LiteLLM adds that handler at import, which comes after uvicorn applies `--log-config`. Without this step, LiteLLM's lines would skip the JSON formatter and print as plain text.
 - `create_app` calls it first, the same way it refuses `SCIA_GUARD=off`.
 - The price-list fetch (C6) is turned off by `LITELLM_LOCAL_MODEL_COST_MAP=True` in the image, not in code: LiteLLM reads it at import, before any SCIA code runs.
 
@@ -236,6 +236,7 @@ The container can't be built cleanly without these. **The Developer writes all f
 - **Allowed when present, an allow-list:** `request_id`, `method`, `path`, `status`, `duration_ms`, `model_alias`, `input_tokens`, `output_tokens`, `cost_usd`, `error_type`. Only plain values: text, numbers, true or false, null.
 - **Exceptions:** `error_type` is the exception's class name. The message and the traceback are dropped.
 - **Uvicorn's access lines:** `method`, `path` and `status` come from the record's arguments. The client address is dropped.
+- **LiteLLM's lines:** `event` is the fixed text `litellm_log`, and only warnings and up are kept. LiteLLM writes values into its message text with f-strings, so its message can hold a prompt.
 - **The rule:** a log line carries only fields on that list, and only values SCIA's own code makes. No question, answer, tool row, model text, tool arguments, staff name or patient name. No `patient_id` and no `user_id`: join on `request_id` to the audit log, which already holds them. No exception message and no traceback. The formatter drops any field not on the list, so a new `logger.info(..., extra=...)` can't add one by accident.
 - **Failed model call:** the `app.py:323` line, with `level: "ERROR"`, `logger: "scia.web.app"`, its fixed message as `event`, and `error_type`. The traceback stays out of the JSON line.
 - **Python warnings** are not in this change (question F11).

@@ -3,9 +3,12 @@
 """Call the model named in config/models.yaml and log each call to data/router.db (R9, ADR-006).
 
 Spec: docs/specs/router.md. The log holds counts, time and cost, never the prompt or the reply.
+Containers, E1 changes 3 and 5 (docs/specs/containerize-phase1.md): LiteLLM settings at
+start-up (hints M1a-M1c; M1d is in scia/web/app.py) and a model call timeout (T1a-T1b).
 """
 
 import json
+import logging
 import sqlite3
 import time
 from collections.abc import Callable, Mapping
@@ -15,6 +18,7 @@ from pathlib import Path
 from typing import Any
 
 import litellm
+import litellm._logging
 import yaml
 
 SCHEMA = """
@@ -35,6 +39,11 @@ CREATE TABLE IF NOT EXISTS calls (
 
 MODEL_KEYS = ("litellm_name", "input_per_million", "output_per_million", "max_tokens")
 
+# E1 change 3.
+LITELLM_LOG_VAR = "LITELLM_LOG"
+LITELLM_FLAGS = ("redact_messages_in_exceptions", "turn_off_message_logging", "suppress_debug_info")
+LITELLM_LOGGERS = ("LiteLLM", "LiteLLM Router", "LiteLLM Proxy")
+
 
 @dataclass(frozen=True)
 class ModelConfig:
@@ -47,6 +56,7 @@ class ModelConfig:
     max_tokens: int
     provider: str | None = None  # amendment 1: pin one OpenRouter provider
     fee_percent: float = 0.0     # amendment 1: OpenRouter's fee on top of the price
+    timeout_seconds: float | None = None  # E1 change 5: None means LiteLLM's default
 
 
 @dataclass(frozen=True)
@@ -92,6 +102,19 @@ def api_key_env(model: ModelConfig) -> str:
     return "OPENROUTER_API_KEY" if is_openrouter(model) else "ANTHROPIC_API_KEY"
 
 
+def configure_litellm(environ: Mapping[str, str]) -> None:
+    """Turn on LiteLLM's redaction switches, refuse LITELLM_LOG=DEBUG, and remove LiteLLM's
+    own stderr handler (E1 change 3). Called first thing in create_app."""
+    # M1a. value = environ.get(LITELLM_LOG_VAR, ""). If value.strip().upper() == "DEBUG",
+    #      raise RuntimeError with a message that names LITELLM_LOG and says debug logging
+    #      prints every prompt. Do this before changing anything.
+    # M1b. For each name in LITELLM_FLAGS: setattr(litellm, name, True).
+    # M1c. For each name in LITELLM_LOGGERS: logger = logging.getLogger(name), then
+    #      logger.removeHandler(litellm._logging.handler). removeHandler does nothing if
+    #      the handler isn't there, and leaves every other handler.
+    raise NotImplementedError("E1 change 3: configure_litellm")
+
+
 def load_router_config(path: Path) -> RouterConfig:
     """Read and check the YAML file. Raise ValueError on a broken file."""
     # 1a. Read the file with yaml.safe_load. A missing file or bad YAML is a ValueError.
@@ -127,6 +150,10 @@ def load_router_config(path: Path) -> RouterConfig:
         if isinstance(fee, bool) or not isinstance(fee, int | float) or fee < 0:
             raise ValueError(f"{path}: model {alias}: fee_percent must be a number >= 0")
 
+        # T1a (E1 change 5). timeout = entry.get("timeout_seconds"). If it is not None, it
+        #      must be a number > 0 and not a bool, the same way as fee above; otherwise
+        #      raise ValueError naming timeout_seconds. Pass
+        #      timeout_seconds=float(timeout) if timeout is not None else None in 1d.
         # 1d. Build a ModelConfig for it.
         models[alias] = ModelConfig(
             alias=alias,
@@ -239,6 +266,8 @@ def call_model(
     }
     if tools:
         kwargs["tools"] = tools
+    # T1b (E1 change 5). If chosen.timeout_seconds is not None:
+    #      kwargs["timeout"] = chosen.timeout_seconds. Unset: send no timeout key at all.
     # Amendment 1: a pinned OpenRouter provider, with no fallback to another one.
     if chosen.provider:
         kwargs["extra_body"] = {"provider": {"order": [chosen.provider], "allow_fallbacks": False}}
