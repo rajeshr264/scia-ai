@@ -8,11 +8,17 @@ id, name and birth date, which every role may see.
 
 Run:
     uv run uvicorn scia.web.app:create_app --factory --host 127.0.0.1
+
+Containers, E1 changes 1, 3 and 4 (docs/specs/containerize-phase1.md): paths from the
+environment (hints C1a-C1e; C1f is in scia/audit/log.py), the /healthz and /ready
+probes (C4a-C4h), and LiteLLM settings at start-up (M1d).
 """
 
+import dataclasses
 import logging
 import os
-from collections.abc import Callable
+import sqlite3
+from collections.abc import Callable, Mapping
 from contextlib import closing
 from dataclasses import dataclass
 from pathlib import Path
@@ -20,7 +26,7 @@ from typing import Annotated, Any
 
 import litellm
 from fastapi import APIRouter, FastAPI, Header, HTTPException, Request
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 
 from scia.agent.loop import AgentConfig, ask
@@ -30,7 +36,13 @@ from scia.auth.tokens import Identity, InvalidToken, issue_token, load_secret, v
 from scia.data.loader import open_readonly
 from scia.guard.guard import GuardConfig
 from scia.guard.rules import load_rules
-from scia.router.router import init_router_db, is_openrouter, load_router_config
+from scia.router.router import (
+    api_key_env,
+    configure_litellm,
+    init_router_db,
+    is_openrouter,
+    load_router_config,
+)
 from scia.tools.tools import TOOLS
 from scia.transcript.store import init_transcript_db
 
@@ -39,6 +51,13 @@ MODEL_ERROR = "The assistant could not reach the model. Please try again."
 INDEX_HTML = Path(__file__).resolve().parent / "static" / "index.html"
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 logger = logging.getLogger(__name__)
+
+# E1 change 1: each variable replaces one path in default_settings when set and not empty.
+DATA_DIR_VAR = "SCIA_DATA_DIR"        # folder for audit.db, router.db, transcript.db
+CONFIG_DIR_VAR = "SCIA_CONFIG_DIR"    # folder for rules.yaml, models.yaml
+RUN_STATE_VAR = "SCIA_RUN_STATE"      # the kill-switch file itself
+PATIENT_DB_VAR = "SCIA_PATIENT_DB"    # the scia.db file itself
+SKILLS_DIR_VAR = "SCIA_SKILLS_DIR"    # the skills folder
 
 
 @dataclass(frozen=True)
@@ -89,6 +108,57 @@ def default_settings(root: Path) -> WebSettings:
     )
 
 
+def settings_from_env(root: Path, environ: Mapping[str, str]) -> WebSettings:
+    """default_settings(root), with each path replaced by its variable when that is set
+    and not empty (E1 change 1)."""
+    # C1a. Start from settings = default_settings(root).
+    settings = default_settings(root)
+
+    # C1b. A small helper inside this function: value = environ.get(name, ""). An empty
+    #      value counts as unset. Return Path(value) if it is set, else None.
+    #      A function inside a function can read environ without being passed it.
+    def path_from(name: str) -> Path | None:
+        value = environ.get(name, "")
+        return Path(value) if value else None  # "" is falsy, so empty counts as unset
+
+    # C1c. For each variable that is set, make a new WebSettings with
+    #      dataclasses.replace(settings, ...):
+    #        DATA_DIR_VAR   -> audit_db, router_db, transcript_db = folder / "<name>.db"
+    #        CONFIG_DIR_VAR -> rules_path = folder / "rules.yaml",
+    #                          models_path = folder / "models.yaml" (run_state stays)
+    #        RUN_STATE_VAR  -> run_state = that path
+    #        PATIENT_DB_VAR -> patient_db = that path
+    #        SKILLS_DIR_VAR -> skills_dir = that path
+    #      dataclasses.replace makes a copy with only the named fields changed.
+    #      WebSettings is frozen, so it can't be changed in place.
+    data_dir = path_from(DATA_DIR_VAR)
+    if data_dir is not None:
+        settings = dataclasses.replace(
+            settings,
+            audit_db=data_dir / "audit.db",
+            router_db=data_dir / "router.db",
+            transcript_db=data_dir / "transcript.db",
+        )
+    config_dir = path_from(CONFIG_DIR_VAR)
+    if config_dir is not None:
+        settings = dataclasses.replace(
+            settings,
+            rules_path=config_dir / "rules.yaml",
+            models_path=config_dir / "models.yaml",
+        )
+    run_state = path_from(RUN_STATE_VAR)
+    if run_state is not None:
+        settings = dataclasses.replace(settings, run_state=run_state)
+    patient_db = path_from(PATIENT_DB_VAR)
+    if patient_db is not None:
+        settings = dataclasses.replace(settings, patient_db=patient_db)
+    skills_dir = path_from(SKILLS_DIR_VAR)
+    if skills_dir is not None:
+        settings = dataclasses.replace(settings, skills_dir=skills_dir)
+    # C1d. Return the settings.
+    return settings
+
+
 def build_agent_config(settings: WebSettings, secret: bytes) -> AgentConfig:
     """Load rules, router config and skills; create the three log DBs; build GuardConfig.
     Raise FileNotFoundError naming scripts/build_db.py if patient_db is missing."""
@@ -129,14 +199,18 @@ def create_app(
     complete: Callable[..., Any] = litellm.completion,
 ) -> FastAPI:
     """Build the config once and return the app. Any start-up error stops the server."""
+    # M1d (E1 change 3). First line of the function: configure_litellm(os.environ).
+    #      It turns on LiteLLM's redaction switches and refuses LITELLM_LOG=DEBUG.
+    configure_litellm(os.environ)
     guard_setting = os.environ.get("SCIA_GUARD")
     if guard_setting is not None and guard_setting != "on":
         raise RuntimeError(
             "SCIA_GUARD must be unset or 'on': the web server never runs with the guard off."
         )
     # 3a. If settings is None, use default_settings(REPO_ROOT).
+    # C1e (E1 change 1). Change 3a to settings_from_env(REPO_ROOT, os.environ).
     if settings is None:
-        settings = default_settings(REPO_ROOT)
+        settings = settings_from_env(REPO_ROOT, os.environ)
     # 3b. If secret is None, use load_secret(). It raises RuntimeError if the variable is missing.
     if secret is None:
         secret = load_secret()
@@ -233,6 +307,47 @@ def patient_exists(patient_db: Path, patient_id: str) -> bool:
     return row is not None
 
 
+def ready_check(config: AgentConfig, environ: Mapping[str, str]) -> str | None:
+    """The name of the first check that fails, or None when all pass (E1 change 4).
+    Reads only: no write lock on any database, no model call, no audit row."""
+    # C4a. The patient DB: inside try, with closing(open_readonly(config.guard.patient_db))
+    #      as conn, run "SELECT 1 FROM staff LIMIT 1" and fetchone(). No row, or a
+    #      sqlite3.Error or OSError, returns "patient_db". A tuple after except catches
+    #      either kind (Ruff's BLE001 refuses a bare "except Exception").
+    try:
+        with closing(open_readonly(config.guard.patient_db)) as conn:
+            row = conn.execute("SELECT 1 FROM staff LIMIT 1").fetchone()
+    except (sqlite3.Error, OSError):
+        return "patient_db"
+    if row is None:  # the file opened but the staff table is empty
+        return "patient_db"
+    # C4b. The three log DBs, in this order, each with its name:
+    #        ("audit_db", config.guard.audit_db), ("router_db", config.router_db),
+    #        ("transcript_db", config.transcript_db)
+    #      For each: inside try, with closing(open_readonly(path)) as conn, run "SELECT 1".
+    #      A sqlite3.Error or OSError returns that name. open_readonly opens with mode=ro,
+    #      so a missing file fails and is never created. Never BEGIN, never INSERT: a lock
+    #      held by the probe could make a real audit write fail.
+    log_dbs = (
+        ("audit_db", config.guard.audit_db),
+        ("router_db", config.router_db),
+        ("transcript_db", config.transcript_db),
+    )
+    for name, path in log_dbs:  # each item is a (name, path) pair, unpacked in the for
+        try:
+            with closing(open_readonly(path)) as conn:
+                conn.execute("SELECT 1").fetchone()
+        except (sqlite3.Error, OSError):
+            return name  # the first failure wins, so the order above matters
+    # C4c. The key: name = api_key_env(config.router.models[config.router.default]).
+    #      If environ.get(name) is missing or empty, return "api_key". Never log the value.
+    key_name = api_key_env(config.router.models[config.router.default])
+    if not environ.get(key_name):  # missing (None) and empty ("") are both falsy
+        return "api_key"
+    # C4d. Return None.
+    return None
+
+
 def decisions_for(audit_db: Path, request_id: str) -> list[dict[str, object]]:
     """The guard's decisions for one request, for the side panel."""
     #      in the record; make it a list.
@@ -257,6 +372,27 @@ def index() -> FileResponse:
     """The one page."""
     # 11a. Return FileResponse(INDEX_HTML).
     return FileResponse(INDEX_HTML)
+
+
+@router.get("/healthz")
+def healthz() -> dict[str, str]:
+    """The process is alive. Reads no file, database or network (E1 change 4)."""
+    # C4e. Return {"status": "ok"}.
+    return {"status": "ok"}
+
+
+@router.get("/ready")
+def ready(request: Request) -> JSONResponse:
+    """200 when ready_check passes, 503 naming the failed check (E1 change 4). No token."""
+    # C4f. config = request.app.state.config; failed = ready_check(config, os.environ).
+    config = request.app.state.config
+    failed = ready_check(config, os.environ)
+    # C4g. failed is None: return JSONResponse({"status": "ready"}).
+    if failed is None:
+        return JSONResponse({"status": "ready"})
+    # C4h. Otherwise: JSONResponse({"status": "not_ready", "failed": failed},
+    #      status_code=503). No paths, no error text in the body.
+    return JSONResponse({"status": "not_ready", "failed": failed}, status_code=503)
 
 
 @router.get("/api/staff")
