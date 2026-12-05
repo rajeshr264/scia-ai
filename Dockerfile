@@ -44,8 +44,8 @@ COPY --from=build /app /app
 
 # A fixed non-root user with no login shell. The mount folders are made here and owned
 # by that user, so a new volume mounted on them takes the same owner.
-RUN groupadd --system --gid 10001 scia \
-    && useradd --system --uid 10001 --gid 10001 --no-create-home \
+RUN groupadd --gid 10001 scia \
+    && useradd --uid 10001 --gid 10001 --no-create-home \
        --shell /usr/sbin/nologin scia \
     && mkdir -p /app/patients /app/state /app/run \
     && chown 10001:10001 /app/patients /app/state /app/run
