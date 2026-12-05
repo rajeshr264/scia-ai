@@ -1,6 +1,6 @@
 # Containers, Phase 1, E2: the Dockerfile
 
-- **Status:** Approved by the Developer on 2026-12-05, with the default answer to every open question (G1 to G5).
+- **Status:** Approved by the Developer on 2026-12-05, with the default answer to every open question (G1 to G5). Built on 2026-12-05: the check below passed on the laptop (arm64, Colima). Results: [devlog, 2026-12-05](../devlog/2026-12-05-container-e2-first-run.md).
 - **Drafted:** 2026-12-05, by Claude, from `main` at eafb686 (E1 merged).
 - **Builds on:** [containers Phase 1, section E2](containerize-phase1.md#e2-dockerfile), approved on 2026-12-04. This spec turns that section into files, and adds what a read of the code found since.
 
