@@ -188,6 +188,7 @@ def create_app(
     """Build the config once and return the app. Any start-up error stops the server."""
     # M1d (E1 change 3). First line of the function: configure_litellm(os.environ).
     #      It turns on LiteLLM's redaction switches and refuses LITELLM_LOG=DEBUG.
+    configure_litellm(os.environ)
     guard_setting = os.environ.get("SCIA_GUARD")
     if guard_setting is not None and guard_setting != "on":
         raise RuntimeError(
