@@ -1,0 +1,113 @@
+# The SCIA web app. Spec: docs/specs/containerize-e3-kubernetes.md.
+# One copy only: the state volume holds SQLite files that must have one writer.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scia-web
+  namespace: scia
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: scia-web
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: scia-web
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: web
+          image: scia:dev
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 8000
+          # The path variables come from the image. Only the two secrets are set here.
+          env:
+            - name: ANTHROPIC_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: scia-secrets
+                  key: ANTHROPIC_API_KEY
+            - name: SCIA_TOKEN_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: scia-secrets
+                  key: SCIA_TOKEN_SECRET
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          # Measured 2026-12-05: about 219 MiB idle. Limit is twice that, rounded up.
+          # Revisit after the timing run (E6).
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 512Mi
+          # Probe numbers are provisional until the timing run (E6).
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 2
+            failureThreshold: 30
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 20
+            timeoutSeconds: 2
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+          volumeMounts:
+            - name: patients
+              mountPath: /app/patients
+              readOnly: true
+            - name: config
+              mountPath: /app/config
+              readOnly: true
+            # Whole folder, no subPath: a subPath mount never sees ConfigMap updates.
+            - name: run-state
+              mountPath: /app/run
+              readOnly: true
+            - name: state
+              mountPath: /app/state
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: patients
+          persistentVolumeClaim:
+            claimName: scia-patients
+            readOnly: true
+        - name: config
+          configMap:
+            name: scia-config
+        - name: run-state
+          configMap:
+            name: scia-run-state
+        - name: state
+          persistentVolumeClaim:
+            claimName: scia-state
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi

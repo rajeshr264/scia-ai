@@ -1,0 +1,28 @@
+# The two volumes. Spec: docs/specs/containerize-e3-kubernetes.md, Phase 1 section E3.
+# On k3s these use the default local-path storage: a folder on one node's disk.
+---
+# scia.db, written by the build Job, read-only in the web pod. Stands in for patient
+# records, so it never ships inside the image.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: scia-patients
+  namespace: scia
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 100Mi
+---
+# audit.db, transcript.db and router.db: records that must be kept. One writer only,
+# so the Deployment runs one replica with Recreate.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: scia-state
+  namespace: scia
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 1Gi
