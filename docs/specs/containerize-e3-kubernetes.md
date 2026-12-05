@@ -1,6 +1,6 @@
 # Containers, Phase 1, E3: Kubernetes files, volumes and config
 
-- **Status:** Approved by the Developer on 2026-12-05, with the default answer to every open question (H1 to H8).
+- **Status:** Approved by the Developer on 2026-12-05, with the default answer to every open question (H1 to H8). Built on 2026-12-05: the check below passed on k3s in Colima (one node, arm64). Results: [devlog, 2026-12-05](../devlog/2026-12-05-container-e3-first-run.md).
 - **Drafted:** 2026-12-05, by Claude, from `main` at 2b21394 (E2 merged).
 - **Builds on:** [containers Phase 1, section E3](containerize-phase1.md#e3-volumes-and-config) and the [E2 spec](containerize-e2-dockerfile.md). This spec turns E3 into files, answers what E3 left open for the laptop, and adds what a read of the code found.
 
