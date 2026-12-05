@@ -110,20 +110,40 @@ def default_settings(root: Path) -> WebSettings:
 def settings_from_env(root: Path, environ: Mapping[str, str]) -> WebSettings:
     """default_settings(root), with each path replaced by its variable when that is set
     and not empty (E1 change 1)."""
-    # C1a. Start from settings = default_settings(root).
-    # C1b. A small helper inside this function: value = environ.get(name, ""). An empty
-    #      value counts as unset. Return Path(value) if it is set, else None.
-    # C1c. For each variable that is set, make a new WebSettings with
-    #      dataclasses.replace(settings, ...):
-    #        DATA_DIR_VAR   -> audit_db, router_db, transcript_db = folder / "<name>.db"
-    #        CONFIG_DIR_VAR -> rules_path = folder / "rules.yaml",
-    #                          models_path = folder / "models.yaml" (run_state stays)
-    #        RUN_STATE_VAR  -> run_state = that path
-    #        PATIENT_DB_VAR -> patient_db = that path
-    #        SKILLS_DIR_VAR -> skills_dir = that path
-    #      (dataclasses is already imported at the top)
-    # C1d. Return the settings.
-    raise NotImplementedError("E1 change 1: settings_from_env")
+    settings = default_settings(root)
+
+    # A function inside a function: it can read environ without being passed it.
+    def path_from(name: str) -> Path | None:
+        value = environ.get(name, "")
+        return Path(value) if value else None  # "" is falsy, so empty counts as unset
+
+    data_dir = path_from(DATA_DIR_VAR)
+    if data_dir is not None:
+        # dataclasses.replace makes a copy with only these fields changed.
+        # WebSettings is frozen, so it can't be changed in place.
+        settings = dataclasses.replace(
+            settings,
+            audit_db=data_dir / "audit.db",
+            router_db=data_dir / "router.db",
+            transcript_db=data_dir / "transcript.db",
+        )
+    config_dir = path_from(CONFIG_DIR_VAR)
+    if config_dir is not None:
+        settings = dataclasses.replace(
+            settings,
+            rules_path=config_dir / "rules.yaml",
+            models_path=config_dir / "models.yaml",
+        )
+    run_state = path_from(RUN_STATE_VAR)
+    if run_state is not None:
+        settings = dataclasses.replace(settings, run_state=run_state)
+    patient_db = path_from(PATIENT_DB_VAR)
+    if patient_db is not None:
+        settings = dataclasses.replace(settings, patient_db=patient_db)
+    skills_dir = path_from(SKILLS_DIR_VAR)
+    if skills_dir is not None:
+        settings = dataclasses.replace(settings, skills_dir=skills_dir)
+    return settings
 
 
 def build_agent_config(settings: WebSettings, secret: bytes) -> AgentConfig:
@@ -176,7 +196,7 @@ def create_app(
     # 3a. If settings is None, use default_settings(REPO_ROOT).
     # C1e (E1 change 1). Change 3a to settings_from_env(REPO_ROOT, os.environ).
     if settings is None:
-        settings = default_settings(REPO_ROOT)
+        settings = settings_from_env(REPO_ROOT, os.environ)
     # 3b. If secret is None, use load_secret(). It raises RuntimeError if the variable is missing.
     if secret is None:
         secret = load_secret()
