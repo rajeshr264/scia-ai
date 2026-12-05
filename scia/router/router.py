@@ -158,6 +158,11 @@ def load_router_config(path: Path) -> RouterConfig:
         #      must be a number > 0 and not a bool, the same way as fee above; otherwise
         #      raise ValueError naming timeout_seconds. Pass
         #      timeout_seconds=float(timeout) if timeout is not None else None in 1d.
+        timeout = entry.get("timeout_seconds")
+        if timeout is not None and (
+            isinstance(timeout, bool) or not isinstance(timeout, int | float) or timeout <= 0
+        ):
+            raise ValueError(f"{path}: model {alias}: timeout_seconds must be a number > 0")
         # 1d. Build a ModelConfig for it.
         models[alias] = ModelConfig(
             alias=alias,
@@ -167,6 +172,7 @@ def load_router_config(path: Path) -> RouterConfig:
             max_tokens=max_tokens,
             provider=provider,
             fee_percent=float(fee),
+            timeout_seconds=float(timeout) if timeout is not None else None,
         )
 
     # 1e. The default alias is one of the models.
@@ -272,6 +278,8 @@ def call_model(
         kwargs["tools"] = tools
     # T1b (E1 change 5). If chosen.timeout_seconds is not None:
     #      kwargs["timeout"] = chosen.timeout_seconds. Unset: send no timeout key at all.
+    if chosen.timeout_seconds is not None:
+        kwargs["timeout"] = chosen.timeout_seconds
     # Amendment 1: a pinned OpenRouter provider, with no fallback to another one.
     if chosen.provider:
         kwargs["extra_body"] = {"provider": {"order": [chosen.provider], "allow_fallbacks": False}}
