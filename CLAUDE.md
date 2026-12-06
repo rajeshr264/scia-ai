@@ -9,7 +9,7 @@ Read `docs/PRD.md` and `docs/adr/` before any task. Requirement numbers (R1, R2,
 1. **Spec.** Draft a short spec and wait for the Developer's approval. Save the approved spec to `docs/specs/<module>.md`.
 2. **Tests.** Write the unit tests from the approved spec. They must fail before any code exists.
 3. **Stubs.** Create the module files with function names, inputs, outputs and a one-line hint in each body. No working code.
-4. **Code.** The Developer writes the code. Do not write module code. If he is stuck, give a hint first; show code only when he asks.
+4. **Code.** Claude Code writes the code that passes the test; show code only when he asks.
 5. **Done.** All tests pass, then commit.
 
 A spec names the files and function signatures, says what is out of scope, and ends with one check that proves the module works.
