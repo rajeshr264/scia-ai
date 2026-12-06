@@ -75,7 +75,18 @@ def http_post(url: str, body: dict, headers: dict) -> tuple[int, dict]:
     #     return response.status, json.loads(response.read()).
     # 1c. except urllib.error.HTTPError as error: return error.code, {}.
     #     urlopen raises for 4xx and 5xx; the caller only needs the code.
-    raise NotImplementedError("E6: http_post")
+    data = json.dumps(body).encode("utf-8")
+    request = urllib.request.Request(
+        url,
+        data=data,
+        headers={"Content-Type": "application/json", **headers},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=HTTP_TIMEOUT) as response:
+            return response.status, json.loads(response.read())
+    except urllib.error.HTTPError as error:
+        return error.code, {}
 
 
 def ask_many(
@@ -101,14 +112,31 @@ def ask_many(
     #     Asked(str(reply.get("request_id", "")), wall, status, found). The answer goes
     #     no further than this line.
     # 2f. Rule 4: if status != 200, break after appending. Return the list.
-    raise NotImplementedError("E6: ask_many")
+    status, reply = post(f"{base_url}/api/login", {"staff_id": staff_id}, {})
+    if status != 200:
+        raise RuntimeError(f"Login as {staff_id} failed with HTTP {status}")
+    headers = {"Authorization": f"Bearer {reply['token']}"}
+    body = {"patient_id": patient_id, "question": question}
+    asked: list[Asked] = []
+    for _ in range(runs):
+        start = clock()
+        status, reply = post(f"{base_url}/api/ask", body, headers)
+        wall = clock() - start
+        answer = str(reply.get("answer", "")).lower()
+        found = status == 200 and all(text.lower() in answer for text in expect)
+        asked.append(Asked(str(reply.get("request_id", "")), wall, status, found))
+        if status != 200:
+            break
+    return asked
 
 
 def _seconds(started_at: str, ended_at: str) -> float:
     """Seconds between two step times written in TIME_FORMAT."""
     # 3a. Parse both with datetime.strptime(text, TIME_FORMAT).
     # 3b. Return (end - start).total_seconds().
-    raise NotImplementedError("E6: _seconds")
+    start = datetime.strptime(started_at, TIME_FORMAT)
+    end = datetime.strptime(ended_at, TIME_FORMAT)
+    return (end - start).total_seconds()
 
 
 def read_timing(router_db: Path, transcript_db: Path, request_id: str) -> TurnTiming:
@@ -123,7 +151,29 @@ def read_timing(router_db: Path, transcript_db: Path, request_id: str) -> TurnTi
     #     and cost; slowest_model_call = max(..., default=0.0); tool_calls = number of
     #     tool rows; tool_seconds = sum of _seconds(start, end).
     # 4d. An unknown request_id gives empty lists, so every field is 0. No special case.
-    raise NotImplementedError("E6: read_timing")
+    with closing(open_readonly(router_db)) as conn:
+        calls = conn.execute(
+            "SELECT seconds, input_tokens, output_tokens, cost_usd FROM calls "
+            "WHERE request_id = ?",
+            (request_id,),
+        ).fetchall()
+    with closing(open_readonly(transcript_db)) as conn:
+        tools = conn.execute(
+            "SELECT started_at, ended_at FROM steps "
+            "WHERE request_id = ? AND kind = 'tool_call'",
+            (request_id,),
+        ).fetchall()
+    return TurnTiming(
+        request_id=request_id,
+        model_calls=len(calls),
+        model_seconds=sum(seconds for seconds, _, _, _ in calls),
+        slowest_model_call=max((seconds for seconds, _, _, _ in calls), default=0.0),
+        tool_calls=len(tools),
+        tool_seconds=sum(_seconds(start, end) for start, end in tools),
+        input_tokens=sum(tokens for _, tokens, _, _ in calls),
+        output_tokens=sum(tokens for _, _, tokens, _ in calls),
+        cost_usd=sum(cost for _, _, _, cost in calls),
+    )
 
 
 def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
@@ -134,7 +184,16 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
     #     each name in SUMMARY_TIMES + SUMMARY_COUNTS.
     # 5c. summary["slowest_model_call"] = the max over rows; summary["cost_usd"] = the
     #     sum over rows. Return summary.
-    raise NotImplementedError("E6: summarize")
+    def spread(name: str) -> dict[str, float]:
+        values = [row[name] for row in rows]
+        return {"min": min(values), "median": statistics.median(values), "max": max(values)}
+
+    summary: dict[str, Any] = {"questions": len(rows)}
+    for name in SUMMARY_TIMES + SUMMARY_COUNTS:
+        summary[name] = spread(name)
+    summary["slowest_model_call"] = max(row["slowest_model_call"] for row in rows)
+    summary["cost_usd"] = sum(row["cost_usd"] for row in rows)
+    return summary
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -158,7 +217,45 @@ def main(argv: Sequence[str] | None = None) -> int:
     #     wall - model_seconds - tool_seconds. Print json.dumps(row); keep row in a list.
     # 6f. report: if there were rows, print json.dumps({"summary": summarize(rows)}).
     #     Return 0.
-    raise NotImplementedError("E6: main")
+    parser = argparse.ArgumentParser(description="Time questions through SCIA (spec E6).")
+    commands = parser.add_subparsers(dest="command", required=True)
+    ask = commands.add_parser("ask", help="ask one question several times")
+    ask.add_argument("--url", required=True)
+    ask.add_argument("--staff", required=True)
+    ask.add_argument("--patient", required=True)
+    ask.add_argument("--question", required=True)
+    ask.add_argument("--runs", type=int, required=True)
+    ask.add_argument("--expect", action="append", default=[])
+    report = commands.add_parser("report", help="read the ask lines on stdin")
+    report.add_argument("--router-db", type=Path)
+    report.add_argument("--transcript-db", type=Path)
+    args = parser.parse_args(argv)
+
+    if args.command == "ask":
+        asked_list = ask_many(
+            args.url, args.staff, args.patient, args.question, args.runs,
+            expect=args.expect, post=http_post,
+        )
+        for asked in asked_list:
+            print(json.dumps(asdict(asked)))
+        return 0
+
+    data_dir = Path(os.environ.get("SCIA_DATA_DIR") or ROOT / "data")
+    router_db = args.router_db or data_dir / "router.db"
+    transcript_db = args.transcript_db or data_dir / "transcript.db"
+    rows: list[dict[str, Any]] = []
+    for line in sys.stdin:
+        if not line.strip():
+            continue
+        asked_line = json.loads(line)
+        row = asdict(read_timing(router_db, transcript_db, asked_line["request_id"]))
+        row["wall_seconds"] = asked_line["wall_seconds"]
+        row["server_seconds"] = row["wall_seconds"] - row["model_seconds"] - row["tool_seconds"]
+        print(json.dumps(row))
+        rows.append(row)
+    if rows:
+        print(json.dumps({"summary": summarize(rows)}))
+    return 0
 
 
 if __name__ == "__main__":
