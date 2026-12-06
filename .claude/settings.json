@@ -1,0 +1,1 @@
+{ "statusLine": { "type": "command", "command": "python3 scripts/statusline_save_usage.py" } }
