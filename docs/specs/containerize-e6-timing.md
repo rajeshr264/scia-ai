@@ -1,6 +1,6 @@
 # Containers, Phase 1, E6: timing one typical and one slow turn (paid)
 
-- **Status:** Approved by the Developer on 2026-12-05, with the default answer to every open question (J1 to J6). The paid run still needs a separate go from the Developer, after the script is built and its tests pass.
+- **Status:** Approved by the Developer on 2026-12-05, with the default answer to every open question (J1 to J6). The paid run was done on 2026-12-05, after the Developer's go: all 20 questions answered, $0.0072. Results: [devlog, 2026-12-05](../devlog/2026-12-05-container-e6-timing.md). `timeout_seconds` is proposed (30 s), not yet set: check step 4 waits for the Developer's approval.
 - **Drafted:** 2026-12-05, by Claude, from `main` at dc4de7f (E3 merged).
 - **Builds on:** [containers Phase 1, section E6](containerize-phase1.md#e6-timing-one-typical-and-one-slow-turn-paid-approved-separately), plus the [E2](containerize-e2-dockerfile.md) and [E3](containerize-e3-kubernetes.md) specs.
 

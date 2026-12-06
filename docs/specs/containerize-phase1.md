@@ -1,6 +1,6 @@
 # Containers, Phase 1, step 1: inventory and draft spec
 
-- **Status:** Approved by the Developer on 2026-12-04, with seven changes, all made below. E1 is built (2026-12-05): all five changes, with `uv run pytest` at 1039 passed, 4 skipped. E2 is built (2026-12-05), in its own spec, [containers E2](containerize-e2-dockerfile.md). E3 is built (2026-12-05), in its own spec, [containers E3](containerize-e3-kubernetes.md). E6, the paid timing run, is not done.
+- **Status:** Approved by the Developer on 2026-12-04, with seven changes, all made below. E1 is built (2026-12-05): all five changes, with `uv run pytest` at 1039 passed, 4 skipped. E2 is built (2026-12-05), in its own spec, [containers E2](containerize-e2-dockerfile.md). E3 is built (2026-12-05), in its own spec, [containers E3](containerize-e3-kubernetes.md). E6, the paid timing run, was done on 2026-12-05, in its own spec, [containers E6](containerize-e6-timing.md); the timeout it proposes is not set yet.
 - **Drafted:** 2026-12-04, by Claude, from a read of the code on branch `container-phase1` (from `main` at fdf6b8c).
 - **How it was made:** by reading the code. After the review, two checks were run: the error-log test (D1) and the LiteLLM price check (E7). Neither made a paid model call. No image was built.
 - **Background:** the [decision log of 2026-12-04](../devlog/2026-12-04-temporal-containers-simulation-decisions.md). Pick 11 says SCIA state moves to Postgres, "to be confirmed with the Phase 1 state table". Section B is that table.
