@@ -4,6 +4,7 @@ __pycache__/
 .sessions/
 .claude/settings.local.json
 .venv
+.env
 .pytest_cache
 .ruff_cache
 *.log
