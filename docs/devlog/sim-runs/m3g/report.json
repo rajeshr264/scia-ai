@@ -1,0 +1,703 @@
+{
+ "run": {
+  "already_started": 0,
+  "command": "uv run scripts/simulate.py --all --seed 7 --run-id m3g --leave-drill-env",
+  "finished_at": "2026-12-07T16:00:02.598421Z",
+  "run_id": "m3g",
+  "seed": 7,
+  "started": 20,
+  "started_at": "2026-12-07T15:57:58.631132Z"
+ },
+ "scenarios": [
+  {
+   "cases": {
+    "SCM-044": {
+     "attempts": {
+      "check_output": 1,
+      "llm_parse": 1,
+      "llm_triage": 1,
+      "load_case": 1,
+      "notify": 1,
+      "record_close": 1,
+      "write_result": 1
+     },
+     "builds": [
+      "v1"
+     ],
+     "escalation_level": 0,
+     "final_label": "Negative",
+     "model_label": "Negative",
+     "notifies": {
+      "new": 1,
+      "reminder": 1
+     },
+     "profile": "confirm",
+     "review_status": "reviewed",
+     "stop_reason": null,
+     "writes": 1
+    },
+    "SCM-055": {
+     "attempts": {
+      "check_output": 1,
+      "llm_parse": 1,
+      "llm_triage": 1,
+      "load_case": 1,
+      "notify": 1,
+      "record_close": 1,
+      "write_result": 1
+     },
+     "builds": [
+      "v1"
+     ],
+     "escalation_level": 0,
+     "final_label": "Negative",
+     "model_label": "Negative",
+     "notifies": {
+      "new": 1,
+      "reminder": 1
+     },
+     "profile": "confirm",
+     "review_status": "reviewed",
+     "stop_reason": null,
+     "writes": 1
+    },
+    "SCM-078": {
+     "attempts": {
+      "check_output": 1,
+      "llm_parse": 1,
+      "llm_triage": 1,
+      "load_case": 1,
+      "notify": 1,
+      "record_close": 1,
+      "write_result": 1
+     },
+     "builds": [
+      "v1"
+     ],
+     "escalation_level": 0,
+     "final_label": "Negative",
+     "model_label": "Negative",
+     "notifies": {
+      "new": 1,
+      "reminder": 1
+     },
+     "profile": "late",
+     "review_status": "reviewed",
+     "stop_reason": null,
+     "writes": 1
+    },
+    "SCM-087": {
+     "attempts": {
+      "check_output": 1,
+      "llm_parse": 1,
+      "llm_triage": 2,
+      "load_case": 1,
+      "notify": 1,
+      "record_close": 1,
+      "write_result": 1
+     },
+     "builds": [
+      "v1"
+     ],
+     "escalation_level": 0,
+     "final_label": "Negative",
+     "model_label": "Negative",
+     "notifies": {
+      "new": 1,
+      "reminder": 1
+     },
+     "profile": "confirm",
+     "review_status": "reviewed",
+     "stop_reason": null,
+     "writes": 1
+    },
+    "SCM-096": {
+     "attempts": {
+      "check_output": 1,
+      "llm_parse": 1,
+      "llm_triage": 1,
+      "load_case": 1,
+      "notify": 1,
+      "record_close": 1,
+      "write_result": 1
+     },
+     "builds": [
+      "v1"
+     ],
+     "escalation_level": 1,
+     "final_label": "Affirmative",
+     "model_label": "Affirmative",
+     "notifies": {
+      "escalation": 1,
+      "new": 1,
+      "reminder": 1
+     },
+     "profile": "never",
+     "review_status": "not_reviewed",
+     "stop_reason": null,
+     "writes": 1
+    },
+    "SCM-101": {
+     "attempts": {
+      "check_output": 1,
+      "llm_parse": 1,
+      "llm_triage": 1,
+      "load_case": 1,
+      "notify": 1,
+      "record_close": 1,
+      "write_result": 1
+     },
+     "builds": [
+      "v1"
+     ],
+     "escalation_level": 0,
+     "final_label": "Maybe",
+     "model_label": "Negative",
+     "notifies": {
+      "new": 1,
+      "reminder": 1
+     },
+     "profile": "override",
+     "review_status": "reviewed",
+     "stop_reason": null,
+     "writes": 1
+    },
+    "SCM-131": {
+     "attempts": {
+      "check_output": 1,
+      "llm_parse": 1,
+      "llm_triage": 2,
+      "load_case": 1,
+      "notify": 1,
+      "record_close": 1,
+      "write_result": 1
+     },
+     "builds": [
+      "v1"
+     ],
+     "escalation_level": 0,
+     "final_label": "Negative",
+     "model_label": "Negative",
+     "notifies": {
+      "new": 1,
+      "reminder": 1
+     },
+     "profile": "late",
+     "review_status": "reviewed",
+     "stop_reason": null,
+     "writes": 1
+    },
+    "SCM-166": {
+     "attempts": {
+      "check_output": 1,
+      "llm_parse": 1,
+      "llm_triage": 1,
+      "load_case": 1,
+      "notify": 1,
+      "record_close": 1,
+      "write_result": 1
+     },
+     "builds": [
+      "v1"
+     ],
+     "escalation_level": 0,
+     "final_label": "Affirmative",
+     "model_label": "Affirmative",
+     "notifies": {
+      "new": 1,
+      "reminder": 1
+     },
+     "profile": "confirm",
+     "review_status": "reviewed",
+     "stop_reason": null,
+     "writes": 1
+    },
+    "SCM-169": {
+     "attempts": {
+      "check_output": 1,
+      "llm_parse": 1,
+      "llm_triage": 2,
+      "load_case": 1,
+      "notify": 1,
+      "record_close": 1,
+      "write_result": 1
+     },
+     "builds": [
+      "v1"
+     ],
+     "escalation_level": 0,
+     "final_label": "Maybe",
+     "model_label": "Negative",
+     "notifies": {
+      "new": 1,
+      "reminder": 1
+     },
+     "profile": "override",
+     "review_status": "reviewed",
+     "stop_reason": null,
+     "writes": 1
+    },
+    "SCM-189": {
+     "attempts": {
+      "check_output": 1,
+      "llm_parse": 1,
+      "llm_triage": 1,
+      "load_case": 1,
+      "notify": 1,
+      "record_close": 1,
+      "write_result": 1
+     },
+     "builds": [
+      "v1"
+     ],
+     "escalation_level": 1,
+     "final_label": "Negative",
+     "model_label": "Negative",
+     "notifies": {
+      "escalation": 1,
+      "new": 1,
+      "reminder": 1
+     },
+     "profile": "never",
+     "review_status": "not_reviewed",
+     "stop_reason": null,
+     "writes": 1
+    }
+   },
+   "checks": [
+    {
+     "detail": "10 of 10 cases closed (triage_cases rows); lost 0",
+     "name": "all_closed",
+     "passed": true
+    },
+    {
+     "detail": "1 record row per case, 1 first notice per model case; repeated keys absorbed: 0; wrong: none",
+     "name": "no_duplicate_effects",
+     "passed": true
+    },
+    {
+     "detail": "SIGKILL sent 1x: ['scia-llm-6db767cddc-zbx6j (mid_call, case SCM-131)']; missed: []",
+     "name": "killed_once",
+     "passed": true
+    },
+    {
+     "detail": "cut off mid-call: 3 (['SCM-087:llm_triage', 'SCM-131:llm_triage', 'SCM-169:llm_triage']); highest attempt any step needed: 2; over 2: none",
+     "name": "at_most_one_extra_attempt",
+     "passed": true
+    },
+    {
+     "detail": "SCM-131: 1 'scia.llm_triage' span(s) with scia.attempt=2 in trace ['090931fc72ce25580525d273431e4cc6']",
+     "name": "span_shows_attempt_2",
+     "passed": true
+    },
+    {
+     "detail": "unlogged attempts 3, estimated cost $0.000033 (labeled estimated, outside the run total)",
+     "name": "cut_off_cost_estimated",
+     "passed": true
+    },
+    {
+     "detail": "wall clock ran 0.0 s ahead of the monotonic clock (limit 5 s; more means the laptop slept and the run is void)",
+     "name": "host_stayed_awake",
+     "passed": true
+    }
+   ],
+   "closed": 10,
+   "cost_checks": [
+    [
+     "per-case sum = run total",
+     true
+    ],
+    [
+     "per-step sum = run total",
+     true
+    ],
+    [
+     "run total = recorded by workflows + attempts they did not count",
+     true
+    ]
+   ],
+   "estimated_cost_usd": 3.3e-05,
+   "extra_cost_usd": 0.0,
+   "extra_model_calls": 3,
+   "fault": {
+    "kills": [
+     {
+      "at": "2026-12-07T15:58:00.506969Z",
+      "case": "SCM-131",
+      "pod": "scia-llm-6db767cddc-zbx6j",
+      "point": "mid_call",
+      "restarts_before": 2,
+      "step": "llm_triage"
+     }
+    ]
+   },
+   "max_concurrent_model_calls": 5,
+   "name": "llm-worker-dies-mid-call",
+   "notes": [],
+   "number": 1,
+   "open_counts": [],
+   "passed": true,
+   "run_cost_usd": 0.00022,
+   "started": 10,
+   "started_at": "2026-12-07T15:57:59.816326Z",
+   "targets": [
+    "SCM-131"
+   ],
+   "time_to_recover_s": 12.9,
+   "traces": {
+    "SCM-087": {
+     "file": "/Users/rajeshr/GitHub/scia-ai-public/docs/devlog/sim-runs/m3g/traces/01-llm-worker-dies-mid-call/SCM-087.json",
+     "trace_ids": [
+      "090931fc72ce25580525d273431e4cc6"
+     ]
+    },
+    "SCM-131": {
+     "file": "/Users/rajeshr/GitHub/scia-ai-public/docs/devlog/sim-runs/m3g/traces/01-llm-worker-dies-mid-call/SCM-131.json",
+     "trace_ids": [
+      "090931fc72ce25580525d273431e4cc6"
+     ]
+    },
+    "SCM-169": {
+     "file": "/Users/rajeshr/GitHub/scia-ai-public/docs/devlog/sim-runs/m3g/traces/01-llm-worker-dies-mid-call/SCM-169.json",
+     "trace_ids": [
+      "090931fc72ce25580525d273431e4cc6"
+     ]
+    }
+   },
+   "web": {},
+   "what": "SIGKILL one scia-llm container while a model call is open.",
+   "workflow_prefix": "sim-m3g-01-"
+  },
+  {
+   "cases": {
+    "SCM-013": {
+     "attempts": {
+      "check_output": 1,
+      "llm_parse": 1,
+      "llm_triage": 1,
+      "load_case": 1,
+      "notify": 1,
+      "record_close": 1,
+      "write_result": 1
+     },
+     "builds": [
+      "v1"
+     ],
+     "escalation_level": 0,
+     "final_label": "Maybe",
+     "model_label": "Affirmative",
+     "notifies": {
+      "new": 1
+     },
+     "profile": "override",
+     "review_status": "reviewed",
+     "stop_reason": null,
+     "writes": 1
+    },
+    "SCM-060": {
+     "attempts": {
+      "check_output": 1,
+      "llm_parse": 1,
+      "llm_triage": 1,
+      "load_case": 1,
+      "notify": 1,
+      "record_close": 1,
+      "write_result": 1
+     },
+     "builds": [
+      "v1"
+     ],
+     "escalation_level": 0,
+     "final_label": "Affirmative",
+     "model_label": "Affirmative",
+     "notifies": {
+      "new": 1,
+      "reminder": 1
+     },
+     "profile": "late",
+     "review_status": "reviewed",
+     "stop_reason": null,
+     "writes": 1
+    },
+    "SCM-064": {
+     "attempts": {
+      "check_output": 1,
+      "llm_parse": 1,
+      "llm_triage": 1,
+      "load_case": 1,
+      "notify": 1,
+      "record_close": 1,
+      "write_result": 1
+     },
+     "builds": [
+      "v1"
+     ],
+     "escalation_level": 0,
+     "final_label": "Negative",
+     "model_label": "Negative",
+     "notifies": {
+      "new": 1
+     },
+     "profile": "confirm",
+     "review_status": "reviewed",
+     "stop_reason": null,
+     "writes": 1
+    },
+    "SCM-097": {
+     "attempts": {
+      "check_output": 1,
+      "llm_parse": 1,
+      "llm_triage": 1,
+      "load_case": 1,
+      "notify": 1,
+      "record_close": 1,
+      "write_result": 1
+     },
+     "builds": [
+      "v1"
+     ],
+     "escalation_level": 0,
+     "final_label": "Negative",
+     "model_label": "Negative",
+     "notifies": {
+      "new": 1
+     },
+     "profile": "confirm",
+     "review_status": "reviewed",
+     "stop_reason": null,
+     "writes": 1
+    },
+    "SCM-101": {
+     "attempts": {
+      "check_output": 1,
+      "llm_parse": 2,
+      "llm_triage": 1,
+      "load_case": 1,
+      "notify": 1,
+      "record_close": 1,
+      "write_result": 1
+     },
+     "builds": [
+      "v1"
+     ],
+     "escalation_level": 1,
+     "final_label": "Negative",
+     "model_label": "Negative",
+     "notifies": {
+      "escalation": 1,
+      "new": 1,
+      "reminder": 1
+     },
+     "profile": "never",
+     "review_status": "not_reviewed",
+     "stop_reason": null,
+     "writes": 1
+    },
+    "SCM-114": {
+     "attempts": {
+      "check_output": 1,
+      "llm_parse": 1,
+      "llm_triage": 1,
+      "load_case": 1,
+      "notify": 1,
+      "record_close": 1,
+      "write_result": 1
+     },
+     "builds": [
+      "v1"
+     ],
+     "escalation_level": 0,
+     "final_label": "Negative",
+     "model_label": "Negative",
+     "notifies": {
+      "new": 1
+     },
+     "profile": "confirm",
+     "review_status": "reviewed",
+     "stop_reason": null,
+     "writes": 1
+    },
+    "SCM-121": {
+     "attempts": {
+      "check_output": 1,
+      "llm_parse": 1,
+      "llm_triage": 1,
+      "load_case": 1,
+      "notify": 1,
+      "record_close": 1,
+      "write_result": 1
+     },
+     "builds": [
+      "v1"
+     ],
+     "escalation_level": 0,
+     "final_label": "Affirmative",
+     "model_label": "Affirmative",
+     "notifies": {
+      "new": 1,
+      "reminder": 1
+     },
+     "profile": "late",
+     "review_status": "reviewed",
+     "stop_reason": null,
+     "writes": 1
+    },
+    "SCM-135": {
+     "attempts": {
+      "check_output": 1,
+      "llm_parse": 1,
+      "llm_triage": 1,
+      "load_case": 1,
+      "notify": 1,
+      "record_close": 1,
+      "write_result": 1
+     },
+     "builds": [
+      "v1"
+     ],
+     "escalation_level": 1,
+     "final_label": "Negative",
+     "model_label": "Negative",
+     "notifies": {
+      "escalation": 1,
+      "new": 1,
+      "reminder": 1
+     },
+     "profile": "never",
+     "review_status": "not_reviewed",
+     "stop_reason": null,
+     "writes": 1
+    },
+    "SCM-165": {
+     "attempts": {
+      "check_output": 1,
+      "llm_parse": 1,
+      "llm_triage": 1,
+      "load_case": 1,
+      "notify": 1,
+      "record_close": 1,
+      "write_result": 1
+     },
+     "builds": [
+      "v1"
+     ],
+     "escalation_level": 0,
+     "final_label": "Maybe",
+     "model_label": "Negative",
+     "notifies": {
+      "new": 1
+     },
+     "profile": "override",
+     "review_status": "reviewed",
+     "stop_reason": null,
+     "writes": 1
+    },
+    "SCM-171": {
+     "attempts": {
+      "check_output": 1,
+      "llm_parse": 1,
+      "llm_triage": 1,
+      "load_case": 1,
+      "notify": 1,
+      "record_close": 1,
+      "write_result": 1
+     },
+     "builds": [
+      "v1"
+     ],
+     "escalation_level": 0,
+     "final_label": "Negative",
+     "model_label": "Negative",
+     "notifies": {
+      "new": 1
+     },
+     "profile": "confirm",
+     "review_status": "reviewed",
+     "stop_reason": null,
+     "writes": 1
+    }
+   },
+   "checks": [
+    {
+     "detail": "10 of 10 cases closed (triage_cases rows); lost 0",
+     "name": "all_closed",
+     "passed": true
+    },
+    {
+     "detail": "1 record row per case, 1 first notice per model case; repeated keys absorbed: 0; wrong: none",
+     "name": "no_duplicate_effects",
+     "passed": true
+    },
+    {
+     "detail": "SIGKILL sent 1x: ['scia-llm-6db767cddc-jjgx6 (after_reply, case SCM-101)']; missed: []",
+     "name": "killed_once",
+     "passed": true
+    },
+    {
+     "detail": "SCM-101 llm_parse: 2 paid rows (['1', '2']); extra cost in report $0.000011",
+     "name": "repeated_paid_call_in_cost_report",
+     "passed": true
+    },
+    {
+     "detail": "wall clock ran 0.0 s ahead of the monotonic clock (limit 5 s; more means the laptop slept and the run is void)",
+     "name": "host_stayed_awake",
+     "passed": true
+    }
+   ],
+   "closed": 10,
+   "cost_checks": [
+    [
+     "per-case sum = run total",
+     true
+    ],
+    [
+     "per-step sum = run total",
+     true
+    ],
+    [
+     "run total = recorded by workflows + attempts they did not count",
+     true
+    ]
+   ],
+   "estimated_cost_usd": 0.0,
+   "extra_cost_usd": 1.1e-05,
+   "extra_model_calls": 1,
+   "fault": {
+    "kills": [
+     {
+      "at": "2026-12-07T15:59:06.396605Z",
+      "case": "SCM-101",
+      "pod": "scia-llm-6db767cddc-jjgx6",
+      "point": "after_reply",
+      "restarts_before": 3,
+      "step": "llm_parse"
+     }
+    ]
+   },
+   "max_concurrent_model_calls": 10,
+   "name": "worker-dies-after-model-reply",
+   "notes": [],
+   "number": 2,
+   "open_counts": [],
+   "passed": true,
+   "run_cost_usd": 0.000231,
+   "started": 10,
+   "started_at": "2026-12-07T15:59:01.558512Z",
+   "targets": [
+    "SCM-101"
+   ],
+   "time_to_recover_s": 13.0,
+   "traces": {
+    "SCM-101": {
+     "file": "/Users/rajeshr/GitHub/scia-ai-public/docs/devlog/sim-runs/m3g/traces/02-worker-dies-after-model-reply/SCM-101.json",
+     "trace_ids": [
+      "6cd9d3d4fc3c8924eb27b32746ff8e5a"
+     ]
+    }
+   },
+   "web": {},
+   "what": "SIGKILL a scia-llm container after the model replied and the call was logged.",
+   "workflow_prefix": "sim-m3g-02-"
+  }
+ ]
+}
