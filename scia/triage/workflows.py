@@ -10,7 +10,11 @@ from typing import Any
 
 from temporalio import workflow
 from temporalio.common import RetryPolicy, SearchAttributeKey, WorkflowIDReusePolicy
-from temporalio.exceptions import ActivityError, WorkflowAlreadyStartedError
+from temporalio.exceptions import (
+    ActivityError,
+    ApplicationError,
+    WorkflowAlreadyStartedError,
+)
 
 with workflow.unsafe.imports_passed_through():
     from scia.triage.model import (
@@ -90,8 +94,11 @@ class CaseTriageWorkflow:
                         triage_text=triage.text), ParseResult)
                     self._add(usage, parsed)
                     label, reasons, quotes = parsed.label, parsed.reasons, parsed.quotes
-            except ActivityError:  # rule 4: retries used up; a person decides
+            except ActivityError as err:  # rule 4: retries used up; a person decides
                 failed_step, failed_attempts = step, LLM_ATTEMPTS
+                cause = err.cause
+                if isinstance(cause, ApplicationError) and cause.type == "SpendCapReached":
+                    failed_attempts, stop_reason = 1, "spend_cap"  # P05 rule 4
             checked = await self._clinical(
                 "check_output", CheckInput(inp.case_id, label, reasons, quotes), CheckedResult)
             label, reasons = checked.label, checked.reasons

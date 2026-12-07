@@ -70,13 +70,15 @@ async def main() -> None:
     p.add_argument("--fail", action="append", default=[], metavar="CASE:STEP",
                    help="drill: this case's model step fails on every attempt")
     p.add_argument("--search-attributes", action="store_true")
+    p.add_argument("--cost-limit", type=float, default=0.05, help="per-case limit, USD")
     args = p.parse_args()
 
     client = await connect(os.environ)
     case_ids = pick_cases(args.cases, args.seed)
     settings = CaseSettings(reminder_after_s=args.reminder, escalate_after_s=args.escalate,
                             deadline_after_s=args.deadline,
-                            search_attributes=args.search_attributes)
+                            search_attributes=args.search_attributes,
+                            cost_limit_usd=args.cost_limit)
     fail = dict(f.split(":", 1) for f in args.fail)
     nightly = NightlyInput(args.run_date, case_ids, settings, fail, id_prefix=args.tag)
     started = time.monotonic()
