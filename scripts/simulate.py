@@ -70,6 +70,27 @@ def secret(ns: str, name: str, key: str) -> str:
     return base64.b64decode(raw).decode()
 
 
+SLEEP_TOLERANCE_S = 5.0
+
+
+def keep_awake() -> None:
+    """A laptop that sleeps mid-run freezes the cluster's VM; on wake every timer fires at
+    once and end states change (seen 2026-12-07). On macOS, hold the system awake while this
+    process lives."""
+    if sys.platform == "darwin":
+        subprocess.Popen(["caffeinate", "-i", "-s", "-w", str(os.getpid())])
+
+
+def awake_check(result: dict, slept_s: float) -> None:
+    """Wall clock minus monotonic clock: the time the host spent asleep in this scenario.
+    Any sleep makes the scenario void, so a compare between runs can be trusted."""
+    ok = slept_s < SLEEP_TOLERANCE_S
+    result["checks"].append({"name": "host_stayed_awake", "passed": ok, "detail": (
+        f"wall clock ran {slept_s:.1f} s ahead of the monotonic clock "
+        f"(limit {SLEEP_TOLERANCE_S:g} s; more means the laptop slept and the run is void)")})
+    result["passed"] = result["passed"] and ok
+
+
 def drill_env(config_delay: float, on: bool) -> None:
     """SCIA_FAULTS=1 and a slow fake for drills; back to git's values after."""
     for deployment in WORKERS:
@@ -113,6 +134,7 @@ async def main(args: argparse.Namespace) -> int:
     db_url = f"postgresql://scia:{pw}@127.0.0.1:15432/scia"
     started_at = cluster.now()
     print(f"run {run_id}, seed {args.seed}: {len(scenarios)} scenario(s); report in {out}")
+    keep_awake()
     drill_env(config.fake_model_delay_s, on=True)
     results = []
     try:
@@ -120,9 +142,10 @@ async def main(args: argparse.Namespace) -> int:
         sim = Simulator(client, db_url, config, run_id, args.seed, out,
                         load_cases(ROOT / "data" / "eval" / "scm_cases.jsonl"), args.human)
         for sc in scenarios:
-            t0 = time.monotonic()
+            t0, w0 = time.monotonic(), time.time()
             print(f"[{sc.number:02d}] {sc.name} ...", flush=True)
             result = await sim.run(sc)
+            awake_check(result, (time.time() - w0) - (time.monotonic() - t0))
             results.append(result)
             print(f"[{sc.number:02d}] {sc.name}: {'pass' if result['passed'] else 'FAIL'} "
                   f"({time.monotonic() - t0:.0f} s)", flush=True)
