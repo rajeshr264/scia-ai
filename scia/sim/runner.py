@@ -187,36 +187,45 @@ class Simulator:
 
     async def clinicians(self, ctx: Ctx, stop: asyncio.Event) -> None:
         """Event-driven, never timed: confirm and override answer once the case is in the
-        inbox, late answers once the reminder has gone out, never does nothing."""
+        inbox, late answers once the reminder has gone out, never does nothing. Each answer
+        runs on its own, so one slow Update never holds up the others."""
+        sending: dict[str, asyncio.Task[None]] = {}
         while not stop.is_set():
             try:
-                kinds = self.inbox_kinds(ctx)
+                rows = self.q("SELECT workflow_id, kind, recipient FROM triage_inbox"
+                              " WHERE workflow_id LIKE ?", (ctx.prefix + "%",))
             except Exception:  # noqa: BLE001 - Postgres down on purpose
                 await asyncio.sleep(1)
                 continue
+            kinds: dict[str, set[str]] = defaultdict(set)
+            owner: dict[str, str] = {}
+            for wid, kind, recipient in rows:
+                kinds[wid].add(kind)
+                if kind == "new":
+                    owner[wid] = recipient  # the first notice goes to the case's hospitalist
             for case_id, profile in ctx.profiles.items():
                 wid = ctx.wid(case_id)
-                if case_id in ctx.reviews or profile == "never" or wid not in kinds:
+                busy = case_id in sending and not sending[case_id].done()
+                if case_id in ctx.reviews or busy or profile == "never" or wid not in owner:
                     continue
-                trigger = "reminder" if profile == "late" else "new"
-                if trigger not in kinds[wid]:
-                    continue
-                await self._review(ctx, case_id, profile)
+                if ("reminder" if profile == "late" else "new") in kinds[wid]:
+                    sending[case_id] = asyncio.create_task(
+                        self._review(ctx, case_id, profile, owner[wid]))
             await asyncio.sleep(0.5)
+        for task in sending.values():
+            task.cancel()
 
-    async def _review(self, ctx: Ctx, case_id: str, profile: str) -> None:
+    async def _review(self, ctx: Ctx, case_id: str, profile: str, hospitalist: str) -> None:
+        if self.human and hospitalist == self.human:
+            ctx.reviews[case_id] = "left to a person"
+            return
         handle = self.client.get_workflow_handle(ctx.wid(case_id))
+        if profile == "override":
+            review = ReviewInput(hospitalist, "override", "Maybe", "drill: simulated override")
+        else:
+            review = ReviewInput(hospitalist, "confirm")
         try:
-            status = await handle.query(CaseTriageWorkflow.status)
-            if self.human and status["hospitalist"] == self.human:
-                ctx.reviews[case_id] = "left to a person"
-                return
-            if profile == "override":
-                review = ReviewInput(status["hospitalist"], "override", "Maybe",
-                                     "drill: simulated override")
-            else:
-                review = ReviewInput(status["hospitalist"], "confirm")
-            await handle.execute_update(CaseTriageWorkflow.review, review)
+            await asyncio.wait_for(handle.execute_update(CaseTriageWorkflow.review, review), 10)
             ctx.reviews[case_id] = profile
         except (RPCError, Exception) as err:  # noqa: BLE001 - try again on the next pass
             log.debug("review not sent yet: %s", type(err).__name__)
