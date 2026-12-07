@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: MIT
 """Unit tests for scia/router/router.py. Spec: docs/specs/router.md."""
 
+import dataclasses
 import os
 import sqlite3
 from datetime import datetime
@@ -153,7 +154,8 @@ models:
 def test_real_config_loads_with_haiku_default():
     config = load_router_config(REAL_CONFIG)
     assert config.default == "haiku"
-    assert config.models["haiku"] == HAIKU
+    # The real file adds the timeout the Developer approved on 2026-12-06 (rule J4).
+    assert config.models["haiku"] == dataclasses.replace(HAIKU, timeout_seconds=30.0)
 
 
 def test_good_yaml_loads(tmp_path):

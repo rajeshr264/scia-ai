@@ -48,7 +48,7 @@ def test_a_bad_timeout_is_refused(tmp_path, text):
 def test_the_real_models_file_still_loads():
     root = Path(__file__).resolve().parent.parent
     config = load_router_config(root / "config" / "models.yaml")
-    assert config.models["haiku"].timeout_seconds is None
+    assert config.models["haiku"].timeout_seconds == 30.0  # approved 2026-12-06
 
 
 def _call(tmp_path: Path, extra: str) -> dict[str, object]:

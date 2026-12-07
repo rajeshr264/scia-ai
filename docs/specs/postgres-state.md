@@ -1,6 +1,6 @@
 # P02: SCIA's changing state in Postgres
 
-- **Status:** Draft, written by Claude under the [durable workflows plan](../plans/durable-workflows.md) (P02), which says to build without waiting. The Developer reviews it in the phase PR.
+- **Status:** Approved by the Developer on 2026-12-06. Was a draft, written by Claude under the [durable workflows plan](../plans/durable-workflows.md) (P02), which says to build without waiting. The Developer reviews it in the phase PR.
 - **Drafted:** 2026-12-06.
 - **Builds on:** [cluster services](cluster-services.md) (Postgres in `scia-infra`), [audit log](audit-log.md), [transcript store](transcript-store.md), [router](router.md), [guard amendment 1](guard.md) (the kill switch). Decisions D9, D14 and D15 in the plan.
 

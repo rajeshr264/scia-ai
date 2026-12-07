@@ -49,6 +49,10 @@ spec:
                 secretKeyRef:
                   name: scia-secrets
                   key: SCIA_TOKEN_SECRET
+            # The fake model (LiteLLM mock replies): no model call, no spend. Every build, test
+            # and drill uses it (plan rule A4). Set "off" only for a marked real-model run.
+            - name: SCIA_FAKE_MODEL
+              value: "on"
             # P02: Postgres for the audit log, transcript, router log and kill switch.
             # The URL holds the password, so it comes from a Secret made by the runbook.
             - name: SCIA_DATABASE_URL

@@ -194,9 +194,14 @@ def test_no_secret_like_name_has_a_value(request, which):
             assert "value" not in e, e["name"]
 
 
+def test_fake_model_is_set_explicitly_and_on(deployment):
+    env = {e["name"]: e for e in container(deployment).get("env", [])}
+    assert env["SCIA_FAKE_MODEL"] == {"name": "SCIA_FAKE_MODEL", "value": "on"}
+
+
 def test_path_variables_are_not_repeated(deployment):
     names = {e["name"] for e in container(deployment).get("env", [])}
-    secrets = {"SCIA_TOKEN_SECRET", "SCIA_DATABASE_URL"}
+    secrets = {"SCIA_TOKEN_SECRET", "SCIA_DATABASE_URL", "SCIA_FAKE_MODEL"}
     assert not {n for n in names if n.startswith("SCIA_") and n not in secrets}
 
 
