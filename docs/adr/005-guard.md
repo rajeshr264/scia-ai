@@ -130,6 +130,14 @@ Drafted by Claude for the Developer's review, under decision D9 of the [durable 
 
 The "after" figures run from just before the `kubectl exec` that makes the change; about 0.4 s of each is that command itself. Sources: [E6 devlog](../devlog/2026-12-05-container-e6-timing.md) and [P02 devlog](../devlog/2026-12-06-p02-postgres-state.md).
 
+### Update, 2026-12-07: a hospitalist role, and the guard on triage output (P07)
+
+Drafted by Claude in P07 from the Developer's default in the M3 prompt ("step 4 runs both the code check and the role guard, with a new hospitalist role in `config/rules.yaml`"). Awaits his review.
+
+- **A fifth role, `hospitalist`:** assigned patients only; demographics, vitals, medications and allergies, diagnoses, visits; no address, no billing, no SSN. The [PRD](../PRD.md) table in section 4 has the new column, marked as awaiting review.
+- **The guard on model output.** Before a triage result reaches the inbox, code checks each quote the model gave against the case's fields. A quote found only in a field the hospitalist may not see (in the drill, the insurance member ID, which is billing) blocks the whole output: the case gets Maybe, no reasons, no quotes, and goes to a person with stop reason `guard_blocked`. Spans and logs carry only the count. The rules stay data in `rules.yaml`; the map from case field to category is code in `scia/triage/rules.py`.
+- **A side effect on the chat:** the chat's "who can see this" lists now include hospitalist (for example, medications: hospitalist, nurse, physician). The eval graders accept any listed role, so a grade can only get easier, never harder; the evals were not rerun (a rerun is a real-model run, the Developer's call).
+
 ## What follows from it
 
 - **A test proves tools run only through the guard.** The agent loop never imports `scia.tools`, and every tool-call step must match an audit record.

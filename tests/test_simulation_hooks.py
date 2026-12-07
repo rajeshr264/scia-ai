@@ -221,7 +221,7 @@ def test_model_steps_carry_a_heartbeat_timeout():
     assert acts_module.HEARTBEAT_EVERY_S < CaseSettings().llm_heartbeat_s / 2
 
 
-# --- Rule 9 (T0d): failure messages, note text, medications and quotes stay out of history -
+# --- Rule 13 (T0d): failure messages, note text, medications and quotes stay out of history -
 
 def _careless_parse(acts):
     """A parse step whose error message holds patient text, as careless code might."""

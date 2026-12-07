@@ -54,11 +54,13 @@ def cost_report(calls: list[dict[str, Any]], cases: list[dict[str, Any]]) -> Cos
         unlogged += gaps  # attempt numbers that never wrote a row
         # P07: a cut-off call may still be billed. Estimate it at what the same step's logged
         # paid attempts cost; the report labels it estimated, never adds it to the total.
-        paid = [cost for cost in by_attempt.values() if cost > 0]
+        paid = [by_attempt[n] for n in sorted(by_attempt) if by_attempt[n] > 0]
         guess = gaps * (sum(paid) / len(paid) if paid else 0.0)
         estimated += guess
         per_case[wid]["estimated_cost"] = per_case[wid].get("estimated_cost", 0.0) + guess
-        extra = sum(cost for n, cost in by_attempt.items() if n != min(by_attempt))
+        # Money spent past one paid call for this step. A refused call (a 429, an outage)
+        # costs nothing, so retries after one are not extra cost (P07 fix).
+        extra = sum(paid) - (paid[0] if paid else 0.0)
         retry_cost += extra
         per_case[wid]["retry_cost"] += extra
         # The workflow counted only the attempt that returned: the last, unless the step failed.
