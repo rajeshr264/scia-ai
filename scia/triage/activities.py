@@ -228,6 +228,9 @@ class TriageActivities:
 
     @activity.defn(name="write_result")
     def write_result(self, effect: EffectInput) -> bool:
+        # P07 postgres-down: the write waits here while the simulator stops Postgres.
+        self.faults.at("before_write", effect.workflow_id, "write_result",
+                       activity.info().attempt)
         with self._clinical_span("write_result", effect.case_id, effect.workflow_id) as span:
             wrote = store.write_effect(self.store, "triage_results", effect)
             span.set_attribute("scia.wrote", wrote)  # False: the key was seen before

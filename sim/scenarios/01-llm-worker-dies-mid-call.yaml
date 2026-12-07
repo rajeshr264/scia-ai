@@ -1,0 +1,6 @@
+name: llm-worker-dies-mid-call
+what: SIGKILL one scia-llm container while a model call is open.
+load: {mode: batch, cases: 10}
+fault: {kind: kill, point: mid_call, step: llm_triage, target: scia-llm}
+checks: [all_closed, no_duplicate_effects, killed_once, at_most_one_extra_attempt,
+         span_shows_attempt_2, cut_off_cost_estimated]

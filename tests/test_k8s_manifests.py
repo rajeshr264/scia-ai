@@ -201,7 +201,8 @@ def test_fake_model_is_set_explicitly_and_on(deployment):
 
 def test_path_variables_are_not_repeated(deployment):
     names = {e["name"] for e in container(deployment).get("env", [])}
-    secrets = {"SCIA_TOKEN_SECRET", "SCIA_DATABASE_URL", "SCIA_FAKE_MODEL"}
+    secrets = {"SCIA_TOKEN_SECRET", "SCIA_DATABASE_URL", "SCIA_FAKE_MODEL",
+               "SCIA_TEMPORAL_ADDRESS", "SCIA_CODEC_KEY"}  # P07: the inbox's review Update
     assert not {n for n in names if n.startswith("SCIA_") and n not in secrets}
 
 

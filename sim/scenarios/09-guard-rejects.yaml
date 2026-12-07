@@ -1,0 +1,5 @@
+name: guard-rejects
+what: The triage reply quotes the insurance member ID, a field the hospitalist may not see.
+load: {mode: batch, cases: 6}
+fault: {kind: quote_field, step: llm_triage, field: insurance_member_id, cases: 2}
+checks: [all_closed, no_duplicate_effects, guard_blocked_cases_to_review, blocked_text_not_in_logs_or_traces]

@@ -128,3 +128,17 @@ def test_format_report_prints_the_checks():
     text = format_report(cost_report(CALLS, CASES))
     assert "ok  per-case sum = run total" in text
     assert "unlogged attempts: 1" in text
+
+
+def test_a_cut_off_attempt_gets_an_estimated_cost_outside_the_total():
+    # P07: attempt 1 was cut off (no row); attempt 2 cost 0.00001. The estimate is labeled.
+    calls = [{"request_id": "w1/llm_triage/2", "cost_usd": 0.00001},
+             {"request_id": "w1/llm_parse/1", "cost_usd": 0.00001}]
+    cases = [{"workflow_id": "w1", "cost_usd": 0.00002, "failed_step": None}]
+    report = cost_report(calls, cases)
+    assert report.unlogged_attempts == 1
+    assert report.estimated_cost == pytest.approx(0.00001)
+    assert report.total_cost == pytest.approx(0.00002)
+    assert report.per_case["w1"]["estimated_cost"] == pytest.approx(0.00001)
+    assert "estimated" in format_report(report)
+    assert all(ok for _, ok in report.checks)

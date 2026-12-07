@@ -1,0 +1,19 @@
+# config/simulation.yaml: drill settings for scripts/simulate.py (P07, docs/specs/simulation.md).
+# Production timers stay in scia/triage/model.py (CaseSettings: 4 h, 8 h, 14 h).
+timers:
+  reminder_after_s: 20
+  escalate_after_s: 40
+  deadline_after_s: 60
+llm_heartbeat_s: 10          # a dead model worker is noticed this fast
+fake_model_delay_s: 2        # each fake call takes this long, so calls overlap
+load:
+  target_open: 10            # steady stream keeps this many workflows open
+  burst: 20                  # burst mode releases this many at once
+alert:
+  open_workflows_above: 20   # the open-workflow alert fires above this many
+model_slots: 10              # scia-llm: 2 pods x 5 slots (SCIA_LLM_MAX_CONCURRENT)
+clinicians:                  # seeded profile mix, used unless a scenario sets its own
+  confirm: 0.4
+  override: 0.2
+  late: 0.2
+  never: 0.2

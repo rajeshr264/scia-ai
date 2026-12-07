@@ -12,6 +12,8 @@ Actions:
   outage      every model call raises "unavailable" while the row (workflow '*') is open.
   bad_output  the model's reply is replaced by text that is not JSON.
   quote_field the triage reply quotes a case field named in param.
+  hold        wait param seconds, then go on (postgres-down: every write waits while the
+              simulator stops Postgres, so every write meets the outage).
 
 With SCIA_FAULTS=1 each model call also writes a start and an end row to sim_events, so the
 simulator can measure how many calls ran at once. No patient text is ever written here.
@@ -41,7 +43,7 @@ CREATE TABLE IF NOT EXISTS sim_events (
     workflow_id TEXT NOT NULL, step TEXT NOT NULL, attempt INTEGER NOT NULL,
     pod TEXT NOT NULL, event TEXT NOT NULL, at TEXT NOT NULL);
 """
-ONE_SHOT = {"kill", "partition", "rate_limit", "bad_output", "quote_field"}
+ONE_SHOT = {"kill", "partition", "rate_limit", "bad_output", "quote_field", "hold"}
 
 
 def now() -> str:
@@ -92,6 +94,9 @@ class Faults:
             return None
         if fault.action in ("kill", "partition"):
             self._wait_for_simulator(fault)
+            return None
+        if fault.action == "hold":
+            time.sleep(float(fault.param or 0))
             return None
         return fault
 

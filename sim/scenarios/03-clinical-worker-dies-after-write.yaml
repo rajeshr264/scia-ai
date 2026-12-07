@@ -1,0 +1,5 @@
+name: clinical-worker-dies-after-write
+what: SIGKILL scia-clinical after the record write commits, then again after a notify commits.
+load: {mode: batch, cases: 6}
+fault: {kind: kill_twice, points: [after_write, after_notify], target: scia-clinical}
+checks: [all_closed, killed_twice, exactly_one_record_and_one_notify, retried_writes_found_their_rows]

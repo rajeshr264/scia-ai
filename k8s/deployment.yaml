@@ -53,6 +53,13 @@ spec:
             # and drill uses it (plan rule A4). Set "off" only for a marked real-model run.
             - name: SCIA_FAKE_MODEL
               value: "on"
+            # P07: the hospitalist inbox sends the review Update to Temporal, through the
+            # same payload codec as the workers, so the page never writes plain payloads.
+            - name: SCIA_TEMPORAL_ADDRESS
+              value: temporal.scia-infra.svc.cluster.local:7233
+            - name: SCIA_CODEC_KEY
+              valueFrom:
+                secretKeyRef: {name: scia-codec, key: SCIA_CODEC_KEY}
             # P02: Postgres for the audit log, transcript, router log and kill switch.
             # The URL holds the password, so it comes from a Secret made by the runbook.
             - name: SCIA_DATABASE_URL

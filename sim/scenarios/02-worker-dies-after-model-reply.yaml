@@ -1,0 +1,5 @@
+name: worker-dies-after-model-reply
+what: SIGKILL a scia-llm container after the model replied and the call was logged.
+load: {mode: batch, cases: 10}
+fault: {kind: kill, point: after_reply, step: llm_parse, target: scia-llm}
+checks: [all_closed, no_duplicate_effects, killed_once, repeated_paid_call_in_cost_report]
