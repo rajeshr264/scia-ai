@@ -21,6 +21,7 @@ from temporalio.client import Client
 from temporalio.common import VersioningBehavior, WorkerDeploymentVersion
 from temporalio.worker import Worker, WorkerDeploymentConfig
 
+from scia.sim.faults import startup_line
 from scia.triage.activities import TriageActivities, repo_root
 from scia.triage.codec import data_converter, key_from_env
 from scia.triage.model import CLINICAL_QUEUE, LLM_QUEUE
@@ -76,6 +77,8 @@ async def run(queue: str, environ: Mapping[str, str]) -> None:
     async with worker:
         log.info("worker started", extra={"task_queue": queue,
                                           "slots": opts["max_concurrent_activities"]})
+        log.info(startup_line(environ))  # P07 rule 3: say whether fault hooks are on
+        log.info("build " + (environ.get("SCIA_BUILD_ID") or "unversioned"))
         await stop.wait()
         log.info("worker stopping", extra={"task_queue": queue})
     if provider is not None:

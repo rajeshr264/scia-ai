@@ -226,6 +226,16 @@
     <p id="login-message"></p>
   </section>
 
+  <!-- P07 (P04 T3): the hospitalist inbox. Case ID, label and reason IDs only; no patient text. -->
+  <section id="inbox" hidden>
+    <h2>Triage inbox</h2>
+    <p class="note">Open cases sent to you. Confirm the label, or override it with a reason.</p>
+    <p id="inbox-message"></p>
+    <ol id="inbox-cases"></ol>
+    <button id="inbox-refresh" type="button">Refresh</button>
+    <button id="inbox-logout" type="button">Log out</button>
+  </section>
+
   <div id="workspace">
     <main id="chat" hidden>
       <p id="banner"></p>
@@ -402,6 +412,7 @@
       document.getElementById("patients").hidden = true;
       document.getElementById("chat").hidden = true;
       document.getElementById("panel").hidden = true;
+      document.getElementById("inbox").hidden = true;
       document.getElementById("login-message").textContent = message;
       const select = document.getElementById("staff-select");
       select.replaceChildren();
@@ -439,6 +450,10 @@
             me = { name: user.name, role: user.role };
             document.getElementById("who").textContent = me.name + " · " + roleWords(me.role);
             document.getElementById("login").hidden = true;
+            if (me.role === "hospitalist") {  // P07: the inbox, not the chat
+              await showInbox("");
+              return;
+            }
             document.getElementById("patients").hidden = false;
             const select = document.getElementById("patient-select");
             select.replaceChildren();
@@ -746,6 +761,64 @@
             setTimeout(() => { button.textContent = "Copy"; }, 1500);
           }
 
+    // J13 (P07). The hospitalist inbox: GET /api/inbox, one item per open case, and
+    //     POST /api/inbox/review to confirm or override. Text goes in with textContent only.
+    async function showInbox(message) {
+      const box = document.getElementById("inbox");
+      box.hidden = false;
+      document.getElementById("inbox-message").textContent = message;
+      const list = document.getElementById("inbox-cases");
+      list.replaceChildren();
+      let cases;
+      try {
+        cases = await api("GET", "/api/inbox");
+      } catch (error) {
+        document.getElementById("inbox-message").textContent = error.message;
+        return;
+      }
+      if (cases.length === 0) {
+        list.append(el("li", "note", "No open cases."));
+      }
+      for (const item of cases) {
+        const row = el("li", "inbox-case");
+        const reasons = item.reasons.length ? item.reasons.join(", ") : "none";
+        const how = item.kind === "escalation" ? " (escalated to you)" : "";
+        row.append(el("strong", "", item.case_id + how));
+        row.append(el("div", "", "Model label: " + item.label + ". Reasons: " + reasons +
+                              ". Sent " + item.sent_at + "."));
+        const confirm = el("button", "primary", "Confirm");
+        confirm.type = "button";
+        confirm.addEventListener("click", () => review(item, "confirm"));
+        const pick = document.createElement("select");
+        for (const label of ["Affirmative", "Maybe", "Negative"]) {
+          pick.append(new Option(label, label));
+        }
+        const reason = document.createElement("input");
+        reason.placeholder = "Reason for the override";
+        reason.maxLength = 500;
+        const override = el("button", "", "Override");
+        override.type = "button";
+        override.addEventListener("click",
+          () => review(item, "override", pick.value, reason.value));
+        row.append(confirm, pick, reason, override);
+        list.append(row);
+      }
+    }
+
+    async function review(item, decision, label, reason) {
+      const body = { workflow_id: item.workflow_id, decision: decision };
+      if (decision === "override") {
+        body.label = label;
+        body.reason = reason;
+      }
+      try {
+        await api("POST", "/api/inbox/review", body);
+        await showInbox("Review sent for " + item.case_id + ".");
+      } catch (error) {
+        document.getElementById("inbox-message").textContent = error.message;
+      }
+    }
+
     // J12. Wire the controls, then start at the login:
     //      #login-button click -> logIn; #patient-select change -> pickPatient;
     //      #send-button click -> send; #logout-button click -> showLogin("");
@@ -758,6 +831,8 @@
          document.getElementById("logout-button").addEventListener("click", () => showLogin(""));
          document.getElementById("copy-button").addEventListener("click", copyRequestId);
          document.getElementById("question-picker").addEventListener("change", useExample);
+         document.getElementById("inbox-refresh").addEventListener("click", () => showInbox(""));
+         document.getElementById("inbox-logout").addEventListener("click", () => showLogin(""));
          document.getElementById("question").addEventListener("keydown", (event) => {
            if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
              event.preventDefault();

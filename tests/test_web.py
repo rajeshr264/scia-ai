@@ -207,7 +207,10 @@ def test_staff_list_needs_no_token(client):
     response = client.get("/api/staff")
     assert response.status_code == 200
     staff = response.json()
-    assert [s["id"] for s in staff] == [f"s0{n}" for n in range(1, 9)]
+    assert [s["id"] for s in staff if s["role"] != "hospitalist"] == [
+        f"s0{n}" for n in range(1, 9)]
+    assert [s["id"] for s in staff if s["role"] == "hospitalist"] == [
+        "hosp-ortho-1", "hosp-neuro-1", "hosp-ent-1", "lead-hosp-1"]
     assert {"id": "s03", "name": "Ana Lee", "role": "nurse"} in staff
     assert all(set(s) == {"id", "name", "role"} for s in staff)
 
