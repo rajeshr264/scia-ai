@@ -30,6 +30,8 @@ COPY scripts ./scripts
 COPY config/rules.yaml config/models.yaml ./config/
 COPY data/case_patients ./data/case_patients
 COPY data/staff ./data/staff
+# P04: the 200 synthetic triage cases (labels by construction). Read-only at run time.
+COPY data/eval/scm_cases.jsonl ./data/eval/scm_cases.jsonl
 RUN uv sync --frozen --no-dev
 
 # The logging setup uvicorn loads with --log-config: every line JSON, on stdout.
