@@ -106,17 +106,17 @@ The second audience is the person who decides whether SCIA goes live: the clinic
 
 HIPAA's minimum necessary rule asks a clinic for this table: classes of staff, categories of data, and conditions. Each clinic writes its own. This one is built from common practice, not copied from a real clinic.
 
-| Data | Physician | Nurse | Billing | Front desk |
-|---|---|---|---|---|
-| Name, birth date, gender | yes | yes | yes | yes |
-| Address | yes | yes | yes | yes |
-| Vitals | yes | yes | no | no |
-| Medications, allergies | yes | yes | no | no |
-| Diagnoses | yes | yes | yes | no |
-| Visit dates and types | yes | yes | yes | yes |
-| Billing codes and cost | no | no | yes | no |
-| Social security number | no | no | no | no |
-| **Which patients** | assigned | assigned | all | all |
+| Data | Physician | Nurse | Billing | Front desk | Hospitalist |
+|---|---|---|---|---|---|
+| Name, birth date, gender | yes | yes | yes | yes | yes |
+| Address | yes | yes | yes | yes | no |
+| Vitals | yes | yes | no | no | yes |
+| Medications, allergies | yes | yes | no | no | yes |
+| Diagnoses | yes | yes | yes | no | yes |
+| Visit dates and types | yes | yes | yes | yes | yes |
+| Billing codes and cost | no | no | yes | no | no |
+| Social security number | no | no | no | no | no |
+| **Which patients** | assigned | assigned | all | all | assigned |
 
 Conditions:
 
@@ -130,6 +130,7 @@ Three judgment calls in this table:
 1. Billing sees diagnoses, because claims carry diagnosis codes.
 2. Physicians do not see cost. This gives every role at least one blocked field, so every role can be tested as allowed and as blocked.
 3. Physicians and nurses see only assigned patients. This adds a second kind of block: right role, wrong patient.
+4. The hospitalist column was added in P07 (2026-12-06) for the triage inbox and awaits the Developer's review. A hospitalist reviews triage results for assigned cases only and sees no address or billing. The triage step's role guard maps the pre-op note to diagnoses, the medication list to medications, and the insurance member ID to billing.
 
 ## 5. How a chat works
 

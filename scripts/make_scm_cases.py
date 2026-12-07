@@ -9,6 +9,7 @@ judgment. Run: uv run scripts/make_scm_cases.py  (stdlib only, seed fixed)
 import csv
 import json
 import random
+import zlib
 from collections import Counter
 from pathlib import Path
 
@@ -336,6 +337,9 @@ def build(rng):
         f["label"] = label
         f["label_reasons"] = reasons
         f["expected_route"] = route
+        # P07: a billing field the hospitalist role may not see (guard-rejects drill).
+        # From the case ID, not the RNG, so every other field stays as it was.
+        f["insurance_member_id"] = f"SYN-INS-{zlib.crc32(f['case_id'].encode()) % 10**8:08d}"
         cases.append(f)
     return cases
 

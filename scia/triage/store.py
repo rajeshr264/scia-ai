@@ -26,6 +26,8 @@ CREATE TABLE IF NOT EXISTS triage_cases (
     failed_step TEXT, failed_attempts INTEGER NOT NULL, stop_reason TEXT,
     tries INTEGER NOT NULL DEFAULT 1, closed_at TEXT NOT NULL);
 """
+# P07: columns added after the table first shipped. Added in place, never dropped.
+ADDED_COLUMNS = (("triage_cases", "parse_ok", "BOOLEAN"),)
 
 
 def _now() -> str:
@@ -38,8 +40,14 @@ def init_triage_store(target: Target) -> None:
         if is_postgres(target):
             conn.execute(f"SELECT pg_advisory_xact_lock({INIT_LOCK})")
             conn.execute(SCHEMA)
+            for table, column, kind in ADDED_COLUMNS:
+                conn.execute(f"ALTER TABLE {table} ADD COLUMN IF NOT EXISTS {column} {kind}")
         else:
             conn.raw.executescript(SCHEMA)
+            for table, column, kind in ADDED_COLUMNS:
+                have = {r[1] for r in conn.execute(f"PRAGMA table_info({table})").fetchall()}
+                if column not in have:
+                    conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {kind}")
         conn.commit()
 
 

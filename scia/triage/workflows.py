@@ -26,6 +26,7 @@ with workflow.unsafe.imports_passed_through():
         CaseFacts,
         CaseInput,
         CaseOutcome,
+        CaseSettings,
         CheckedResult,
         CheckInput,
         EffectInput,
@@ -60,6 +61,7 @@ class CaseTriageWorkflow:
         self.escalation_level = 0
         self.model_label: str | None = None
         self.search_attributes = False
+        self.heartbeat = timedelta(seconds=CaseSettings().llm_heartbeat_s)
 
     # --- the steps ------------------------------------------------------------------------
 
@@ -67,6 +69,7 @@ class CaseTriageWorkflow:
     async def run(self, inp: CaseInput) -> CaseOutcome:
         s = inp.settings
         self.search_attributes = s.search_attributes
+        self.heartbeat = timedelta(seconds=s.llm_heartbeat_s)
         wid = workflow.info().workflow_id
         start = workflow.now()
         facts = self.facts = await self._clinical("load_case", inp.case_id, CaseFacts)
@@ -74,6 +77,7 @@ class CaseTriageWorkflow:
         usage = {"calls": 0, "in": 0, "out": 0, "cost": 0.0}
         failed_step, failed_attempts, stop_reason = None, 0, None
         notified_at = None
+        parse_ok = None
 
         rule = rule_screen(facts)
         if rule:  # rule 2: no model call, no notify, no review
@@ -96,8 +100,10 @@ class CaseTriageWorkflow:
                         triage_text=triage.text), ParseResult)
                     self._add(usage, parsed)
                     label, reasons, quotes = parsed.label, parsed.reasons, parsed.quotes
+                    parse_ok = parsed.parse_ok
             except ActivityError as err:  # rule 4: retries used up; a person decides
                 failed_step, failed_attempts = step, LLM_ATTEMPTS
+                stop_reason = "model_unavailable"  # P07: the reason the reviewer sees
                 cause = err.cause
                 if isinstance(cause, ApplicationError) and cause.type == "SpendCapReached":
                     failed_attempts, stop_reason = 1, "spend_cap"  # P05 rule 4
@@ -109,6 +115,8 @@ class CaseTriageWorkflow:
             checked = await self._clinical(
                 "check_output", CheckInput(inp.case_id, label, reasons, quotes), CheckedResult)
             label, reasons = checked.label, checked.reasons
+            if checked.guard_blocked:  # P07: the role guard kept the output from the inbox
+                stop_reason = "guard_blocked"
             self.model_label = label
             await self._effect("write_result", wid, inp.case_id, "result", "record", label,
                                reasons)
@@ -134,7 +142,8 @@ class CaseTriageWorkflow:
             escalation_level=self.escalation_level, model_calls=int(usage["calls"]),
             input_tokens=int(usage["in"]), output_tokens=int(usage["out"]),
             cost_usd=round(float(usage["cost"]), 8), seconds_to_review=seconds,
-            failed_step=failed_step, failed_attempts=failed_attempts, stop_reason=stop_reason)
+            failed_step=failed_step, failed_attempts=failed_attempts, stop_reason=stop_reason,
+            parse_ok=parse_ok)
         self._span("scia.case_closed", wid, inp.case_id, {  # P06 rule 5
             "scia.route": route, "scia.review_status": outcome.review_status,
             "scia.model_label": outcome.model_label, "scia.final_label": outcome.final_label,
@@ -238,7 +247,8 @@ class CaseTriageWorkflow:
     async def _llm(self, name: str, arg: ModelStepInput, result_type: type) -> Any:
         return await workflow.execute_activity(
             name, arg, task_queue=LLM_QUEUE, result_type=result_type,
-            start_to_close_timeout=timedelta(seconds=60), retry_policy=LLM_RETRY)
+            start_to_close_timeout=timedelta(seconds=60), heartbeat_timeout=self.heartbeat,
+            retry_policy=LLM_RETRY)
 
     async def _effect(self, activity_name: str, wid: str, case_id: str, kind: str,
                       recipient: str, label: str, reasons: list[str]) -> None:

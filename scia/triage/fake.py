@@ -57,3 +57,29 @@ def fake_parse_completion(**kwargs: Any) -> Any:
     reply = {"label": lines.get("Label", "Maybe"), "reasons": reasons, "quotes": quotes}
     return litellm.completion(model=kwargs["model"], messages=kwargs["messages"],
                               mock_response=json.dumps(reply))
+
+
+# --- P07 drill replies (simulation spec rule 4). Chosen by a fault row, never by chance. ---
+BAD_OUTPUT = "The label is probably maybe? {not json"
+
+
+def mock_reply(text: str) -> Any:
+    """A completion function whose reply is exactly this text (bad_output, quote_field)."""
+    def complete(**kwargs: Any) -> Any:
+        _pause()
+        return litellm.completion(model=kwargs["model"], messages=kwargs["messages"],
+                                  mock_response=text)
+    return complete
+
+
+def rate_limited(**kwargs: Any) -> Any:
+    """The provider's 429, as LiteLLM raises it. No tokens, no cost."""
+    raise litellm.RateLimitError(message="rate limited (drill)", llm_provider="anthropic",
+                                 model=kwargs.get("model", ""))
+
+
+def model_unavailable(**kwargs: Any) -> Any:
+    """The provider's 503 during an outage, as LiteLLM raises it."""
+    raise litellm.ServiceUnavailableError(message="model unavailable (drill)",
+                                          llm_provider="anthropic",
+                                          model=kwargs.get("model", ""))

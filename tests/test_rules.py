@@ -16,7 +16,7 @@ from scia.guard.rules import (
 
 RULES_PATH = Path(__file__).resolve().parent.parent / "config" / "rules.yaml"
 
-ROLES = ["physician", "nurse", "billing", "front_desk"]
+ROLES = ["physician", "nurse", "billing", "front_desk", "hospitalist"]
 CATEGORIES = [
     "demographics", "address", "vitals", "medications_allergies",
     "diagnoses", "visits", "billing", "ssn",
@@ -30,8 +30,10 @@ PRD_TABLE = {
     "nurse": {"demographics", "address", "vitals", "medications_allergies", "diagnoses", "visits"},
     "billing": {"demographics", "address", "diagnoses", "visits", "billing"},
     "front_desk": {"demographics", "address", "visits"},
+    "hospitalist": {"demographics", "vitals", "medications_allergies", "diagnoses", "visits"},
 }
-PRD_PATIENTS = {"physician": "assigned", "nurse": "assigned", "billing": "all", "front_desk": "all"}
+PRD_PATIENTS = {"physician": "assigned", "nurse": "assigned", "billing": "all", "front_desk": "all",
+                "hospitalist": "assigned"}
 
 SMALL_RULES = """
 tools:
@@ -124,7 +126,7 @@ def test_python_tag_not_run(tmp_path):
 # --- The real file, against the PRD ---
 
 
-def test_real_file_lists_the_four_roles(real):
+def test_real_file_lists_the_five_roles(real):
     assert set(real.roles) == set(ROLES)
 
 

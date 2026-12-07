@@ -34,3 +34,8 @@
     front_desk:
       patients: all
       categories: [demographics, address, visits]
+    hospitalist:
+      patients: assigned
+      categories: [demographics, vitals, medications_allergies, diagnoses, visits]
+      # P07: reviews SCM triage results. No address, no billing; the triage role guard
+      # (scia/triage/rules.py) maps each case field to one of these categories.
