@@ -127,6 +127,15 @@ Picked by the Developer on 2026-11-26 from the design review ([decision log](../
 
 **6. The scope of the masking backlog.** "Clean logs and eval results" in [ADR-011](011-pii-masking.md) means the first five rows of the table above.
 
+### Update, 2026-12-06: the audit log and transcript move to Postgres
+
+Drafted by Claude for the Developer's review, under decision D9 of the [durable workflows plan](../plans/durable-workflows.md) (task P02). Specced in [postgres state](../specs/postgres-state.md).
+
+- **Storage, point 1.** When `SCIA_DATABASE_URL` is set, the audit log is table `audit` and the transcript is table `steps` in one Postgres database, next to the router log (`calls`), the kill switch (`run_state`) and the future readings table (`readings`). Separate tables, each written only by its own module. Without the URL, the SQLite files as before: tests and evals still use them.
+- **Tamper evidence, point 2, unchanged in kind.** Option A, now as Postgres triggers: `UPDATE`, `DELETE` and `TRUNCATE` on `audit` and `readings` raise an error. A database owner can still drop a trigger; the hash chain (option B) stays on the backlog.
+- **Fail closed (D15), unchanged.** An audit write that fails, Postgres down included, denies the tool call with `audit_failed`. Checked by a test with an unreachable database, and in the drill: with Postgres down, `/ready` said `audit_db`, both pods left the Service, and a question got a 503 and no patient data.
+- **Records survive a pod.** In the drill, one of two web pods was deleted during 40 questions: 40 answers, and 40 requests with audit rows in Postgres ([P02 devlog](../devlog/2026-12-06-p02-postgres-state.md)).
+
 ## What follows from it
 
 - **Append only, against mistakes.** Two triggers refuse `UPDATE` and `DELETE` on the audit table. This is not tamper evidence: anyone with the file can drop the triggers. The demo says so.

@@ -113,6 +113,23 @@ Drafted by Claude for the Developer's review. Specced in [guard spec](../specs/g
 - **The file is committed, holding `run`.** A test fails if it is committed with anything else. A test also states that the agent can't turn it back on: `rules.yaml` has no `writes`, every tool is a `get_` tool that leaves `scia.db` unchanged, and no tool takes a path.
 - **Not built:** stopping writes at commit. Writes aren't built ([ADR-015](015-writes.md)).
 
+### Update, 2026-12-06: the kill switch moves to Postgres
+
+Drafted by Claude for the Developer's review, under decision D9 of the [durable workflows plan](../plans/durable-workflows.md) (task P02 2b). Specced in [postgres state](../specs/postgres-state.md). The 2026-11-27 update stands, with one change: where the word is kept.
+
+- **Where.** When `SCIA_DATABASE_URL` is set, the switch is the one row of table `run_state` in Postgres, read on every check by every pod. Without it, the `run_state` file as before.
+- **Why.** Two web pods need one switch, and a ConfigMap file reached the pod 42 to 81 s after a change.
+- **Fails closed, as before.** A missing row, a value other than `run` or a database that can't be reached all stop the agent. A new database starts at `stop`.
+- **Changed by** `scripts/kill_switch.py run|stop|show`. The agent has no tool that writes the table.
+
+| Measure | Before: ConfigMap file (2026-12-05) | After: Postgres row (2026-12-07 UTC) |
+|---|---|---|
+| Change to `run`, until the pod sees it | 70.9 and 80.7 s | 0.44 and 0.43 s (both pods) |
+| Change to `stop`, until the pod sees it | 73.8 and 73.9 s | 0.44 and 0.43 s (both pods) |
+| How measured | A watcher in one pod read the file every 0.05 s | A watcher in each pod ran `is_running` every 0.05 s |
+
+The "after" figures run from just before the `kubectl exec` that makes the change; about 0.4 s of each is that command itself. Sources: [E6 devlog](../devlog/2026-12-05-container-e6-timing.md) and [P02 devlog](../devlog/2026-12-06-p02-postgres-state.md).
+
 ## What follows from it
 
 - **A test proves tools run only through the guard.** The agent loop never imports `scia.tools`, and every tool-call step must match an audit record.

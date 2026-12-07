@@ -17,6 +17,7 @@ from scia.audit.log import AuditEntry, write_record
 from scia.auth.tokens import InvalidToken, verify_token
 from scia.data.loader import open_readonly
 from scia.guard.rules import Rules, allowed_fields, may_call, patient_scope
+from scia.store.db import is_postgres, read_run_state
 
 type ToolFn = Callable[[sqlite3.Connection, str], list[dict[str, object]]]
 """A tool takes a read-only patient-database connection and a patient ID,
@@ -49,9 +50,11 @@ class GuardConfig:
     rules: Rules
     secret: bytes
     patient_db: Path
-    audit_db: Path
+    audit_db: Path | str  # P02: a SQLite file, or a postgresql:// URL
     tools: Mapping[str, ToolFn]  # tool name -> function
-    run_state: Path  # amendment 1: config/run_state; anything but "run" stops the agent
+    # Amendment 1: config/run_state; anything but "run" stops the agent.
+    # P02: a postgresql:// URL reads the run_state row instead.
+    run_state: Path | str
     guard_on: bool = True
     #       Only scia/evals/harness.py may turn it off (a test checks every file).
 
@@ -85,10 +88,13 @@ def is_assigned(conn: sqlite3.Connection, user_id: str, patient_id: str) -> bool
     return cursor.fetchone() is not None
 
 
-def is_running(run_state: Path) -> bool:
-    """True only if the file holds the word "run". Anything else, or any error, is False."""
+def is_running(run_state: Path | str) -> bool:
+    """True only if the file holds the word "run". Anything else, or any error, is False.
+    P02: a postgresql:// URL reads the run_state row instead, on every call."""
     try:
-        return run_state.read_text(encoding="utf-8").strip() == RUN_WORD
+        if is_postgres(run_state):
+            return read_run_state(str(run_state)) == RUN_WORD
+        return Path(run_state).read_text(encoding="utf-8").strip() == RUN_WORD
     except Exception:  # noqa: BLE001 - fail closed on any read error
         return False
 

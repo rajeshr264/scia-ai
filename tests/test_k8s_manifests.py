@@ -95,9 +95,12 @@ def test_claims_are_read_write_once(objects, name):
 # --- Rules 1 and 2: one copy, local image -------------------------------------------------
 
 
-def test_one_replica_recreated_never_rolled(deployment):
-    assert deployment["spec"]["replicas"] == 1
-    assert deployment["spec"]["strategy"] == {"type": "Recreate"}
+def test_two_replicas_rolled_one_at_a_time(deployment):
+    """P02: state is in Postgres, so two copies run; an update never drops below two."""
+    assert deployment["spec"]["replicas"] == 2
+    assert deployment["spec"]["strategy"] == {
+        "type": "RollingUpdate", "rollingUpdate": {"maxUnavailable": 0, "maxSurge": 1},
+    }
 
 
 @pytest.mark.parametrize("which", ["deployment", "job"])
@@ -138,10 +141,9 @@ def test_no_service_account_token_or_service_links(request, which):
 # --- Rule 5: the web pod's mounts ---------------------------------------------------------
 
 
-def test_web_mounts_exactly_the_five_paths(deployment):
-    assert set(mounts(deployment)) == {
-        "/app/patients", "/app/config", "/app/run", "/app/state", "/tmp",
-    }
+def test_web_mounts_exactly_the_three_paths(deployment):
+    """P02: no state volume and no kill switch ConfigMap: both moved to Postgres."""
+    assert set(mounts(deployment)) == {"/app/patients", "/app/config", "/tmp"}
 
 
 def test_patients_volume_is_read_only_in_the_web_pod(deployment):
@@ -158,17 +160,16 @@ def test_config_is_the_scia_config_configmap_read_only(deployment):
     assert m["mount"].get("readOnly") is True
 
 
-def test_kill_switch_is_a_whole_folder_mount_without_subpath(deployment):
-    m = mounts(deployment)["/app/run"]
-    assert m["volume"]["configMap"]["name"] == "scia-run-state"
-    assert "subPath" not in m["mount"]  # a subPath mount never sees ConfigMap updates
-    assert m["mount"].get("readOnly") is True
+def test_the_only_writable_path_is_tmp(deployment):
+    """P02: no SQLite file is written at run time; the patients volume is read-only."""
+    writable = {p for p, m in mounts(deployment).items() if not m["mount"].get("readOnly")}
+    assert writable == {"/tmp"}
 
 
-def test_state_volume_is_writable(deployment):
-    m = mounts(deployment)["/app/state"]
-    assert m["volume"]["persistentVolumeClaim"]["claimName"] == "scia-state"
-    assert not m["mount"].get("readOnly", False)
+def test_database_url_comes_from_its_own_secret(deployment):
+    env = {e["name"]: e for e in container(deployment).get("env", [])}
+    ref = env["SCIA_DATABASE_URL"]["valueFrom"]["secretKeyRef"]
+    assert ref == {"name": "scia-database", "key": "SCIA_DATABASE_URL"}
 
 
 def test_tmp_is_a_small_empty_dir(deployment):
@@ -195,7 +196,8 @@ def test_no_secret_like_name_has_a_value(request, which):
 
 def test_path_variables_are_not_repeated(deployment):
     names = {e["name"] for e in container(deployment).get("env", [])}
-    assert not {n for n in names if n.startswith("SCIA_") and n != "SCIA_TOKEN_SECRET"}
+    secrets = {"SCIA_TOKEN_SECRET", "SCIA_DATABASE_URL"}
+    assert not {n for n in names if n.startswith("SCIA_") and n not in secrets}
 
 
 # --- Rule 7: probes -----------------------------------------------------------------------
@@ -290,7 +292,7 @@ def test_no_secret_object_in_git(objects):
 
 
 def test_no_configmap_in_git(objects):
-    """scia-config and scia-run-state are made by command (H2, H3)."""
+    """scia-config is made by command (H2). The kill switch is a Postgres row (P02)."""
     assert not [o for o in objects if o["kind"] == "ConfigMap"]
 
 
@@ -303,12 +305,13 @@ def test_no_host_access_privilege_or_node_port(objects):
 # --- Runbook and .dockerignore -------------------------------------------------------------
 
 
-def test_runbook_makes_the_kill_switch_stopped():
+def test_runbook_makes_the_database_secret_and_uses_the_kill_switch_script():
     runbook = K8S / "README.md"
     assert runbook.is_file(), "k8s/README.md is missing"
     text = runbook.read_text(encoding="utf-8")
-    assert "kubectl create configmap scia-run-state" in text
-    assert "--from-literal=run_state=stop" in text
+    assert "kubectl create secret generic scia-database" in text
+    assert "scripts/kill_switch.py stop" in text
+    assert "scripts/kill_switch.py run" in text
     assert "kubectl create configmap scia-config" in text
     assert "kubectl create secret generic scia-secrets" in text
     assert "kubectl wait --for=condition=complete job/scia-build-db" in text

@@ -15,6 +15,8 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
+from scia.store.db import Target, connect, init_postgres, is_postgres
+
 DECISIONS = {"allow", "deny"}
 REQUIRED_TEXT_FIELDS = (
     "request_id",
@@ -63,8 +65,13 @@ class AuditRecord:
     fields_returned: tuple[str, ...]
 
 
-def init_audit_db(db_path: Path) -> None:
+def init_audit_db(db_path: Target) -> None:
     """Create the file, table and triggers if they are missing. Never deletes old records."""
+    # P02: a Postgres URL creates every SCIA table there (scia/store/db.py) and stops here.
+    if is_postgres(db_path):
+        init_postgres(str(db_path))
+        return
+    db_path = Path(db_path)
     # --- 1. Create the table and triggers ---
     # C1f (E1 change 1). Before 1a: make the parent folder if it is missing, the way
     #     init_router_db and init_transcript_db do (mkdir with parents and exist_ok).
@@ -103,10 +110,10 @@ def init_audit_db(db_path: Path) -> None:
         # 1c. Commit, and close the connection in a finally block.
         conn.commit()
     finally:
-        conn.close()
+        conn.close()  # 1c. the raw connection opened above
 
 
-def write_record(db_path: Path, entry: AuditEntry, now: datetime | None = None) -> int:
+def write_record(db_path: Target, entry: AuditEntry, now: datetime | None = None) -> int:
     """Check the entry, insert one row, commit, and return its id.
     Raise TypeError or ValueError if the entry breaks a rule in the spec."""
     # --- 2. Check the entry (spec rules 1 to 4), before touching the database ---
@@ -148,8 +155,7 @@ def write_record(db_path: Path, entry: AuditEntry, now: datetime | None = None) 
 
     # --- 4. Insert one row and return its id ---
     # 4a. Open a connection to db_path.
-    conn = sqlite3.connect(db_path)
-    try:
+    with connect(db_path) as conn:
         # 4b. INSERT the time, the eleven entry fields (fields_returned as the JSON
         #     text from 3c) using ? placeholders, never f-strings.
         cursor = conn.execute(
@@ -158,6 +164,7 @@ def write_record(db_path: Path, entry: AuditEntry, now: datetime | None = None) 
                           time, request_id, user_id, role, agent_id, agent_version,
                           called_by, patient_id, tool, decision, reason, fields_returned
                       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                      RETURNING id
                       """,
             (
                 time_text,
@@ -174,26 +181,25 @@ def write_record(db_path: Path, entry: AuditEntry, now: datetime | None = None) 
                 fields_json,
             ),
         )
-        # 4c. Commit, so the row is on disk before this function returns.
+        # 4d. Read the new row's id from RETURNING id (both SQLite and Postgres have it),
+        #     before the commit: SQLite finishes the statement only once it is read.
+        row = cursor.fetchone()
+        record_id = None if row is None else row[0]
+        # 4c. Commit, so the row is stored before this function returns.
         conn.commit()
-        # 4d. Return the new row's id: the cursor from execute() has .lastrowid.
-        record_id = cursor.lastrowid
-    finally:
-        # 4e. Close the connection in a finally block.
-        conn.close()
+        # 4e. connect() closes the connection on the way out.
     # 4f. lastrowid is typed "int | None". After an INSERT it is always an int,
     #     so None here would mean the insert did not happen.
     if record_id is None:
-        raise RuntimeError("SQLite did not return the new audit record's id")
+        raise RuntimeError("the database did not return the new audit record's id")
     return record_id
 
 
-def records_for_request(db_path: Path, request_id: str) -> list[AuditRecord]:
+def records_for_request(db_path: Target, request_id: str) -> list[AuditRecord]:
     """Every record for one request ID, oldest first."""
     # --- 5. Read the rows back ---
     # 5a. Open a connection to db_path.
-    conn = sqlite3.connect(db_path)
-    try:
+    with connect(db_path) as conn:
         # 5b. SELECT the columns in AuditRecord's order, WHERE request_id = ?,
         #     ORDER BY id so the oldest comes first.
         rows = conn.execute(
@@ -206,9 +212,7 @@ def records_for_request(db_path: Path, request_id: str) -> list[AuditRecord]:
             """,
             (request_id,),
         ).fetchall()
-    finally:
-        # 5c. Close the connection in a finally block.
-        conn.close()
+        # 5c. connect() closes the connection on the way out.
     # 5d. Build one AuditRecord per row. fields_returned comes back as JSON
     #     text: json.loads it, then turn the list into a tuple.
     records = []

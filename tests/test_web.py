@@ -384,6 +384,19 @@ def test_router_error_is_502_without_details(client, fake):
     assert "secret-detail-123" not in response.text
 
 
+def test_store_down_is_503_and_says_so(client, fake):
+    """P02: Postgres down is not a model failure. The page says the records are out of reach;
+    the host in the error never reaches it."""
+    from scia.store.db import StoreUnavailable
+    from scia.web.app import STORE_ERROR
+
+    fake.error = StoreUnavailable("could not connect to Postgres at db-host-123:5432/scia")
+    response = ask_as(client, "nurse")
+    assert response.status_code == 503
+    assert response.json()["detail"] == STORE_ERROR
+    assert "db-host-123" not in response.text
+
+
 # --- 14. Decisions belong to one request ----------------------------------------------
 
 
