@@ -304,10 +304,12 @@ class Simulator:
     async def drive_kill_twice(self, ctx: Ctx) -> None:
         ctx.targets = pick_targets(self.seed, ctx.sc.name, ctx.first, 2)
         a, b = ctx.targets
+        # Both planned before any case starts. The second waits for b's reminder (20 s in),
+        # an event that comes after the first kill and the restart, so the two never race.
         self.plan_fault(ctx, 1, ctx.wid(a), "write_result", "after_write", 1, "kill")
+        self.plan_fault(ctx, 2, ctx.wid(b), "notify:reminder", "after_notify", 1, "kill")
         await self.start_cases(ctx, ctx.first, "batch")
         await self.kill_when_armed(ctx, "scia-clinical", "after_write")
-        self.plan_fault(ctx, 2, ctx.wid(b), "notify:new", "after_notify", 1, "kill")
         await self.kill_when_armed(ctx, "scia-clinical", "after_notify")
 
     async def drive_temporal_down(self, ctx: Ctx) -> None:
@@ -518,12 +520,13 @@ class Simulator:
         out: dict[str, dict[str, Any]] = {}
         folder = self.out_dir / "traces" / f"{ctx.sc.number:02d}-{ctx.sc.name}"
         for case_id in case_ids:
-            spans: list[dict[str, Any]] = []
             raw: dict[str, Any] = {}
-            for service in SERVICES:
-                data = jaeger_search(service, ctx.wid(case_id), ctx.started_at)
-                raw[service] = data
-                spans += flatten_spans(data)
+            for service in SERVICES:  # Jaeger returns whole traces: one service is enough
+                raw = jaeger_search(service, ctx.wid(case_id), ctx.started_at)
+                if flatten_spans(raw):
+                    break
+            spans = [s for s in flatten_spans(raw)
+                     if s["attributes"].get("scia.case_id") == case_id]
             if not spans:
                 out[case_id] = {"file": None, "trace_ids": [], "spans": []}
                 continue
@@ -744,9 +747,10 @@ def _span_shows_attempt_2(ev: Evidence, _: SimConfig) -> tuple[bool, str]:
     case = ev.ctx.fault["kills"][0]["case"]
     step = ev.ctx.fault["kills"][0]["step"]
     spans = ev.traces.get(case, {}).get("spans", [])
-    hits = [s for s in spans if s["name"] == step
+    hits = [s for s in spans if s["name"] == f"scia.{step}"
             and int(s["attributes"].get("scia.attempt") or 0) == 2]
-    return bool(hits), (f"{case}: {len(hits)} '{step}' span(s) with scia.attempt=2 in trace "
+    return bool(hits), (f"{case}: {len(hits)} 'scia.{step}' span(s) with scia.attempt=2 in "
+                        "trace "
                         f"{ev.traces.get(case, {}).get('trace_ids')}")
 
 
@@ -768,18 +772,17 @@ def _repeated_paid_call(ev: Evidence, _: SimConfig) -> tuple[bool, str]:
 
 
 def _exactly_one_record_and_one_notify(ev: Evidence, _: SimConfig) -> tuple[bool, str]:
-    out = {}
-    for case_id in ev.ctx.targets:
-        out[case_id] = (ev.writes(case_id), ev.notifies(case_id).get("new", 0))
-    return all(v == (1, 1) for v in out.values()), f"(record rows, first notices): {out}"
+    out = {c: (ev.writes(c), ev.notifies(c)) for c in ev.ctx.targets}
+    ok = all(w == 1 and all(n == 1 for n in kinds.values()) for w, kinds in out.values())
+    return ok, f"(record rows, notice rows by kind) for the two killed cases: {out}"
 
 
 def _retried_writes_found_their_rows(ev: Evidence, _: SimConfig) -> tuple[bool, str]:
     a, b = ev.ctx.targets
     tries_a = [t for w, t in ev.results if ev.case_of(w) == a]
-    tries_b = [r[3] for r in ev.inbox if ev.case_of(r[0]) == b and r[1] == "new"]
+    tries_b = [r[3] for r in ev.inbox if ev.case_of(r[0]) == b and r[1] == "reminder"]
     return (tries_a == [2] and tries_b == [2], (
-            f"{a} record row tries={tries_a}; {b} first-notice row tries={tries_b} "
+            f"{a} record row tries={tries_a}; {b} reminder row tries={tries_b} "
             "(2 = the retry met its own committed row and wrote nothing)"))
 
 

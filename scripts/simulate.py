@@ -78,6 +78,9 @@ def drill_env(config_delay: float, on: bool) -> None:
             want = {"SCIA_FAULTS": "1", "SCIA_FAKE_MODEL_DELAY_S": f"{config_delay:g}"}
             if any(live.get(k) != v for k, v in want.items()):
                 cluster.set_env(deployment, want)
+                # Old pods must be gone: a task taken by a pod that is shutting down waits
+                # for a timeout and shifts that case's timers (seen in the first trial run).
+                cluster.wait_ready(deployment, "scia", 2 if deployment == "scia-llm" else 1)
         elif live.get("SCIA_FAULTS") != "0" or "SCIA_FAKE_MODEL_DELAY_S" in live:
             cluster.kubectl("set", "env", f"deployment/{deployment}", "-n", "scia",
                             "SCIA_FAULTS=0", "SCIA_FAKE_MODEL_DELAY_S-")
