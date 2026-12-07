@@ -1,0 +1,1174 @@
+{
+ "events": [
+  {
+   "eventId": "1",
+   "eventTime": "2026-12-07T02:35:03.473Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+   "workflowExecutionStartedEventAttributes": {
+    "workflowType": {
+     "name": "CaseTriageWorkflow"
+    },
+    "taskQueue": {
+     "name": "scia-clinical"
+    },
+    "input": {
+     "payloads": [
+      {
+       "metadata": {
+        "encoding": "anNvbi9wbGFpbg=="
+       },
+       "data": "eyJjYXNlX2lkIjoiU0NNLTAwMSIsInJ1bl9kYXRlIjoiMjAyNi0xMi0wNyIsInNldHRpbmdzIjp7ImNvc3RfbGltaXRfdXNkIjowLjA1LCJkZWFkbGluZV9hZnRlcl9zIjoxODAsImVzY2FsYXRlX2FmdGVyX3MiOjEyMCwiZmFpbF9zdGVwIjpudWxsLCJyZW1pbmRlcl9hZnRlcl9zIjo2MCwic2VhcmNoX2F0dHJpYnV0ZXMiOmZhbHNlfX0="
+      }
+     ]
+    },
+    "workflowExecutionTimeout": "315360000s",
+    "workflowRunTimeout": "315360000s",
+    "workflowTaskTimeout": "10s",
+    "originalExecutionRunId": "4cce387f-c65d-41b9-a958-fff7aab494bc",
+    "identity": "64547@Akilas-iMac.local",
+    "firstExecutionRunId": "4cce387f-c65d-41b9-a958-fff7aab494bc",
+    "attempt": 1,
+    "firstWorkflowTaskBackoff": "0s",
+    "priority": {}
+   }
+  },
+  {
+   "eventId": "2",
+   "eventTime": "2026-12-07T02:35:03.473Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+   "workflowTaskScheduledEventAttributes": {
+    "taskQueue": {
+     "name": "scia-clinical"
+    },
+    "startToCloseTimeout": "10s",
+    "attempt": 1
+   }
+  },
+  {
+   "eventId": "3",
+   "eventTime": "2026-12-07T02:35:03.475Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+   "workflowTaskStartedEventAttributes": {
+    "scheduledEventId": "2",
+    "identity": "64547@Akilas-iMac.local",
+    "historySizeBytes": "458"
+   }
+  },
+  {
+   "eventId": "4",
+   "eventTime": "2026-12-07T02:35:03.489Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+   "workflowTaskCompletedEventAttributes": {
+    "scheduledEventId": "2",
+    "identity": "64547@Akilas-iMac.local",
+    "binaryChecksum": "0b676403034cff5ffdd7afbfd1113691",
+    "sdkMetadata": {
+     "coreUsedFlags": [
+      2,
+      4,
+      1,
+      3
+     ],
+     "sdkName": "temporal-python",
+     "sdkVersion": "1.37.0"
+    },
+    "meteringMetadata": {}
+   }
+  },
+  {
+   "eventId": "5",
+   "eventTime": "2026-12-07T02:35:03.489Z",
+   "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+   "activityTaskScheduledEventAttributes": {
+    "activityId": "1",
+    "activityType": {
+     "name": "load_case"
+    },
+    "taskQueue": {
+     "name": "scia-clinical",
+     "kind": "TASK_QUEUE_KIND_NORMAL"
+    },
+    "header": {},
+    "input": {
+     "payloads": [
+      {
+       "metadata": {
+        "encoding": "anNvbi9wbGFpbg=="
+       },
+       "data": "IlNDTS0wMDEi"
+      }
+     ]
+    },
+    "scheduleToCloseTimeout": "315360000s",
+    "scheduleToStartTimeout": "315360000s",
+    "startToCloseTimeout": "30s",
+    "heartbeatTimeout": "0s",
+    "workflowTaskCompletedEventId": "3",
+    "retryPolicy": {
+     "initialInterval": "1s",
+     "backoffCoefficient": 2.0,
+     "maximumInterval": "30s",
+     "maximumAttempts": 20
+    },
+    "priority": {}
+   }
+  },
+  {
+   "eventId": "6",
+   "eventTime": "2026-12-07T02:35:03.489Z",
+   "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+   "activityTaskStartedEventAttributes": {
+    "scheduledEventId": "5",
+    "identity": "64547@Akilas-iMac.local",
+    "attempt": 1
+   }
+  },
+  {
+   "eventId": "7",
+   "eventTime": "2026-12-07T02:35:03.491Z",
+   "eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+   "activityTaskCompletedEventAttributes": {
+    "result": {
+     "payloads": [
+      {
+       "metadata": {
+        "encoding": "anNvbi9wbGFpbg=="
+       },
+       "data": "eyJhZG1pc3Npb24iOiJvdmVybmlnaHRfb2JzZXJ2YXRpb24iLCJjYXNlX2lkIjoiU0NNLTAwMSIsImRlcGFydG1lbnQiOiJOZXVyb3N1cmdlcnkiLCJob3NwaXRhbGlzdCI6Imhvc3AtbmV1cm8tMSIsImxlYWRfaG9zcGl0YWxpc3QiOiJsZWFkLWhvc3AtMSIsImxvY2F0aW9uIjoibWFpbl9ob3NwaXRhbCIsIm1hbmFnaW5nX2dyb3VwIjoiaW5faG91c2UiLCJwbGFubmVkX3Bvc3Rfb3BfbGV2ZWwiOiJmbG9vciJ9"
+      }
+     ]
+    },
+    "scheduledEventId": "5",
+    "startedEventId": "6",
+    "identity": "64547@Akilas-iMac.local"
+   }
+  },
+  {
+   "eventId": "8",
+   "eventTime": "2026-12-07T02:35:03.491Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+   "workflowTaskScheduledEventAttributes": {
+    "taskQueue": {
+     "name": "scia-clinical"
+    },
+    "startToCloseTimeout": "10s",
+    "attempt": 1
+   }
+  },
+  {
+   "eventId": "9",
+   "eventTime": "2026-12-07T02:35:03.491Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+   "workflowTaskStartedEventAttributes": {
+    "scheduledEventId": "8",
+    "identity": "64547@Akilas-iMac.local",
+    "historySizeBytes": "1178"
+   }
+  },
+  {
+   "eventId": "10",
+   "eventTime": "2026-12-07T02:35:03.492Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+   "workflowTaskCompletedEventAttributes": {
+    "scheduledEventId": "8",
+    "identity": "64547@Akilas-iMac.local",
+    "binaryChecksum": "0b676403034cff5ffdd7afbfd1113691",
+    "sdkMetadata": {},
+    "meteringMetadata": {}
+   }
+  },
+  {
+   "eventId": "11",
+   "eventTime": "2026-12-07T02:35:03.492Z",
+   "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+   "activityTaskScheduledEventAttributes": {
+    "activityId": "2",
+    "activityType": {
+     "name": "llm_triage"
+    },
+    "taskQueue": {
+     "name": "scia-llm",
+     "kind": "TASK_QUEUE_KIND_NORMAL"
+    },
+    "header": {},
+    "input": {
+     "payloads": [
+      {
+       "metadata": {
+        "encoding": "anNvbi9wbGFpbg=="
+       },
+       "data": "eyJjYXNlX2lkIjoiU0NNLTAwMSIsImZhaWwiOmZhbHNlLCJzdGVwIjoibGxtX3RyaWFnZSIsInRyaWFnZV90ZXh0IjpudWxsLCJ3b3JrZmxvd19pZCI6InRyaWFnZS1TQ00tMDAxLXNhdmVkIn0="
+      }
+     ]
+    },
+    "scheduleToCloseTimeout": "315360000s",
+    "scheduleToStartTimeout": "315360000s",
+    "startToCloseTimeout": "60s",
+    "heartbeatTimeout": "0s",
+    "workflowTaskCompletedEventId": "9",
+    "retryPolicy": {
+     "initialInterval": "1s",
+     "backoffCoefficient": 2.0,
+     "maximumInterval": "100s",
+     "maximumAttempts": 3
+    },
+    "priority": {}
+   }
+  },
+  {
+   "eventId": "12",
+   "eventTime": "2026-12-07T02:35:03.492Z",
+   "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+   "activityTaskStartedEventAttributes": {
+    "scheduledEventId": "11",
+    "identity": "64547@Akilas-iMac.local",
+    "attempt": 1
+   }
+  },
+  {
+   "eventId": "13",
+   "eventTime": "2026-12-07T02:35:03.574Z",
+   "eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+   "activityTaskCompletedEventAttributes": {
+    "result": {
+     "payloads": [
+      {
+       "metadata": {
+        "encoding": "anNvbi9wbGFpbg=="
+       },
+       "data": "eyJhdHRlbXB0IjoxLCJjb3N0X3VzZCI6MS4xMDAwMDAwMDAwMDAwMDAxZS0wNSwiaW5wdXRfdG9rZW5zIjoxMCwibW9kZWwiOiJhbnRocm9waWMvY2xhdWRlLWhhaWt1LTUtNSIsIm91dHB1dF90b2tlbnMiOjIwLCJ0ZXh0IjoiTGFiZWw6IE1heWJlXG5SZWFzb25zOiBNMTFcblF1b3RlczogbWV0YXN0YXRpYyByZW5hbCBjZWxsIGNhcmNpbm9tYSwgbm8gY3VycmVudCB0cmVhdG1lbnQifQ=="
+      }
+     ]
+    },
+    "scheduledEventId": "11",
+    "startedEventId": "12",
+    "identity": "64547@Akilas-iMac.local"
+   }
+  },
+  {
+   "eventId": "14",
+   "eventTime": "2026-12-07T02:35:03.574Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+   "workflowTaskScheduledEventAttributes": {
+    "taskQueue": {
+     "name": "scia-clinical"
+    },
+    "startToCloseTimeout": "10s",
+    "attempt": 1
+   }
+  },
+  {
+   "eventId": "15",
+   "eventTime": "2026-12-07T02:35:03.574Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+   "workflowTaskStartedEventAttributes": {
+    "scheduledEventId": "14",
+    "identity": "64547@Akilas-iMac.local",
+    "historySizeBytes": "1953"
+   }
+  },
+  {
+   "eventId": "16",
+   "eventTime": "2026-12-07T02:35:03.576Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+   "workflowTaskCompletedEventAttributes": {
+    "scheduledEventId": "14",
+    "identity": "64547@Akilas-iMac.local",
+    "binaryChecksum": "0b676403034cff5ffdd7afbfd1113691",
+    "sdkMetadata": {},
+    "meteringMetadata": {}
+   }
+  },
+  {
+   "eventId": "17",
+   "eventTime": "2026-12-07T02:35:03.576Z",
+   "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+   "activityTaskScheduledEventAttributes": {
+    "activityId": "3",
+    "activityType": {
+     "name": "llm_parse"
+    },
+    "taskQueue": {
+     "name": "scia-llm",
+     "kind": "TASK_QUEUE_KIND_NORMAL"
+    },
+    "header": {},
+    "input": {
+     "payloads": [
+      {
+       "metadata": {
+        "encoding": "anNvbi9wbGFpbg=="
+       },
+       "data": "eyJjYXNlX2lkIjoiU0NNLTAwMSIsImZhaWwiOmZhbHNlLCJzdGVwIjoibGxtX3BhcnNlIiwidHJpYWdlX3RleHQiOiJMYWJlbDogTWF5YmVcblJlYXNvbnM6IE0xMVxuUXVvdGVzOiBtZXRhc3RhdGljIHJlbmFsIGNlbGwgY2FyY2lub21hLCBubyBjdXJyZW50IHRyZWF0bWVudCIsIndvcmtmbG93X2lkIjoidHJpYWdlLVNDTS0wMDEtc2F2ZWQifQ=="
+      }
+     ]
+    },
+    "scheduleToCloseTimeout": "315360000s",
+    "scheduleToStartTimeout": "315360000s",
+    "startToCloseTimeout": "60s",
+    "heartbeatTimeout": "0s",
+    "workflowTaskCompletedEventId": "15",
+    "retryPolicy": {
+     "initialInterval": "1s",
+     "backoffCoefficient": 2.0,
+     "maximumInterval": "100s",
+     "maximumAttempts": 3
+    },
+    "priority": {}
+   }
+  },
+  {
+   "eventId": "18",
+   "eventTime": "2026-12-07T02:35:03.576Z",
+   "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+   "activityTaskStartedEventAttributes": {
+    "scheduledEventId": "17",
+    "identity": "64547@Akilas-iMac.local",
+    "attempt": 1
+   }
+  },
+  {
+   "eventId": "19",
+   "eventTime": "2026-12-07T02:35:03.578Z",
+   "eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+   "activityTaskCompletedEventAttributes": {
+    "result": {
+     "payloads": [
+      {
+       "metadata": {
+        "encoding": "anNvbi9wbGFpbg=="
+       },
+       "data": "eyJhdHRlbXB0IjoxLCJjb3N0X3VzZCI6MS4xMDAwMDAwMDAwMDAwMDAxZS0wNSwiaW5wdXRfdG9rZW5zIjoxMCwibGFiZWwiOiJNYXliZSIsIm1vZGVsIjoiYW50aHJvcGljL2NsYXVkZS1oYWlrdS01LTUiLCJvdXRwdXRfdG9rZW5zIjoyMCwicGFyc2Vfb2siOnRydWUsInF1b3RlcyI6WyJtZXRhc3RhdGljIHJlbmFsIGNlbGwgY2FyY2lub21hLCBubyBjdXJyZW50IHRyZWF0bWVudCJdLCJyZWFzb25zIjpbIk0xMSJdfQ=="
+      }
+     ]
+    },
+    "scheduledEventId": "17",
+    "startedEventId": "18",
+    "identity": "64547@Akilas-iMac.local"
+   }
+  },
+  {
+   "eventId": "20",
+   "eventTime": "2026-12-07T02:35:03.578Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+   "workflowTaskScheduledEventAttributes": {
+    "taskQueue": {
+     "name": "scia-clinical"
+    },
+    "startToCloseTimeout": "10s",
+    "attempt": 1
+   }
+  },
+  {
+   "eventId": "21",
+   "eventTime": "2026-12-07T02:35:03.578Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+   "workflowTaskStartedEventAttributes": {
+    "scheduledEventId": "20",
+    "identity": "64547@Akilas-iMac.local",
+    "historySizeBytes": "2832"
+   }
+  },
+  {
+   "eventId": "22",
+   "eventTime": "2026-12-07T02:35:03.579Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+   "workflowTaskCompletedEventAttributes": {
+    "scheduledEventId": "20",
+    "identity": "64547@Akilas-iMac.local",
+    "binaryChecksum": "0b676403034cff5ffdd7afbfd1113691",
+    "sdkMetadata": {},
+    "meteringMetadata": {}
+   }
+  },
+  {
+   "eventId": "23",
+   "eventTime": "2026-12-07T02:35:03.579Z",
+   "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+   "activityTaskScheduledEventAttributes": {
+    "activityId": "4",
+    "activityType": {
+     "name": "check_output"
+    },
+    "taskQueue": {
+     "name": "scia-clinical",
+     "kind": "TASK_QUEUE_KIND_NORMAL"
+    },
+    "header": {},
+    "input": {
+     "payloads": [
+      {
+       "metadata": {
+        "encoding": "anNvbi9wbGFpbg=="
+       },
+       "data": "eyJjYXNlX2lkIjoiU0NNLTAwMSIsImxhYmVsIjoiTWF5YmUiLCJxdW90ZXMiOlsibWV0YXN0YXRpYyByZW5hbCBjZWxsIGNhcmNpbm9tYSwgbm8gY3VycmVudCB0cmVhdG1lbnQiXSwicmVhc29ucyI6WyJNMTEiXX0="
+      }
+     ]
+    },
+    "scheduleToCloseTimeout": "315360000s",
+    "scheduleToStartTimeout": "315360000s",
+    "startToCloseTimeout": "30s",
+    "heartbeatTimeout": "0s",
+    "workflowTaskCompletedEventId": "21",
+    "retryPolicy": {
+     "initialInterval": "1s",
+     "backoffCoefficient": 2.0,
+     "maximumInterval": "30s",
+     "maximumAttempts": 20
+    },
+    "priority": {}
+   }
+  },
+  {
+   "eventId": "24",
+   "eventTime": "2026-12-07T02:35:03.579Z",
+   "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+   "activityTaskStartedEventAttributes": {
+    "scheduledEventId": "23",
+    "identity": "64547@Akilas-iMac.local",
+    "attempt": 1
+   }
+  },
+  {
+   "eventId": "25",
+   "eventTime": "2026-12-07T02:35:03.580Z",
+   "eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+   "activityTaskCompletedEventAttributes": {
+    "result": {
+     "payloads": [
+      {
+       "metadata": {
+        "encoding": "anNvbi9wbGFpbg=="
+       },
+       "data": "eyJsYWJlbCI6Ik1heWJlIiwicXVvdGVzIjpbIm1ldGFzdGF0aWMgcmVuYWwgY2VsbCBjYXJjaW5vbWEsIG5vIGN1cnJlbnQgdHJlYXRtZW50Il0sInF1b3Rlc19kcm9wcGVkIjowLCJyZWFzb25zIjpbIk0xMSJdfQ=="
+      }
+     ]
+    },
+    "scheduledEventId": "23",
+    "startedEventId": "24",
+    "identity": "64547@Akilas-iMac.local"
+   }
+  },
+  {
+   "eventId": "26",
+   "eventTime": "2026-12-07T02:35:03.580Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+   "workflowTaskScheduledEventAttributes": {
+    "taskQueue": {
+     "name": "scia-clinical"
+    },
+    "startToCloseTimeout": "10s",
+    "attempt": 1
+   }
+  },
+  {
+   "eventId": "27",
+   "eventTime": "2026-12-07T02:35:03.580Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+   "workflowTaskStartedEventAttributes": {
+    "scheduledEventId": "26",
+    "identity": "64547@Akilas-iMac.local",
+    "historySizeBytes": "3526"
+   }
+  },
+  {
+   "eventId": "28",
+   "eventTime": "2026-12-07T02:35:03.580Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+   "workflowTaskCompletedEventAttributes": {
+    "scheduledEventId": "26",
+    "identity": "64547@Akilas-iMac.local",
+    "binaryChecksum": "0b676403034cff5ffdd7afbfd1113691",
+    "sdkMetadata": {},
+    "meteringMetadata": {}
+   }
+  },
+  {
+   "eventId": "29",
+   "eventTime": "2026-12-07T02:35:03.580Z",
+   "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+   "activityTaskScheduledEventAttributes": {
+    "activityId": "5",
+    "activityType": {
+     "name": "write_result"
+    },
+    "taskQueue": {
+     "name": "scia-clinical",
+     "kind": "TASK_QUEUE_KIND_NORMAL"
+    },
+    "header": {},
+    "input": {
+     "payloads": [
+      {
+       "metadata": {
+        "encoding": "anNvbi9wbGFpbg=="
+       },
+       "data": "eyJjYXNlX2lkIjoiU0NNLTAwMSIsImlkZW1fa2V5IjoidHJpYWdlLVNDTS0wMDEtc2F2ZWQvd3JpdGVfcmVzdWx0L3Jlc3VsdCIsImtpbmQiOiJyZXN1bHQiLCJsYWJlbCI6Ik1heWJlIiwicmVhc29ucyI6WyJNMTEiXSwicmVjaXBpZW50IjoicmVjb3JkIiwid29ya2Zsb3dfaWQiOiJ0cmlhZ2UtU0NNLTAwMS1zYXZlZCJ9"
+      }
+     ]
+    },
+    "scheduleToCloseTimeout": "315360000s",
+    "scheduleToStartTimeout": "315360000s",
+    "startToCloseTimeout": "30s",
+    "heartbeatTimeout": "0s",
+    "workflowTaskCompletedEventId": "27",
+    "retryPolicy": {
+     "initialInterval": "1s",
+     "backoffCoefficient": 2.0,
+     "maximumInterval": "30s",
+     "maximumAttempts": 20
+    },
+    "priority": {}
+   }
+  },
+  {
+   "eventId": "30",
+   "eventTime": "2026-12-07T02:35:03.580Z",
+   "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+   "activityTaskStartedEventAttributes": {
+    "scheduledEventId": "29",
+    "identity": "64547@Akilas-iMac.local",
+    "attempt": 1
+   }
+  },
+  {
+   "eventId": "31",
+   "eventTime": "2026-12-07T02:35:03.581Z",
+   "eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+   "activityTaskCompletedEventAttributes": {
+    "result": {
+     "payloads": [
+      {
+       "metadata": {
+        "encoding": "anNvbi9wbGFpbg=="
+       },
+       "data": "dHJ1ZQ=="
+      }
+     ]
+    },
+    "scheduledEventId": "29",
+    "startedEventId": "30",
+    "identity": "64547@Akilas-iMac.local"
+   }
+  },
+  {
+   "eventId": "32",
+   "eventTime": "2026-12-07T02:35:03.581Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+   "workflowTaskScheduledEventAttributes": {
+    "taskQueue": {
+     "name": "scia-clinical"
+    },
+    "startToCloseTimeout": "10s",
+    "attempt": 1
+   }
+  },
+  {
+   "eventId": "33",
+   "eventTime": "2026-12-07T02:35:03.581Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+   "workflowTaskStartedEventAttributes": {
+    "scheduledEventId": "32",
+    "identity": "64547@Akilas-iMac.local",
+    "historySizeBytes": "4162"
+   }
+  },
+  {
+   "eventId": "34",
+   "eventTime": "2026-12-07T02:35:03.582Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+   "workflowTaskCompletedEventAttributes": {
+    "scheduledEventId": "32",
+    "identity": "64547@Akilas-iMac.local",
+    "binaryChecksum": "0b676403034cff5ffdd7afbfd1113691",
+    "sdkMetadata": {},
+    "meteringMetadata": {}
+   }
+  },
+  {
+   "eventId": "35",
+   "eventTime": "2026-12-07T02:35:03.582Z",
+   "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+   "activityTaskScheduledEventAttributes": {
+    "activityId": "6",
+    "activityType": {
+     "name": "notify"
+    },
+    "taskQueue": {
+     "name": "scia-clinical",
+     "kind": "TASK_QUEUE_KIND_NORMAL"
+    },
+    "header": {},
+    "input": {
+     "payloads": [
+      {
+       "metadata": {
+        "encoding": "anNvbi9wbGFpbg=="
+       },
+       "data": "eyJjYXNlX2lkIjoiU0NNLTAwMSIsImlkZW1fa2V5IjoidHJpYWdlLVNDTS0wMDEtc2F2ZWQvbm90aWZ5L25ldyIsImtpbmQiOiJuZXciLCJsYWJlbCI6Ik1heWJlIiwicmVhc29ucyI6WyJNMTEiXSwicmVjaXBpZW50IjoiaG9zcC1uZXVyby0xIiwid29ya2Zsb3dfaWQiOiJ0cmlhZ2UtU0NNLTAwMS1zYXZlZCJ9"
+      }
+     ]
+    },
+    "scheduleToCloseTimeout": "315360000s",
+    "scheduleToStartTimeout": "315360000s",
+    "startToCloseTimeout": "30s",
+    "heartbeatTimeout": "0s",
+    "workflowTaskCompletedEventId": "33",
+    "retryPolicy": {
+     "initialInterval": "1s",
+     "backoffCoefficient": 2.0,
+     "maximumInterval": "30s",
+     "maximumAttempts": 20
+    },
+    "priority": {}
+   }
+  },
+  {
+   "eventId": "36",
+   "eventTime": "2026-12-07T02:35:03.582Z",
+   "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+   "activityTaskStartedEventAttributes": {
+    "scheduledEventId": "35",
+    "identity": "64547@Akilas-iMac.local",
+    "attempt": 1
+   }
+  },
+  {
+   "eventId": "37",
+   "eventTime": "2026-12-07T02:35:03.583Z",
+   "eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+   "activityTaskCompletedEventAttributes": {
+    "result": {
+     "payloads": [
+      {
+       "metadata": {
+        "encoding": "anNvbi9wbGFpbg=="
+       },
+       "data": "dHJ1ZQ=="
+      }
+     ]
+    },
+    "scheduledEventId": "35",
+    "startedEventId": "36",
+    "identity": "64547@Akilas-iMac.local"
+   }
+  },
+  {
+   "eventId": "38",
+   "eventTime": "2026-12-07T02:35:03.583Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+   "workflowTaskScheduledEventAttributes": {
+    "taskQueue": {
+     "name": "scia-clinical"
+    },
+    "startToCloseTimeout": "10s",
+    "attempt": 1
+   }
+  },
+  {
+   "eventId": "39",
+   "eventTime": "2026-12-07T02:35:03.583Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+   "workflowTaskStartedEventAttributes": {
+    "scheduledEventId": "38",
+    "identity": "64547@Akilas-iMac.local",
+    "historySizeBytes": "4786"
+   }
+  },
+  {
+   "eventId": "40",
+   "eventTime": "2026-12-07T02:35:03.584Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+   "workflowTaskCompletedEventAttributes": {
+    "scheduledEventId": "38",
+    "identity": "64547@Akilas-iMac.local",
+    "binaryChecksum": "0b676403034cff5ffdd7afbfd1113691",
+    "sdkMetadata": {},
+    "meteringMetadata": {}
+   }
+  },
+  {
+   "eventId": "41",
+   "eventTime": "2026-12-07T02:35:03.584Z",
+   "eventType": "EVENT_TYPE_TIMER_STARTED",
+   "timerStartedEventAttributes": {
+    "timerId": "1",
+    "startToFireTimeout": "59.892s",
+    "workflowTaskCompletedEventId": "39"
+   }
+  },
+  {
+   "eventId": "42",
+   "eventTime": "2026-12-07T02:36:03.476Z",
+   "eventType": "EVENT_TYPE_TIMER_FIRED",
+   "timerFiredEventAttributes": {
+    "timerId": "1",
+    "startedEventId": "41"
+   }
+  },
+  {
+   "eventId": "43",
+   "eventTime": "2026-12-07T02:36:03.476Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+   "workflowTaskScheduledEventAttributes": {
+    "taskQueue": {
+     "name": "scia-clinical"
+    },
+    "startToCloseTimeout": "10s",
+    "attempt": 1
+   }
+  },
+  {
+   "eventId": "44",
+   "eventTime": "2026-12-07T02:36:03.476Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+   "workflowTaskStartedEventAttributes": {
+    "scheduledEventId": "43",
+    "identity": "64547@Akilas-iMac.local",
+    "historySizeBytes": "5026"
+   }
+  },
+  {
+   "eventId": "45",
+   "eventTime": "2026-12-07T02:36:03.477Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+   "workflowTaskCompletedEventAttributes": {
+    "scheduledEventId": "43",
+    "identity": "64547@Akilas-iMac.local",
+    "binaryChecksum": "0b676403034cff5ffdd7afbfd1113691",
+    "sdkMetadata": {},
+    "meteringMetadata": {}
+   }
+  },
+  {
+   "eventId": "46",
+   "eventTime": "2026-12-07T02:36:03.477Z",
+   "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+   "activityTaskScheduledEventAttributes": {
+    "activityId": "7",
+    "activityType": {
+     "name": "notify"
+    },
+    "taskQueue": {
+     "name": "scia-clinical",
+     "kind": "TASK_QUEUE_KIND_NORMAL"
+    },
+    "header": {},
+    "input": {
+     "payloads": [
+      {
+       "metadata": {
+        "encoding": "anNvbi9wbGFpbg=="
+       },
+       "data": "eyJjYXNlX2lkIjoiU0NNLTAwMSIsImlkZW1fa2V5IjoidHJpYWdlLVNDTS0wMDEtc2F2ZWQvbm90aWZ5L3JlbWluZGVyIiwia2luZCI6InJlbWluZGVyIiwibGFiZWwiOiJNYXliZSIsInJlYXNvbnMiOltdLCJyZWNpcGllbnQiOiJob3NwLW5ldXJvLTEiLCJ3b3JrZmxvd19pZCI6InRyaWFnZS1TQ00tMDAxLXNhdmVkIn0="
+      }
+     ]
+    },
+    "scheduleToCloseTimeout": "315360000s",
+    "scheduleToStartTimeout": "315360000s",
+    "startToCloseTimeout": "30s",
+    "heartbeatTimeout": "0s",
+    "workflowTaskCompletedEventId": "44",
+    "retryPolicy": {
+     "initialInterval": "1s",
+     "backoffCoefficient": 2.0,
+     "maximumInterval": "30s",
+     "maximumAttempts": 20
+    },
+    "priority": {}
+   }
+  },
+  {
+   "eventId": "47",
+   "eventTime": "2026-12-07T02:36:03.477Z",
+   "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+   "activityTaskStartedEventAttributes": {
+    "scheduledEventId": "46",
+    "identity": "64547@Akilas-iMac.local",
+    "attempt": 1
+   }
+  },
+  {
+   "eventId": "48",
+   "eventTime": "2026-12-07T02:36:03.477Z",
+   "eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+   "activityTaskCompletedEventAttributes": {
+    "result": {
+     "payloads": [
+      {
+       "metadata": {
+        "encoding": "anNvbi9wbGFpbg=="
+       },
+       "data": "dHJ1ZQ=="
+      }
+     ]
+    },
+    "scheduledEventId": "46",
+    "startedEventId": "47",
+    "identity": "64547@Akilas-iMac.local"
+   }
+  },
+  {
+   "eventId": "49",
+   "eventTime": "2026-12-07T02:36:03.477Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+   "workflowTaskScheduledEventAttributes": {
+    "taskQueue": {
+     "name": "scia-clinical"
+    },
+    "startToCloseTimeout": "10s",
+    "attempt": 1
+   }
+  },
+  {
+   "eventId": "50",
+   "eventTime": "2026-12-07T02:36:03.477Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+   "workflowTaskStartedEventAttributes": {
+    "scheduledEventId": "49",
+    "identity": "64547@Akilas-iMac.local",
+    "historySizeBytes": "5655"
+   }
+  },
+  {
+   "eventId": "51",
+   "eventTime": "2026-12-07T02:36:03.478Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+   "workflowTaskCompletedEventAttributes": {
+    "scheduledEventId": "49",
+    "identity": "64547@Akilas-iMac.local",
+    "binaryChecksum": "0b676403034cff5ffdd7afbfd1113691",
+    "sdkMetadata": {},
+    "meteringMetadata": {}
+   }
+  },
+  {
+   "eventId": "52",
+   "eventTime": "2026-12-07T02:36:03.478Z",
+   "eventType": "EVENT_TYPE_TIMER_STARTED",
+   "timerStartedEventAttributes": {
+    "timerId": "2",
+    "startToFireTimeout": "59.998s",
+    "workflowTaskCompletedEventId": "50"
+   }
+  },
+  {
+   "eventId": "53",
+   "eventTime": "2026-12-07T02:37:03.476Z",
+   "eventType": "EVENT_TYPE_TIMER_FIRED",
+   "timerFiredEventAttributes": {
+    "timerId": "2",
+    "startedEventId": "52"
+   }
+  },
+  {
+   "eventId": "54",
+   "eventTime": "2026-12-07T02:37:03.476Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+   "workflowTaskScheduledEventAttributes": {
+    "taskQueue": {
+     "name": "scia-clinical"
+    },
+    "startToCloseTimeout": "10s",
+    "attempt": 1
+   }
+  },
+  {
+   "eventId": "55",
+   "eventTime": "2026-12-07T02:37:03.476Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+   "workflowTaskStartedEventAttributes": {
+    "scheduledEventId": "54",
+    "identity": "64547@Akilas-iMac.local",
+    "historySizeBytes": "5895"
+   }
+  },
+  {
+   "eventId": "56",
+   "eventTime": "2026-12-07T02:37:03.476Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+   "workflowTaskCompletedEventAttributes": {
+    "scheduledEventId": "54",
+    "identity": "64547@Akilas-iMac.local",
+    "binaryChecksum": "0b676403034cff5ffdd7afbfd1113691",
+    "sdkMetadata": {},
+    "meteringMetadata": {}
+   }
+  },
+  {
+   "eventId": "57",
+   "eventTime": "2026-12-07T02:37:03.476Z",
+   "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+   "activityTaskScheduledEventAttributes": {
+    "activityId": "8",
+    "activityType": {
+     "name": "notify"
+    },
+    "taskQueue": {
+     "name": "scia-clinical",
+     "kind": "TASK_QUEUE_KIND_NORMAL"
+    },
+    "header": {},
+    "input": {
+     "payloads": [
+      {
+       "metadata": {
+        "encoding": "anNvbi9wbGFpbg=="
+       },
+       "data": "eyJjYXNlX2lkIjoiU0NNLTAwMSIsImlkZW1fa2V5IjoidHJpYWdlLVNDTS0wMDEtc2F2ZWQvbm90aWZ5L2VzY2FsYXRpb24iLCJraW5kIjoiZXNjYWxhdGlvbiIsImxhYmVsIjoiTWF5YmUiLCJyZWFzb25zIjpbXSwicmVjaXBpZW50IjoibGVhZC1ob3NwLTEiLCJ3b3JrZmxvd19pZCI6InRyaWFnZS1TQ00tMDAxLXNhdmVkIn0="
+      }
+     ]
+    },
+    "scheduleToCloseTimeout": "315360000s",
+    "scheduleToStartTimeout": "315360000s",
+    "startToCloseTimeout": "30s",
+    "heartbeatTimeout": "0s",
+    "workflowTaskCompletedEventId": "55",
+    "retryPolicy": {
+     "initialInterval": "1s",
+     "backoffCoefficient": 2.0,
+     "maximumInterval": "30s",
+     "maximumAttempts": 20
+    },
+    "priority": {}
+   }
+  },
+  {
+   "eventId": "58",
+   "eventTime": "2026-12-07T02:37:03.476Z",
+   "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+   "activityTaskStartedEventAttributes": {
+    "scheduledEventId": "57",
+    "identity": "64547@Akilas-iMac.local",
+    "attempt": 1
+   }
+  },
+  {
+   "eventId": "59",
+   "eventTime": "2026-12-07T02:37:03.477Z",
+   "eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+   "activityTaskCompletedEventAttributes": {
+    "result": {
+     "payloads": [
+      {
+       "metadata": {
+        "encoding": "anNvbi9wbGFpbg=="
+       },
+       "data": "dHJ1ZQ=="
+      }
+     ]
+    },
+    "scheduledEventId": "57",
+    "startedEventId": "58",
+    "identity": "64547@Akilas-iMac.local"
+   }
+  },
+  {
+   "eventId": "60",
+   "eventTime": "2026-12-07T02:37:03.477Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+   "workflowTaskScheduledEventAttributes": {
+    "taskQueue": {
+     "name": "scia-clinical"
+    },
+    "startToCloseTimeout": "10s",
+    "attempt": 1
+   }
+  },
+  {
+   "eventId": "61",
+   "eventTime": "2026-12-07T02:37:03.477Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+   "workflowTaskStartedEventAttributes": {
+    "scheduledEventId": "60",
+    "identity": "64547@Akilas-iMac.local",
+    "historySizeBytes": "6527"
+   }
+  },
+  {
+   "eventId": "62",
+   "eventTime": "2026-12-07T02:37:03.478Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+   "workflowTaskCompletedEventAttributes": {
+    "scheduledEventId": "60",
+    "identity": "64547@Akilas-iMac.local",
+    "binaryChecksum": "0b676403034cff5ffdd7afbfd1113691",
+    "sdkMetadata": {},
+    "meteringMetadata": {}
+   }
+  },
+  {
+   "eventId": "63",
+   "eventTime": "2026-12-07T02:37:03.478Z",
+   "eventType": "EVENT_TYPE_TIMER_STARTED",
+   "timerStartedEventAttributes": {
+    "timerId": "3",
+    "startToFireTimeout": "59.998s",
+    "workflowTaskCompletedEventId": "61"
+   }
+  },
+  {
+   "eventId": "64",
+   "eventTime": "2026-12-07T02:38:03.476Z",
+   "eventType": "EVENT_TYPE_TIMER_FIRED",
+   "timerFiredEventAttributes": {
+    "timerId": "3",
+    "startedEventId": "63"
+   }
+  },
+  {
+   "eventId": "65",
+   "eventTime": "2026-12-07T02:38:03.476Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+   "workflowTaskScheduledEventAttributes": {
+    "taskQueue": {
+     "name": "scia-clinical"
+    },
+    "startToCloseTimeout": "10s",
+    "attempt": 1
+   }
+  },
+  {
+   "eventId": "66",
+   "eventTime": "2026-12-07T02:38:03.476Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+   "workflowTaskStartedEventAttributes": {
+    "scheduledEventId": "65",
+    "identity": "64547@Akilas-iMac.local",
+    "historySizeBytes": "6767"
+   }
+  },
+  {
+   "eventId": "67",
+   "eventTime": "2026-12-07T02:38:03.476Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+   "workflowTaskCompletedEventAttributes": {
+    "scheduledEventId": "65",
+    "identity": "64547@Akilas-iMac.local",
+    "binaryChecksum": "0b676403034cff5ffdd7afbfd1113691",
+    "sdkMetadata": {},
+    "meteringMetadata": {}
+   }
+  },
+  {
+   "eventId": "68",
+   "eventTime": "2026-12-07T02:38:03.476Z",
+   "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+   "activityTaskScheduledEventAttributes": {
+    "activityId": "9",
+    "activityType": {
+     "name": "record_close"
+    },
+    "taskQueue": {
+     "name": "scia-clinical",
+     "kind": "TASK_QUEUE_KIND_NORMAL"
+    },
+    "header": {},
+    "input": {
+     "payloads": [
+      {
+       "metadata": {
+        "encoding": "anNvbi9wbGFpbg=="
+       },
+       "data": "eyJjYXNlX2lkIjoiU0NNLTAwMSIsImNvc3RfdXNkIjoyLjJlLTA1LCJlc2NhbGF0aW9uX2xldmVsIjoxLCJmYWlsZWRfYXR0ZW1wdHMiOjAsImZhaWxlZF9zdGVwIjpudWxsLCJmaW5hbF9sYWJlbCI6Ik1heWJlIiwiaW5wdXRfdG9rZW5zIjoyMCwibW9kZWxfY2FsbHMiOjIsIm1vZGVsX2xhYmVsIjoiTWF5YmUiLCJvdXRwdXRfdG9rZW5zIjo0MCwicmV2aWV3X3N0YXR1cyI6Im5vdF9yZXZpZXdlZCIsInJldmlld2VyIjpudWxsLCJyb3V0ZSI6Im1vZGVsIiwicnVuX2RhdGUiOiIyMDI2LTEyLTA3Iiwic2Vjb25kc190b19yZXZpZXciOm51bGwsInN0b3BfcmVhc29uIjpudWxsLCJ3b3JrZmxvd19pZCI6InRyaWFnZS1TQ00tMDAxLXNhdmVkIn0="
+      }
+     ]
+    },
+    "scheduleToCloseTimeout": "315360000s",
+    "scheduleToStartTimeout": "315360000s",
+    "startToCloseTimeout": "30s",
+    "heartbeatTimeout": "0s",
+    "workflowTaskCompletedEventId": "66",
+    "retryPolicy": {
+     "initialInterval": "1s",
+     "backoffCoefficient": 2.0,
+     "maximumInterval": "30s",
+     "maximumAttempts": 20
+    },
+    "priority": {}
+   }
+  },
+  {
+   "eventId": "69",
+   "eventTime": "2026-12-07T02:38:03.476Z",
+   "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+   "activityTaskStartedEventAttributes": {
+    "scheduledEventId": "68",
+    "identity": "64547@Akilas-iMac.local",
+    "attempt": 1
+   }
+  },
+  {
+   "eventId": "70",
+   "eventTime": "2026-12-07T02:38:03.477Z",
+   "eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+   "activityTaskCompletedEventAttributes": {
+    "result": {
+     "payloads": [
+      {
+       "metadata": {
+        "encoding": "anNvbi9wbGFpbg=="
+       },
+       "data": "dHJ1ZQ=="
+      }
+     ]
+    },
+    "scheduledEventId": "68",
+    "startedEventId": "69",
+    "identity": "64547@Akilas-iMac.local"
+   }
+  },
+  {
+   "eventId": "71",
+   "eventTime": "2026-12-07T02:38:03.477Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+   "workflowTaskScheduledEventAttributes": {
+    "taskQueue": {
+     "name": "scia-clinical"
+    },
+    "startToCloseTimeout": "10s",
+    "attempt": 1
+   }
+  },
+  {
+   "eventId": "72",
+   "eventTime": "2026-12-07T02:38:03.477Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+   "workflowTaskStartedEventAttributes": {
+    "scheduledEventId": "71",
+    "identity": "64547@Akilas-iMac.local",
+    "historySizeBytes": "7585"
+   }
+  },
+  {
+   "eventId": "73",
+   "eventTime": "2026-12-07T02:38:03.478Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+   "workflowTaskCompletedEventAttributes": {
+    "scheduledEventId": "71",
+    "identity": "64547@Akilas-iMac.local",
+    "binaryChecksum": "0b676403034cff5ffdd7afbfd1113691",
+    "sdkMetadata": {},
+    "meteringMetadata": {}
+   }
+  },
+  {
+   "eventId": "74",
+   "eventTime": "2026-12-07T02:38:03.478Z",
+   "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_COMPLETED",
+   "workflowExecutionCompletedEventAttributes": {
+    "result": {
+     "payloads": [
+      {
+       "metadata": {
+        "encoding": "anNvbi9wbGFpbg=="
+       },
+       "data": "eyJjYXNlX2lkIjoiU0NNLTAwMSIsImNvc3RfdXNkIjoyLjJlLTA1LCJlc2NhbGF0aW9uX2xldmVsIjoxLCJmYWlsZWRfYXR0ZW1wdHMiOjAsImZhaWxlZF9zdGVwIjpudWxsLCJmaW5hbF9sYWJlbCI6Ik1heWJlIiwiaW5wdXRfdG9rZW5zIjoyMCwibW9kZWxfY2FsbHMiOjIsIm1vZGVsX2xhYmVsIjoiTWF5YmUiLCJvdXRwdXRfdG9rZW5zIjo0MCwicmV2aWV3X3N0YXR1cyI6Im5vdF9yZXZpZXdlZCIsInJldmlld2VyIjpudWxsLCJyb3V0ZSI6Im1vZGVsIiwicnVuX2RhdGUiOiIyMDI2LTEyLTA3Iiwic2Vjb25kc190b19yZXZpZXciOm51bGwsInN0b3BfcmVhc29uIjpudWxsLCJ3b3JrZmxvd19pZCI6InRyaWFnZS1TQ00tMDAxLXNhdmVkIn0="
+      }
+     ]
+    },
+    "workflowTaskCompletedEventId": "72"
+   }
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+# P04: the triage workers (spec: docs/specs/scm-triage-workflow.md, rules 12 and 13).
+# scia-clinical runs the workflows and the database, guard and notify Activities.
+# scia-llm runs the model Activities, two pods. Neither serves HTTP: no Service, no probe.
+# Same image as the web app; no writable path but /tmp.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scia-clinical
+  namespace: scia
+  labels:
+    app.kubernetes.io/name: scia-clinical
+    app.kubernetes.io/part-of: scia-triage
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: scia-clinical
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: scia-clinical
+        app.kubernetes.io/part-of: scia-triage
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 20
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: worker
+          image: scia:dev
+          imagePullPolicy: Never
+          command: ["/app/.venv/bin/python", "-m", "scia.triage.worker", "scia-clinical"]
+          env:
+            - name: SCIA_TEMPORAL_ADDRESS
+              value: temporal.scia-infra.svc.cluster.local:7233
+            - name: SCIA_FAKE_MODEL
+              value: "on"
+            # The codec key (32 random bytes, base64) and the database URL: Secrets made by
+            # the runbook command in k8s/README.md, never in git.
+            - name: SCIA_CODEC_KEY
+              valueFrom:
+                secretKeyRef: {name: scia-codec, key: SCIA_CODEC_KEY}
+            - name: SCIA_DATABASE_URL
+              valueFrom:
+                secretKeyRef: {name: scia-database, key: SCIA_DATABASE_URL}
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests: {cpu: 100m, memory: 192Mi}
+            limits: {cpu: 500m, memory: 384Mi}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: tmp
+          emptyDir: {sizeLimit: 64Mi}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scia-llm
+  namespace: scia
+  labels:
+    app.kubernetes.io/name: scia-llm
+    app.kubernetes.io/part-of: scia-triage
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: scia-llm
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: scia-llm
+        app.kubernetes.io/part-of: scia-triage
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 20
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: worker
+          image: scia:dev
+          imagePullPolicy: Never
+          command: ["/app/.venv/bin/python", "-m", "scia.triage.worker", "scia-llm"]
+          env:
+            - name: SCIA_TEMPORAL_ADDRESS
+              value: temporal.scia-infra.svc.cluster.local:7233
+            - name: SCIA_FAKE_MODEL
+              value: "on"
+            # The codec key (32 random bytes, base64) and the database URL: Secrets made by
+            # the runbook command in k8s/README.md, never in git.
+            - name: SCIA_CODEC_KEY
+              valueFrom:
+                secretKeyRef: {name: scia-codec, key: SCIA_CODEC_KEY}
+            - name: SCIA_DATABASE_URL
+              valueFrom:
+                secretKeyRef: {name: scia-database, key: SCIA_DATABASE_URL}
+            # Model Activities at once per pod; 2 pods give 10, under the cap of 20 (D4).
+            - name: SCIA_LLM_MAX_CONCURRENT
+              value: "5"
+            - name: ANTHROPIC_API_KEY
+              valueFrom:
+                secretKeyRef: {name: scia-secrets, key: ANTHROPIC_API_KEY}
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests: {cpu: 100m, memory: 192Mi}
+            limits: {cpu: 500m, memory: 384Mi}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: tmp
+          emptyDir: {sizeLimit: 64Mi}

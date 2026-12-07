@@ -153,3 +153,35 @@ Inside the cluster: Postgres is `postgres.scia-infra.svc.cluster.local:5432` (us
 Jaeger keeps traces in memory, so they go when its pod restarts. The Temporal dev server keeps its history in a SQLite file on its volume. Both are laptop choices: Temporal moves to its own machine later (D10).
 
 To remove them: `kubectl delete namespace scia-infra`. That deletes the Postgres data too.
+
+## Triage workers (P04)
+
+Spec: [scm-triage-workflow](../docs/specs/scm-triage-workflow.md). Two Deployments in `scia`: `scia-clinical` (the workflows, database, check and notify steps) and `scia-llm` (model calls, 2 pods, 5 at once each). Both use the `scia:dev` image and the fake model.
+
+```bash
+# The payload codec key: 32 random bytes. Never printed, never in git.
+kubectl create secret generic scia-codec -n scia \
+  --from-literal=SCIA_CODEC_KEY="$(python3 -c 'import os,base64;print(base64.b64encode(os.urandom(32)).decode())')"
+
+# Search attributes, once per Temporal database (kept on the temporal-data volume).
+# The dev server's --search-attribute flags did not register them here; this does.
+kubectl exec -n scia-infra deploy/temporal -- temporal operator search-attribute create \
+  --address 127.0.0.1:7233 --name CaseId --type Keyword --name Department --type Keyword \
+  --name TriageLabel --type Keyword --name ReviewStatus --type Keyword \
+  --name EscalationLevel --type Int
+
+kubectl apply -f k8s/workers.yaml
+```
+
+A nightly run of 20 cases from the laptop, through port-forwards (keys read into shell variables, not printed):
+
+```bash
+kubectl port-forward -n scia-infra svc/temporal 7233:7233 &
+kubectl port-forward -n scia-infra svc/postgres 55432:5432 &
+export SCIA_CODEC_KEY="$(kubectl get secret -n scia scia-codec -o jsonpath='{.data.SCIA_CODEC_KEY}' | base64 -d)"
+PW="$(kubectl get secret -n scia-infra scia-postgres -o jsonpath='{.data.POSTGRES_PASSWORD}' | base64 -d)"
+export SCIA_DATABASE_URL="postgresql://scia:${PW}@127.0.0.1:55432/scia"
+uv run python scripts/triage_run.py --cases 20 --tag r1- --review-half --search-attributes
+```
+
+To read a case's history in clear, for debugging on the laptop only: `uv run python scripts/decode_history.py <workflow ID>`. It fetches the history with the codec key from the environment and prints the decoded payloads. Never paste its output into an issue or a log.
