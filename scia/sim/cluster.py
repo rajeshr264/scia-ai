@@ -121,17 +121,41 @@ def partition_policy() -> dict[str, Any]:
     }
 
 
+def temporal_ips() -> list[str]:
+    svc = kubectl("get", "svc", "-n", INFRA_NS, "temporal", "-o", "jsonpath={.spec.clusterIP}")
+    pod = kubectl("get", "pod", "-n", INFRA_NS, "-l", f"{WORKER_LABEL}=temporal", "-o",
+                  "jsonpath={.items[0].status.podIP}")
+    return [ip for ip in (svc.strip(), pod.strip()) if ip]
+
+
+def _pod_netns_iptables(pod: str, *rule: str, check: bool = True) -> None:
+    """iptables in the pod's own network namespace, from the Colima VM."""
+    pid = run("docker", "inspect", "-f", "{{.State.Pid}}", container_id(pod)).strip()
+    run("colima", "ssh", "--", "sudo", "nsenter", "-t", pid, "-n", "iptables", "-w", *rule,
+        check=check)
+
+
 def partition(pod: str) -> str:
+    """Cut the pod off from Temporal. The NetworkPolicy blocks new connections; on k3s its
+    policy chains accept packets of a connection already open (conntrack ESTABLISHED), so a
+    DROP rule in the pod's own network namespace also cuts the open gRPC connection (trap
+    found in P07)."""
     at = now()
     kubectl("apply", "-f", "-", stdin=json.dumps(partition_policy()))
     kubectl("label", "pod", pod, "-n", APP_NS, f"{PARTITION_LABEL}=on", "--overwrite")
+    for ip in temporal_ips():
+        _pod_netns_iptables(pod, "-I", "OUTPUT", "-d", ip, "-j", "DROP")
     return at
 
 
 def heal(pod: str) -> str:
     at = now()
+    if pod:
+        for ip in temporal_ips():
+            _pod_netns_iptables(pod, "-D", "OUTPUT", "-d", ip, "-j", "DROP", check=False)
     kubectl("delete", "networkpolicy", PARTITION_POLICY, "-n", APP_NS, "--ignore-not-found")
-    kubectl("label", "pod", pod, "-n", APP_NS, f"{PARTITION_LABEL}-", check=False)
+    if pod:
+        kubectl("label", "pod", pod, "-n", APP_NS, f"{PARTITION_LABEL}-", check=False)
     return at
 
 
@@ -151,8 +175,7 @@ def current_version() -> str:
     out = temporal("worker", "deployment", "describe", "--name", DEPLOYMENT_NAME, "-o", "json")
     data = json.loads(out)
     info = data.get("routingConfig", {}) or {}
-    return (info.get("currentVersionBuildId")
-            or (info.get("currentDeploymentVersion") or {}).get("buildId", ""))
+    return info.get("currentVersionBuildID") or info.get("currentVersionBuildId") or ""
 
 
 def deploy_next(build_id: str) -> None:
@@ -180,6 +203,17 @@ def deploy_next(build_id: str) -> None:
 def remove_next() -> None:
     kubectl("delete", "deployment", NEXT_CLINICAL, "-n", APP_NS, "--ignore-not-found",
             "--wait=true")
+
+
+def poller_seen(queue: str, pod: str) -> str:
+    """When Temporal last saw this pod poll the queue (its own record), or ""."""
+    out = temporal("task-queue", "describe", "--task-queue", queue, "-o", "json")
+    for poller in json.loads(out).get("pollers", []):
+        if poller.get("identity", "").endswith("@" + pod):
+            stamp = poller.get("lastAccessTime", "")
+            head, _, frac = stamp.rstrip("Z").partition(".")
+            return f"{head}.{(frac + '000000')[:6]}Z" if head else ""
+    return ""
 
 
 def logs_since(app: str, since: str, ns: str = APP_NS) -> str:

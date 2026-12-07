@@ -272,6 +272,11 @@ class Simulator:
         """Leave the cluster as git has it, whatever happened."""
         if ctx.sc.fault["kind"] == "partition":
             cluster.heal(ctx.fault.get("pod", ""))
+        if ctx.sc.fault["kind"] == "deploy" and ctx.fault.get("old_build"):
+            # Back to git's build: every case pinned to the new build has closed by now.
+            cluster.set_current_version(ctx.fault["old_build"])
+            cluster.remove_next()
+            ctx.fault["restored_at"] = now()
         if ctx.sc.fault["kind"] == "outage":
             with contextlib.suppress(Exception):
                 self.x("UPDATE sim_faults SET done_at = ? WHERE run_id = ? AND done_at IS NULL",
@@ -436,6 +441,10 @@ class Simulator:
         self.release(fault_id)
         await asyncio.sleep(float(f["seconds"]))
         ctx.fault["healed_at"] = cluster.heal(pod)
+        healed = ctx.fault["healed_at"]
+        await self.wait_for(lambda: cluster.poller_seen("scia-llm", pod) > healed, 180,
+                            "the healed pod to poll Temporal again")
+        ctx.fault["poller_back_at"] = cluster.poller_seen("scia-llm", pod)
         await self.start_cases(ctx, ctx.later, "burst")
 
     # --- evidence (rules 7 to 10) ---------------------------------------------------------
@@ -934,11 +943,12 @@ def _partitioned_pod_stalled_then_recovered(ev: Evidence, _: SimConfig) -> tuple
     stalled = ev.history[case]["attempts"].get("llm_triage", 0) >= 2
     after = [e for e in ev.events if e[5] == pod and e[3] == "end" and e[4] > healed]
     timeouts = ev.history[case]["retry_failures"].get("llm_triage:timeout", 0)
-    return (stalled and bool(after), (
+    back = ev.ctx.fault.get("poller_back_at", "")
+    return (stalled and back > healed, (
             f"{pod} cut at {cut}: {case} llm_triage went to attempt "
-            f"{ev.history[case]['attempts'].get('llm_triage')} after a heartbeat timeout "
-            f"({timeouts}); healed at {healed}; calls the pod finished after healing: "
-            f"{len(after)}"))
+            f"{ev.history[case]['attempts'].get('llm_triage')} on the other pod after "
+            f"{timeouts} heartbeat timeout(s); healed at {healed}; Temporal saw the pod poll "
+            f"again at {back or 'never'}; calls it finished after healing: {len(after)}"))
 
 
 CHECKS = {
@@ -988,9 +998,9 @@ def recover_seconds(ev: Evidence) -> float | None:
     if kind == "outage":
         after = [at for at in ends if at > f["up_at"]]
         return round(seconds_between(f["up_at"], min(after)), 1) if after else None
-    if kind == "partition":
-        after = [e[4] for e in ev.events if e[5] == f["pod"] and e[4] > f["healed_at"]]
-        return round(seconds_between(f["healed_at"], min(after)), 1) if after else None
+    if kind == "partition":  # healed until Temporal sees the pod poll again
+        back = f.get("poller_back_at")
+        return round(seconds_between(f["healed_at"], back), 1) if back else None
     if kind in ("rate_limit", "one_more"):  # the model backlog drained
         return round(seconds_between(ev.ctx.started_at, max(ends)), 1) if ends else None
     return None
