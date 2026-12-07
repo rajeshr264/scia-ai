@@ -3,6 +3,7 @@ model ones on scia-llm. Model Activities read the note by case ID, so the workfl
 input never holds it; their replies still pass through history, which the codec encrypts."""
 
 import json
+import logging
 import os
 from collections.abc import Callable, Mapping
 from pathlib import Path
@@ -35,6 +36,9 @@ from scia.triage.model import (
     facts_from_case,
 )
 from scia.triage.prompts import parse_messages, triage_messages
+from scia.triage.telemetry import step_span
+
+log = logging.getLogger("scia.triage.activities")
 
 
 def load_cases(path: Path) -> dict[str, dict[str, Any]]:
@@ -92,21 +96,34 @@ class TriageActivities:
     def _call(self, step: ModelStepInput, messages: list[dict[str, str]],
               complete: Callable[..., Any]) -> tuple[Any, int]:
         attempt = activity.info().attempt
-        try:
-            reply = call_model(self.router_config, self.router_log,  # type: ignore[arg-type]
-                               f"{step.workflow_id}/{step.step}/{attempt}", messages,
-                               complete=complete, spend=self.spend)
-        except SpendCapReached as err:  # spec rule 4: no retry can help today
-            raise ApplicationError(str(err), type="SpendCapReached",
-                                   non_retryable=True) from None
-        if step.fail:  # a drill: the call was made and paid for, then the step fails
-            raise ApplicationError(f"injected failure in {step.step} (drill)",
-                                   type="InjectedFailure")
+        with step_span(step.step, step.case_id, step.workflow_id, attempt) as span:
+            try:
+                reply = call_model(
+                    self.router_config, self.router_log,  # type: ignore[arg-type]
+                    f"{step.workflow_id}/{step.step}/{attempt}", messages,
+                    complete=complete, spend=self.spend)
+            except SpendCapReached as err:  # cost spec rule 4: no retry can help today
+                raise ApplicationError(str(err), type="SpendCapReached",
+                                       non_retryable=True) from None
+            span.set_attributes({  # P06 rule 3: what the attempt cost, even if it then fails
+                "gen_ai.request.model": reply.model, "scia.input_tokens": reply.input_tokens,
+                "scia.output_tokens": reply.output_tokens, "scia.cost_usd": reply.cost_usd})
+            log.info("model step", extra={
+                "step": step.step, "attempt": attempt, "workflow_id": step.workflow_id,
+                "case_id": step.case_id, "cost_usd": reply.cost_usd,
+                "outcome": "error" if step.fail else "ok"})
+            if step.fail:  # a drill: the call was made and paid for, then the step fails
+                raise ApplicationError(f"injected failure in {step.step} (drill)",
+                                       type="InjectedFailure")
         return reply, attempt
+
+    def _clinical_span(self, step: str, case_id: str, workflow_id: str) -> Any:
+        return step_span(step, case_id, workflow_id, activity.info().attempt)
 
     @activity.defn(name="load_case")
     def load_case(self, case_id: str) -> CaseFacts:
-        return facts_from_case(self._case(case_id))
+        with self._clinical_span("load_case", case_id, activity.info().workflow_id or ""):
+            return facts_from_case(self._case(case_id))
 
     @activity.defn(name="llm_triage")
     def llm_triage(self, step: ModelStepInput) -> ModelStepResult:
@@ -128,20 +145,32 @@ class TriageActivities:
     @activity.defn(name="check_output")
     def check_output(self, check: CheckInput) -> CheckedResult:
         case = self._case(check.case_id)
-        return rules.check_output(check.label, check.reasons, check.quotes,
-                                  case["pre_op_note"], case["medications"])
+        with self._clinical_span("check_output", check.case_id,
+                                 activity.info().workflow_id or "") as span:
+            checked = rules.check_output(check.label, check.reasons, check.quotes,
+                                         case["pre_op_note"], case["medications"])
+            span.set_attribute("scia.quotes_dropped", checked.quotes_dropped)
+            return checked
 
     @activity.defn(name="write_result")
     def write_result(self, effect: EffectInput) -> bool:
-        return store.write_effect(self.store, "triage_results", effect)
+        with self._clinical_span("write_result", effect.case_id, effect.workflow_id) as span:
+            wrote = store.write_effect(self.store, "triage_results", effect)
+            span.set_attribute("scia.wrote", wrote)  # False: the key was seen before
+            return wrote
 
     @activity.defn(name="notify")
     def notify(self, effect: EffectInput) -> bool:
-        return store.write_effect(self.store, "triage_inbox", effect)
+        with self._clinical_span("notify", effect.case_id, effect.workflow_id) as span:
+            span.set_attribute("scia.kind", effect.kind)
+            wrote = store.write_effect(self.store, "triage_inbox", effect)
+            span.set_attribute("scia.wrote", wrote)
+            return wrote
 
     @activity.defn(name="record_close")
     def record_close(self, outcome: CaseOutcome) -> bool:
-        return store.record_close(self.store, outcome)
+        with self._clinical_span("record_close", outcome.case_id, outcome.workflow_id):
+            return store.record_close(self.store, outcome)
 
 
 def repo_root() -> Path:

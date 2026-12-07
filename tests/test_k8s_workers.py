@@ -43,3 +43,9 @@ def test_model_slots_across_llm_pods_stay_under_twenty():
 def test_only_the_llm_worker_gets_the_model_key():
     assert "ANTHROPIC_API_KEY" in env_of("scia-llm")
     assert "ANTHROPIC_API_KEY" not in env_of("scia-clinical")
+
+
+@pytest.mark.parametrize("name", ["scia-clinical", "scia-llm"])
+def test_workers_send_spans_to_the_collector(name):
+    endpoint = env_of(name)["SCIA_OTLP_ENDPOINT"]["value"]
+    assert endpoint == "http://otel-collector.scia-infra.svc.cluster.local:4318"

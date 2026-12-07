@@ -59,6 +59,8 @@ def test_allowed_fields_are_the_spec_list():
     assert set(ALLOWED_FIELDS) == {
         "request_id", "method", "path", "status", "duration_ms", "model_alias",
         "input_tokens", "output_tokens", "cost_usd", "error_type",
+        # P06 (docs/specs/triage-telemetry.md rule 7): IDs only, never patient text.
+        "case_id", "workflow_id", "trace_id", "span_id", "step", "attempt", "outcome",
     }
 
 

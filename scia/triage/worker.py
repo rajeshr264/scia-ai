@@ -24,6 +24,7 @@ from temporalio.worker import Worker, WorkerDeploymentConfig
 from scia.triage.activities import TriageActivities, repo_root
 from scia.triage.codec import data_converter, key_from_env
 from scia.triage.model import CLINICAL_QUEUE, LLM_QUEUE
+from scia.triage.telemetry import plugins, setup_logging, setup_tracing
 from scia.triage.workflows import WORKFLOWS
 
 DEPLOYMENT_NAME = "scia-triage"
@@ -57,11 +58,12 @@ async def connect(environ: Mapping[str, str]) -> Client:
     return await Client.connect(
         environ.get("SCIA_TEMPORAL_ADDRESS", "localhost:7233"),
         namespace=environ.get("SCIA_TEMPORAL_NAMESPACE", "default"),
-        data_converter=data_converter(key, key_id))
+        data_converter=data_converter(key, key_id), plugins=plugins(environ))
 
 
 async def run(queue: str, environ: Mapping[str, str]) -> None:
     opts = worker_options(queue, environ)
+    provider = setup_tracing(environ, f"scia-worker-{queue}")
     client = await connect(environ)
     acts = TriageActivities.from_env(environ, repo_root())
     activities = acts.llm() if queue == LLM_QUEUE else acts.clinical()
@@ -76,10 +78,12 @@ async def run(queue: str, environ: Mapping[str, str]) -> None:
                                           "slots": opts["max_concurrent_activities"]})
         await stop.wait()
         log.info("worker stopping", extra={"task_queue": queue})
+    if provider is not None:
+        provider.shutdown()  # flush the last spans
 
 
 def main() -> None:
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
+    setup_logging()
     asyncio.run(run(sys.argv[1] if len(sys.argv) > 1 else "", os.environ))
 
 

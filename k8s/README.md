@@ -185,3 +185,9 @@ uv run python scripts/triage_run.py --cases 20 --tag r1- --review-half --search-
 ```
 
 To read a case's history in clear, for debugging on the laptop only: `uv run python scripts/decode_history.py <workflow ID>`. It fetches the history with the codec key from the environment and prints the decoded payloads. Never paste its output into an issue or a log.
+
+### Finding every trace for one case (P06)
+
+Spec: [triage-telemetry](../docs/specs/triage-telemetry.md). Every SCIA span carries `scia.workflow_id`, which is `<tag>triage-<case ID>`. In the Jaeger UI (`kubectl port-forward -n scia-infra svc/jaeger 16686:16686`, then http://localhost:16686), pick service `scia-worker-scia-clinical` or `scia-worker-scia-llm` and search Tags for `scia.workflow_id=r7-triage-SCM-004`. The nightly start is one trace, and each review Update is another. The search finds both.
+
+From a script, Jaeger v2 answers on `/api/v3/traces` (not `/api/traces`): `query.service_name`, `query.start_time_min`, `query.start_time_max` (RFC 3339) and `query.attributes={"scia.workflow_id": "..."}`. Worker logs are JSON lines with `case_id`, `workflow_id` and `trace_id`: `kubectl logs -n scia -l app.kubernetes.io/name=scia-llm | grep '"SCM-004"'`.

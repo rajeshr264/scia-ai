@@ -17,6 +17,8 @@ from temporalio.exceptions import (
 )
 
 with workflow.unsafe.imports_passed_through():
+    from opentelemetry import trace  # replay-safe provider in workers (P06 rule 2)
+
     from scia.triage.model import (
         CLINICAL_QUEUE,
         LABELS,
@@ -99,6 +101,11 @@ class CaseTriageWorkflow:
                 cause = err.cause
                 if isinstance(cause, ApplicationError) and cause.type == "SpendCapReached":
                     failed_attempts, stop_reason = 1, "spend_cap"  # P05 rule 4
+                error_type = (cause.type if isinstance(cause, ApplicationError) and cause.type
+                              else type(cause).__name__)
+                self._span("scia.step_failed", wid, inp.case_id, {  # P06 rule 5
+                    "scia.step": step, "scia.attempts": failed_attempts,
+                    "error.type": error_type, "scia.cost_usd": float(usage["cost"])})
             checked = await self._clinical(
                 "check_output", CheckInput(inp.case_id, label, reasons, quotes), CheckedResult)
             label, reasons = checked.label, checked.reasons
@@ -128,6 +135,15 @@ class CaseTriageWorkflow:
             input_tokens=int(usage["in"]), output_tokens=int(usage["out"]),
             cost_usd=round(float(usage["cost"]), 8), seconds_to_review=seconds,
             failed_step=failed_step, failed_attempts=failed_attempts, stop_reason=stop_reason)
+        self._span("scia.case_closed", wid, inp.case_id, {  # P06 rule 5
+            "scia.route": route, "scia.review_status": outcome.review_status,
+            "scia.model_label": outcome.model_label, "scia.final_label": outcome.final_label,
+            "scia.escalation_level": outcome.escalation_level,
+            "scia.model_calls": outcome.model_calls, "scia.input_tokens": outcome.input_tokens,
+            "scia.output_tokens": outcome.output_tokens, "scia.cost_usd": outcome.cost_usd,
+            "scia.failed_step": outcome.failed_step or "",
+            "scia.failed_attempts": outcome.failed_attempts,
+            "scia.stop_reason": outcome.stop_reason or ""})
         await self._clinical("record_close", outcome, bool)
         return outcome
 
@@ -193,6 +209,15 @@ class CaseTriageWorkflow:
                 "department": f.department if f else None}
 
     # --- helpers --------------------------------------------------------------------------
+
+    @staticmethod
+    def _span(name: str, wid: str, case_id: str, attributes: dict[str, Any]) -> None:
+        """A finished span from workflow code. No-op without a tracer provider (tests)."""
+        span = trace.get_tracer("scia.triage").start_span(name, attributes={
+            "scia.workflow_id": wid, "scia.case_id": case_id, **attributes})
+        if attributes.get("scia.failed_step") or name == "scia.step_failed":
+            span.set_status(trace.StatusCode.ERROR)
+        span.end()
 
     def _upsert(self, *updates: Any) -> None:
         if self.search_attributes:
