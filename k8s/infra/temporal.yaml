@@ -1,0 +1,77 @@
+# The Temporal dev server (D10: on its own machine later). Spec: docs/specs/cluster-services.md.
+# One process holds the server, its SQLite store (on the volume) and the web UI.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: temporal-data
+  namespace: scia-infra
+spec:
+  accessModes: ["ReadWriteOnce"]
+  storageClassName: local-path
+  resources:
+    requests: {storage: 1Gi}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: temporal
+  namespace: scia-infra
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app.kubernetes.io/name: temporal}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/name: temporal}
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: temporal
+          image: temporalio/temporal:1.10.1@sha256:b228dadf9cdb6c7c02a1394b89dd76f827aac9760e458fce42f0899a10141225
+          args: ["server", "start-dev", "--ip", "0.0.0.0", "--ui-ip", "0.0.0.0",
+                 "--db-filename", "/data/temporal.db", "--log-format", "json"]
+          env:
+            - {name: HOME, value: /tmp}
+          ports:
+            - {name: grpc, containerPort: 7233}
+            - {name: ui, containerPort: 8233}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {memory: 1Gi}
+          readinessProbe:
+            tcpSocket: {port: grpc}
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket: {port: grpc}
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          volumeMounts:
+            - {name: data, mountPath: /data}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: temporal-data}
+        - {name: tmp, emptyDir: {}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: temporal
+  namespace: scia-infra
+spec:
+  selector: {app.kubernetes.io/name: temporal}
+  ports:
+    - {name: grpc, port: 7233, targetPort: grpc}
+    - {name: ui, port: 8233, targetPort: ui}

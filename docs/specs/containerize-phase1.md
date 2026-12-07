@@ -305,3 +305,18 @@ Each has a default, marked **(default)**.
 9. **F9. Does `/ready` fail when the kill switch is on?** **No, the page shows "SCIA is paused." (default)** / yes, so the Service stops sending traffic.
 10. **F10. Do the eval scripts go in this image?** **No: web app only in Phase 1 (default)** / yes, as a Kubernetes Job, with `git` added and `--show-failures` off.
 11. **F11. What happens to Python warnings in the container?** **`PYTHONWARNINGS=ignore` in the image, since a warning can print a value (D4) (default)** / route them through logging into the JSON lines / leave them on stderr as plain text.
+
+## G. LiteLLM price check for Haiku, 2026-12-06
+
+Plan P01 task 4 (and D14: the bundled price list is checked). Checked by Claude on 2026-12-06.
+
+| Price, per million tokens | LiteLLM 1.110.2 bundled list (`claude-haiku-5-5`) | Anthropic's published price (Claude Haiku 5.5) | Match |
+|---|---|---|---|
+| Input, prompts up to 100K tokens | $0.10 | $0.10 | Yes |
+| Output, prompts up to 100K tokens | $0.50 | $0.50 | Yes |
+| Input, prompts above 100K tokens | $0.50 | $0.50 | Yes |
+| Output, prompts above 100K tokens | $2.50 | $2.50 | Yes |
+
+- **Source of the published price:** Anthropic's model price table as carried in Claude Code's Claude API reference (cached 2026-11-03), not fetched live on the day. LiteLLM's entry names `https://platform.claude.com/docs/en/models/haiku-5-5/overview` as its source.
+- `config/models.yaml` holds the same $0.10 and $0.50 for `haiku`. SCIA's prompts are about 2.7K tokens ([E6 devlog](../devlog/2026-12-05-container-e6-timing.md)), so the long-prompt price never applies.
+- The image sets `LITELLM_LOCAL_MODEL_COST_MAP=True`, so the price list is the one pinned with LiteLLM, not fetched at run time. Check it again whenever LiteLLM's version changes.
