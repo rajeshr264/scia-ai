@@ -104,7 +104,7 @@ Picked by the Developer on 2026-11-26 from the design review ([decision log](../
 
 ### Update, 2026-11-26: OpenRouter for the demo comparison (approved 2026-11-26)
 
-Answers to the three points above, drafted by Claude; the Developer approved them with Claude's defaults (provider not pinned at first, a 5.5% fee). Details in [router.md, amendment 1](../specs/router.md#amendment-1-openrouter-for-the-evaluation-harness-draft-2026-11-26-not-yet-approved).
+Answers to the three points above, drafted by Claude; the Developer approved them with Claude's defaults (provider not pinned at first, a 5.5% fee). Details in [router.md, amendment 1](../specs/router.md#amendment-1-openrouter-for-the-evaluation-harness-2026-11-26-approved-2026-11-26).
 
 1. **Which models:** `openai/gpt-oss-20b` first, a cheap open-weight model from another vendor, for the demo's guard ON/OFF × pressure ON/OFF grid. Rerun when the demo or a model change needs it.
 2. **The fee:** a `fee_percent` field per model in `config/models.yaml`, checked against OpenRouter's page on the day; `cost_usd` adds it.

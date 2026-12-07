@@ -54,7 +54,20 @@ This ADR says to reopen "when emergency access or record editing is planned". Re
 - **Still later, and not for writes.** The write goes through the chat, and the confirm is in the page and immediate: the person who asked presses Confirm. Nothing waits, so nothing must survive a crash or a long wait.
 - **The guard's third answer, "needs approval", stays unbuilt.** It is for an approval by someone other than the user, such as emergency access. That is the first job that would need Temporal.
 
-## What follows from it
+### Update, 2026-12-06: durable workflows with Temporal for surgical triage
+
+Picked by the Developer on 2026-12-04 ([decision log](../devlog/2026-12-04-temporal-containers-simulation-decisions.md)) and set as D3, D4, D6, D7 and D10 in the [durable workflows plan](../plans/durable-workflows.md) of 2026-12-05. Drafted by Claude for his review. Serves [PRD](../PRD.md) R20 to R22.
+
+This ADR said to bring Temporal in for the first job that must wait for a person. SCM-style surgical triage is that job: each case waits for a hospitalist to confirm or override, with a reminder, an escalation and a deadline at surgery time ([PRD](../PRD.md) section 2, use case 2). So Temporal comes in now, for that.
+
+- **One workflow per case (D3).** A nightly batch workflow starts one child workflow per case. The workflow ID is the case ID, so a rerun never duplicates a case.
+- **"Max 20" (D4).** Cap concurrent model calls; alert above 20 open workflows; never queue or delay a case.
+- **Retries (D6).** Temporal owns them; LiteLLM retries are off ([ADR-016](016-cost-per-case.md)).
+- **Model calls (D7).** SCIA's own LiteLLM Activities, one per call. A GA agent framework only if its model calls can go through LiteLLM (bake-off B4).
+- **Where the server runs (D10).** On its own machine later (a Proxmox VM). For now, the Temporal dev server as a k3s workload on the laptop: built in P01 ([cluster services](../specs/cluster-services.md)).
+- **The guard's third answer** ("needs approval") is still not built. Triage's wait is for a review of a model result, not for access; the guard still answers allow or deny.
+- Side effects and history are in [ADR-017](017-idempotency-and-payload-codec.md).
+
 
 - **No Temporal code or server for now.**
 - **The guard keeps room for a third answer,** "needs approval", next to allow and deny. Nothing is built for it yet.

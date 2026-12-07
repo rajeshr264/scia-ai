@@ -208,7 +208,7 @@ All tests pass. The page opens offline in a browser. With the two real pressure 
 
 ## Amendment 4: three more review fixes (2026-11-25)
 
-**Approved by the Developer on 2026-11-25** ("fix the nits 5–8 too"; 8 is module 11 [amendment 6](eval-runner.md#amendment-6-show-failures-and-review-find-old-runs-logs-2026-11-25)).
+**Approved by the Developer on 2026-11-25** ("fix the nits 5–8 too"; 8 is module 11 [amendment 6](eval-runner.md#amendment-6---show-failures-and---review-find-old-runs-logs-2026-11-25)).
 
 5. **The script checks `--diff` ids before building the page.** An unknown id prints "No eval run with that id in data/evals.db." and exits 1, as before. Any other `KeyError` from the panels is a bug and is no longer caught, so it shows its traceback instead of a message about a run id the user never gave.
 6. **The default diff compares two runs of the same configuration.** It takes the newest complete run that has an earlier complete run with the same `config_key`, and compares the two. A guard-off run, or a run with another model, is never paired with a guard-on run by default; `--diff` can still compare any two runs. With no such pair, the panel says "Needs two complete runs with the same configuration."

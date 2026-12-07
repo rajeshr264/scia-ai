@@ -146,6 +146,46 @@ flowchart TB
 3. Change the matching row in the table below in the same pull request.
 4. Check that it renders: open the file on GitHub, in the pull request's file view.
 
+## With durable workflows (added 2026-12-06)
+
+The [durable workflows plan](plans/durable-workflows.md) adds a second use case, overnight surgical triage, run as Temporal workflows ([PRD](PRD.md) R20 to R23). Solid boxes run today on laptop k3s; dashed boxes are planned (P04 to P07).
+
+```mermaid
+flowchart LR
+    subgraph scia["namespace scia"]
+        web["SCIA web app<br/>2 pods: chat, guard, agent loop"]
+        clin["worker: scia-clinical<br/>rule screen, guard check,<br/>write, notify"]:::planned
+        llm["worker: scia-llm<br/>2 pods, model Activities<br/>through the LiteLLM router"]:::planned
+        ref[("scia.db<br/>patient data, read-only")]
+    end
+    subgraph infra["namespace scia-infra"]
+        pg[("Postgres<br/>audit, steps, calls,<br/>run_state, readings")]
+        tmp["Temporal dev server<br/>history encrypted by<br/>the payload codec"]
+        otel["OpenTelemetry collector"]
+        jaeger["Jaeger<br/>traces by workflow ID"]
+    end
+    model(["Anthropic API<br/>Claude Haiku 5.5<br/>(fake model in drills)"])
+
+    web --> ref
+    web -->|"audit, transcript,<br/>router log, kill switch"| pg
+    tmp -->|"task queue scia-clinical"| clin
+    tmp -->|"task queue scia-llm"| llm
+    clin --> pg
+    clin --> ref
+    llm --> model
+    web --> model
+    web -.->|spans| otel
+    clin -.->|spans| otel
+    llm -.->|spans| otel
+    otel --> jaeger
+
+    classDef planned stroke-dasharray: 5 5
+```
+
+- **Built:** Postgres holding SCIA's changing state and the kill switch, two web pods, and Temporal, the collector and Jaeger running ([P02 devlog](devlog/2026-12-06-p02-postgres-state.md), [cluster services](specs/cluster-services.md)).
+- **Planned:** the two workers and their task queues (P04), spans from SCIA (P06), the load generator and fault injector (P07). The nightly batch starts one workflow per case on `scia-clinical`; each model call is an Activity on `scia-llm`.
+- **Why two queues:** model calls are slow, paid and capped (D4); database and notify steps are fast. Separate workers let the model side scale and be capped on its own.
+
 ## Layer by layer
 
 | Layer | SCIA today | Status | The one-line reason |

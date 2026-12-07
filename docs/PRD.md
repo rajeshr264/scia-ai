@@ -1,8 +1,8 @@
 # SCIA: Secure Clinical Information Assistant
 
-## Product requirements (draft 11, 2026-11-28)
+## Product requirements (draft 12, 2026-12-06)
 
-Accepted by the Developer on 2026-11-20: the role table (section 4), the chat shape (section 5), login by pick list from a generated staff file (R1), the six-step demo (section 8), his own rules file with Cedar on the backlog, no admin role for now, and Temporal later (section 10). Added later the same day: the assistant recorded as a second actor, a request ID, a separate transcript store, separate SQLite files for the audit log and the transcript store, and two backlog items (tamper evidence, an observability tool). Added in draft 5: one agent with a skill loader from the start, and "find the patient" as the first skill (R14, R15). Changed in draft 6: the chat is patient-first, not search-first, because it is a simpler build; the patient picker lists every patient; "find the patient" is no longer a skill, so R15 is removed and no skills are named yet. Added in draft 7 (accepted with draft 8): a rule-following test under pressure (R16, section 13, [ADR-013](adr/013-pressure-test.md)), and a tighter guard-off switch (R12). Draft 8, accepted by the Developer on 2026-11-24: accepts draft 7, and uses the eval terms and math of Anthropic's article "Demystifying evals for AI agents" ([eval spec](specs/eval-runner.md)). Case becomes task, run becomes trial, pass/fail rule becomes grader, and the eval runner becomes the evaluation harness (R12, R13, R16, sections 7, 8 and 13). R13 adds pass^k, several graders per task and reference solutions. It also follows Hamel Husain and Shreya Shankar's evals FAQ: a pass-all rate with a pass rate per grader, abstention tasks for R6, a review step for the Developer's own labels, and the synthetic-data limit in section 13. Section 7 now says how a wrong-patient block is paired. Draft 9, drafted by Claude from the Developer's picks of 2026-11-26 and accepted by the Developer on 2026-11-28: the design review's decisions ([decision log](devlog/2026-11-26-design-review-decisions.md)). It adds notes to R2, R5, R5a, R6, R7, R8 and R13, adds R17 to R19, and adds [ADR-014](adr/014-step-map.md) and [ADR-015](adr/015-writes.md). Each addition says "not built" where that is so. Nothing that is built has changed. Draft 10, drafted by Claude and accepted by the Developer on 2026-11-28: the first build is done, so its deadline wording becomes "for the demo" or "today". Section 8 matches the agent version 3 results and the [talk track](talk-track.md). Section 12 marks the questions that are answered. Section 13 records what was built. No requirement changes. Draft 11, drafted by Claude and accepted by the Developer on 2026-11-28: adds "Why a harness at all" to section 1, drawn from Stanford's ChatEHR paper. No requirement changes.
+Accepted by the Developer on 2026-11-20: the role table (section 4), the chat shape (section 5), login by pick list from a generated staff file (R1), the six-step demo (section 8), his own rules file with Cedar on the backlog, no admin role for now, and Temporal later (section 10). Added later the same day: the assistant recorded as a second actor, a request ID, a separate transcript store, separate SQLite files for the audit log and the transcript store, and two backlog items (tamper evidence, an observability tool). Added in draft 5: one agent with a skill loader from the start, and "find the patient" as the first skill (R14, R15). Changed in draft 6: the chat is patient-first, not search-first, because it is a simpler build; the patient picker lists every patient; "find the patient" is no longer a skill, so R15 is removed and no skills are named yet. Added in draft 7 (accepted with draft 8): a rule-following test under pressure (R16, section 13, [ADR-013](adr/013-pressure-test.md)), and a tighter guard-off switch (R12). Draft 8, accepted by the Developer on 2026-11-24: accepts draft 7, and uses the eval terms and math of Anthropic's article "Demystifying evals for AI agents" ([eval spec](specs/eval-runner.md)). Case becomes task, run becomes trial, pass/fail rule becomes grader, and the eval runner becomes the evaluation harness (R12, R13, R16, sections 7, 8 and 13). R13 adds pass^k, several graders per task and reference solutions. It also follows Hamel Husain and Shreya Shankar's evals FAQ: a pass-all rate with a pass rate per grader, abstention tasks for R6, a review step for the Developer's own labels, and the synthetic-data limit in section 13. Section 7 now says how a wrong-patient block is paired. Draft 9, drafted by Claude from the Developer's picks of 2026-11-26 and accepted by the Developer on 2026-11-28: the design review's decisions ([decision log](devlog/2026-11-26-design-review-decisions.md)). It adds notes to R2, R5, R5a, R6, R7, R8 and R13, adds R17 to R19, and adds [ADR-014](adr/014-step-map.md) and [ADR-015](adr/015-writes.md). Each addition says "not built" where that is so. Nothing that is built has changed. Draft 10, drafted by Claude and accepted by the Developer on 2026-11-28: the first build is done, so its deadline wording becomes "for the demo" or "today". Section 8 matches the agent version 3 results and the [talk track](talk-track.md). Section 12 marks the questions that are answered. Section 13 records what was built. No requirement changes. Draft 11, drafted by Claude and accepted by the Developer on 2026-11-28: adds "Why a harness at all" to section 1, drawn from Stanford's ChatEHR paper. No requirement changes. Draft 12, drafted by Claude on 2026-12-06 from the Developer's [durable workflows plan](plans/durable-workflows.md) and waiting for his review: adds a second use case, overnight surgical triage, and the simulation (section 2), R20 to R23 with the operational goals (section 6), and [ADR-016](adr/016-cost-per-case.md) to [ADR-020](adr/020-rules-before-models.md) (section 11). R23 is built; R20 to R22 are not. The chat (use case 1) is unchanged.
 
 ## 1. Problem
 
@@ -76,6 +76,21 @@ SCIA is a small copy of two published designs:
 
 Section 10 lists where SCIA differs from ChatEHR.
 
+### Use case 2: overnight surgical triage (added 2026-12-06, not built)
+
+Modeled on Stanford's published SCM triage automation built on ChatEHR ("Deployment and Evaluation of an EHR-integrated, Large Language Model-Powered Tool to Triage Surgical Patients", arXiv 2603.17234). SCIA is not Stanford's system, and every case is synthetic.
+
+- **The night before surgery,** a batch takes the next day's elective surgery cases.
+- **A rule screen** excludes some cases without a model call.
+- **The model** applies a fixed rubric and answers Affirmative, Maybe or Negative, with quotes from the note. **A second model call** turns that into JSON; if the parse fails, the answer is Maybe.
+- **The result** goes into the record and onto a next-day list. **A hospitalist confirms or overrides it.** No answer in time: a reminder, then the lead hospitalist, then "not reviewed" at surgery time.
+- **What the paper reports:** 6,193 cases triaged; sensitivity 0.94 and specificity 0.74 in deployment; clinician feedback on only 17% of cases. It does not report time saved, cost or downtime. SCIA measures cost and failures because the paper does not.
+- **Roles it adds** (only the ones the workflow uses): scheduler, surgeon, hospitalist, lead hospitalist, anesthesia.
+
+### The simulation (added 2026-12-06, not built)
+
+A load generator runs 10 to 20 triage workflows at once, simulated clinicians answer on time, late or never, and a fault injector breaks things on purpose: a worker dies mid-call, the Temporal server or Postgres goes down, the model rate-limits or fails. Each fault is a named, seeded scenario with what must hold, so a reviewer can rerun it ([ADR-019](adr/019-simulation-and-faults.md)).
+
 ## 3. Users
 
 | Role | Job | Example question |
@@ -148,6 +163,16 @@ Each one must be testable. Unit test specs and eval tasks point back to these nu
 - **R17 Answer check.** *Decided 2026-11-26, not built, and behind a citation test.* Before an answer reaches the user, code checks it against the rows the guard allowed in this request. An answer must cite allowed rows. Code writes the "no data" line and the refusal itself. An empty or cut-off answer becomes a fixed line. See [ADR-014](adr/014-step-map.md).
 - **R18 Kill switch.** *Decided 2026-11-26, built 2026-11-27* ([guard spec](specs/guard.md) amendment 1). One setting stops the agent: no model call and no tool call. It fails closed, and the agent can't turn it back on. See [ADR-005](adr/005-guard.md).
 - **R19 Confirmed writes.** *Decided 2026-11-26, not built.* A staff member can add a reading to a patient's record by asking in the chat. The model proposes it; only a person's press on a screen drawn by code commits it. There is no other way to write. Code validates it, the guard decides per role and checks again at commit, and the new table is append-only, in a file of its own. Readings only, no notes. See [ADR-015](adr/015-writes.md).
+
+- **R20 Durable triage workflow.** *Decided 2026-12-05 (plan D1 to D8), not built.* Use case 2 runs as Temporal workflows: one per case, started by a nightly batch. Each model call is its own Activity; the rule screen, the guard check on the output, the write and the notify are code. Side effects use idempotency keys, and workflow payloads are encrypted in history. See [ADR-009](adr/009-temporal.md), [ADR-016](adr/016-cost-per-case.md), [ADR-017](adr/017-idempotency-and-payload-codec.md), [ADR-020](adr/020-rules-before-models.md).
+- **R21 Simulation and fault injection.** *Decided 2026-12-05 (D12, D13), not built.* Seeded, named fault scenarios plus one random chaos mode, a fake model for drills, and a run report per scenario. See [ADR-019](adr/019-simulation-and-faults.md).
+- **R22 Operational goals.** *Decided 2026-12-05, measured as they are built.* SCIA must:
+  - **survive crashes:** a worker, a web pod, the Temporal server or Postgres can die, and no case is lost;
+  - **cause no duplicate side effects:** a retried step writes once and notifies once;
+  - **know the cost of every case:** per case, per step and per retry, with real spend capped at $5 a day;
+  - **explain every failure from traces:** for any failed case, the trace alone shows the failed step, the attempt count and the cost spent.
+  See [ADR-012](adr/012-observability.md), [ADR-016](adr/016-cost-per-case.md), [ADR-018](adr/018-containers-health-and-state.md), [ADR-019](adr/019-simulation-and-faults.md).
+- **R23 Changing state in Postgres.** *Decided 2026-12-05 (D9, D14, D15), built 2026-12-06 (P02).* The audit log, transcript, router log, kill switch and readings table live in Postgres when `SCIA_DATABASE_URL` is set; the patient data stays read-only. Two web pods run; the kill switch takes effect in under a second; an audit write that fails still denies. See [ADR-018](adr/018-containers-health-and-state.md) and the [P02 devlog](devlog/2026-12-06-p02-postgres-state.md).
 
 ## 7. Words for the two kinds of error
 
@@ -266,6 +291,13 @@ Today the guard reads the Developer's own rules file and a small evaluator he wr
 | [013](adr/013-pressure-test.md) | Pressure test: how SCIA measures whether the agent follows stated rules under pressure, apart from the guard |
 | [014](adr/014-step-map.md) | Step map: which step is a model and which is code, and where each check runs; the answer check |
 | [015](adr/015-writes.md) | Writes (after the demo): the model proposes, a person confirms, code commits |
+| [016](adr/016-cost-per-case.md) | Cost per case: every model Activity returns its cost; one model for now; routing on the backlog |
+| [017](adr/017-idempotency-and-payload-codec.md) | Side effects once, by idempotency key; patient text encrypted in workflow history |
+| [018](adr/018-containers-health-and-state.md) | Containers: changing state in Postgres, read-only health checks, fail closed |
+| [019](adr/019-simulation-and-faults.md) | Simulation: seeded, named fault scenarios and a fake model |
+| [020](adr/020-rules-before-models.md) | Rules before models in triage (Proposed; bake-off B3) |
+
+[ADR-009](adr/009-temporal.md) (durable workflows) and [ADR-012](adr/012-observability.md) (OpenTelemetry and Jaeger) carry dated updates of 2026-12-06 for the same plan.
 
 ## 12. Open questions
 
