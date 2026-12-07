@@ -95,6 +95,11 @@ class Simulator:
         self.pool = case_pool
         self.human = human  # a hospitalist ID the simulated clinicians leave to a person
         init_sim_tables(db_url)
+        used = self.q("SELECT COUNT(*) FROM sim_faults WHERE run_id LIKE ?", (f"{run_id}/%",))
+        cases = self.q("SELECT COUNT(*) FROM triage_cases WHERE workflow_id LIKE ?",
+                       (f"sim-{run_id}-%",))
+        if used[0][0] or cases[0][0]:  # rule 11: run-scoped IDs, never reused
+            raise SystemExit(f"run ID {run_id!r} was used before; pick a new --run-id")
 
     # --- settings and DB helpers --------------------------------------------------------
 
