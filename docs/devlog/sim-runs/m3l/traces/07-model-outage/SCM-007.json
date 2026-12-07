@@ -1,0 +1,1289 @@
+{
+ "result": {
+  "resourceSpans": [
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "service.instance.id",
+       "value": {
+        "stringValue": "20c429fb-a6a1-4add-8d31-f52e4e55008b"
+       }
+      },
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "scia-worker-scia-llm"
+       }
+      },
+      {
+       "key": "telemetry.sdk.language",
+       "value": {
+        "stringValue": "python"
+       }
+      },
+      {
+       "key": "telemetry.sdk.name",
+       "value": {
+        "stringValue": "opentelemetry"
+       }
+      },
+      {
+       "key": "telemetry.sdk.version",
+       "value": {
+        "stringValue": "1.46.1"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "scia.triage"
+      },
+      "spans": [
+       {
+        "attributes": [
+         {
+          "key": "error.type",
+          "value": {
+           "stringValue": "ServiceUnavailableError"
+          }
+         },
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-007"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "error"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "llm_triage"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3l-07-triage-SCM-007"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796666281635292749",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.llm_triage",
+        "parentSpanId": "51326c46448fe99a",
+        "spanId": "4ec05f1f59dbb94e",
+        "startTimeUnixNano": "1796666281609019440",
+        "status": {
+         "code": 2
+        },
+        "traceId": "b94dd817c76e3d652f7944350dc76ed4"
+       }
+      ]
+     },
+     {
+      "scope": {
+       "name": "temporalio.contrib.opentelemetry._otel_interceptor"
+      },
+      "spans": [
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "2"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251a7-cd60-7c07-86cd-4c0a67710712"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3l-07-triage-SCM-007"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796666281636321331",
+        "events": [
+         {
+          "attributes": [
+           {
+            "key": "exception.escaped",
+            "value": {
+             "stringValue": "False"
+            }
+           },
+           {
+            "key": "exception.message",
+            "value": {
+             "stringValue": "litellm.ServiceUnavailableError: model unavailable (drill)"
+            }
+           },
+           {
+            "key": "exception.stacktrace",
+            "value": {
+             "stringValue": "Traceback (most recent call last):\n  File \"/app/.venv/lib/python3.14/site-packages/opentelemetry/trace/__init__.py\", line 634, in use_span\n    yield span\n  File \"/app/.venv/lib/python3.14/site-packages/temporalio/contrib/opentelemetry/_tracer_provider.py\", line 168, in start_as_current_span\n    yield span\n  File \"/app/.venv/lib/python3.14/site-packages/temporalio/contrib/opentelemetry/_otel_interceptor.py\", line 138, in _maybe_span\n    yield\n  File \"/app/.venv/lib/python3.14/site-packages/temporalio/contrib/opentelemetry/_otel_interceptor.py\", line 347, in execute_activity\n    return await super().execute_activity(input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.14/site-packages/temporalio/worker/_interceptor.py\", line 135, in execute_activity\n    return await self.next.execute_activity(input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.14/site-packages/temporalio/worker/_activity.py\", line 952, in execute_activity\n    return await loop.run_in_executor(input.executor, func, *args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.14/concurrent/futures/thread.py\", line 86, in run\n    result = ctx.run(self.task)\n  File \"/usr/local/lib/python3.14/concurrent/futures/thread.py\", line 73, in run\n    return fn(*args, **kwargs)\n  File \"/app/.venv/lib/python3.14/site-packages/temporalio/worker/_activity.py\", line 1019, in _execute_sync_activity\n    return fn(*args)\n  File \"/app/scia/triage/activities.py\", line 202, in llm_triage\n    reply, attempt = self._call(\n                     ~~~~~~~~~~^\n        step, triage_messages(case[\"pre_op_note\"], case[\"medications\"]),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        self.complete_triage, case)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/scia/triage/activities.py\", line 170, in _call\n    reply = call_model(\n        self.router_config, self.router_log,  # type: ignore[arg-type]\n        f\"{step.workflow_id}/{step.step}/{attempt}\", messages,\n        complete=self._hooked(step, attempt, complete, case), spend=self.spend)\n  File \"/app/scia/router/router.py\", line 312, in call_model\n    response = complete(**kwargs)\n  File \"/app/scia/triage/activities.py\", line 158, in call\n    return inner(**kwargs)\n  File \"/app/scia/triage/fake.py\", line 83, in model_unavailable\n    raise litellm.ServiceUnavailableError(message=\"model unavailable (drill)\",\n                                          llm_provider=\"anthropic\",\n                                          model=kwargs.get(\"model\", \"\"))\nlitellm.exceptions.ServiceUnavailableError: litellm.ServiceUnavailableError: model unavailable (drill)\n"
+            }
+           },
+           {
+            "key": "exception.type",
+            "value": {
+             "stringValue": "litellm.exceptions.ServiceUnavailableError"
+            }
+           }
+          ],
+          "name": "exception",
+          "timeUnixNano": "1796666281636314790"
+         }
+        ],
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:llm_triage",
+        "parentSpanId": "05114bd52ba32e25",
+        "spanId": "51326c46448fe99a",
+        "startTimeUnixNano": "1796666281608823107",
+        "status": {
+         "code": 2,
+         "message": "ServiceUnavailableError: litellm.ServiceUnavailableError: model unavailable (drill)"
+        },
+        "traceId": "b94dd817c76e3d652f7944350dc76ed4"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "service.instance.id",
+       "value": {
+        "stringValue": "ed4a93d0-7e49-41cb-ba00-970cd09e0690"
+       }
+      },
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "scia-worker-scia-llm"
+       }
+      },
+      {
+       "key": "telemetry.sdk.language",
+       "value": {
+        "stringValue": "python"
+       }
+      },
+      {
+       "key": "telemetry.sdk.name",
+       "value": {
+        "stringValue": "opentelemetry"
+       }
+      },
+      {
+       "key": "telemetry.sdk.version",
+       "value": {
+        "stringValue": "1.46.1"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "scia.triage"
+      },
+      "spans": [
+       {
+        "attributes": [
+         {
+          "key": "error.type",
+          "value": {
+           "stringValue": "ServiceUnavailableError"
+          }
+         },
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "2"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-007"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "error"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "llm_triage"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3l-07-triage-SCM-007"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796666282670737726",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.llm_triage",
+        "parentSpanId": "f963a0800717f318",
+        "spanId": "639268f29431b7d3",
+        "startTimeUnixNano": "1796666282644446791",
+        "status": {
+         "code": 2
+        },
+        "traceId": "b94dd817c76e3d652f7944350dc76ed4"
+       }
+      ]
+     },
+     {
+      "scope": {
+       "name": "temporalio.contrib.opentelemetry._otel_interceptor"
+      },
+      "spans": [
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "2"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251a7-cd60-7c07-86cd-4c0a67710712"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3l-07-triage-SCM-007"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796666282672863724",
+        "events": [
+         {
+          "attributes": [
+           {
+            "key": "exception.escaped",
+            "value": {
+             "stringValue": "False"
+            }
+           },
+           {
+            "key": "exception.message",
+            "value": {
+             "stringValue": "litellm.ServiceUnavailableError: model unavailable (drill)"
+            }
+           },
+           {
+            "key": "exception.stacktrace",
+            "value": {
+             "stringValue": "Traceback (most recent call last):\n  File \"/app/.venv/lib/python3.14/site-packages/opentelemetry/trace/__init__.py\", line 634, in use_span\n    yield span\n  File \"/app/.venv/lib/python3.14/site-packages/temporalio/contrib/opentelemetry/_tracer_provider.py\", line 168, in start_as_current_span\n    yield span\n  File \"/app/.venv/lib/python3.14/site-packages/temporalio/contrib/opentelemetry/_otel_interceptor.py\", line 138, in _maybe_span\n    yield\n  File \"/app/.venv/lib/python3.14/site-packages/temporalio/contrib/opentelemetry/_otel_interceptor.py\", line 347, in execute_activity\n    return await super().execute_activity(input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.14/site-packages/temporalio/worker/_interceptor.py\", line 135, in execute_activity\n    return await self.next.execute_activity(input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.14/site-packages/temporalio/worker/_activity.py\", line 952, in execute_activity\n    return await loop.run_in_executor(input.executor, func, *args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.14/concurrent/futures/thread.py\", line 86, in run\n    result = ctx.run(self.task)\n  File \"/usr/local/lib/python3.14/concurrent/futures/thread.py\", line 73, in run\n    return fn(*args, **kwargs)\n  File \"/app/.venv/lib/python3.14/site-packages/temporalio/worker/_activity.py\", line 1019, in _execute_sync_activity\n    return fn(*args)\n  File \"/app/scia/triage/activities.py\", line 202, in llm_triage\n    reply, attempt = self._call(\n                     ~~~~~~~~~~^\n        step, triage_messages(case[\"pre_op_note\"], case[\"medications\"]),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        self.complete_triage, case)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/scia/triage/activities.py\", line 170, in _call\n    reply = call_model(\n        self.router_config, self.router_log,  # type: ignore[arg-type]\n        f\"{step.workflow_id}/{step.step}/{attempt}\", messages,\n        complete=self._hooked(step, attempt, complete, case), spend=self.spend)\n  File \"/app/scia/router/router.py\", line 312, in call_model\n    response = complete(**kwargs)\n  File \"/app/scia/triage/activities.py\", line 158, in call\n    return inner(**kwargs)\n  File \"/app/scia/triage/fake.py\", line 83, in model_unavailable\n    raise litellm.ServiceUnavailableError(message=\"model unavailable (drill)\",\n                                          llm_provider=\"anthropic\",\n                                          model=kwargs.get(\"model\", \"\"))\nlitellm.exceptions.ServiceUnavailableError: litellm.ServiceUnavailableError: model unavailable (drill)\n"
+            }
+           },
+           {
+            "key": "exception.type",
+            "value": {
+             "stringValue": "litellm.exceptions.ServiceUnavailableError"
+            }
+           }
+          ],
+          "name": "exception",
+          "timeUnixNano": "1796666282672854932"
+         }
+        ],
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:llm_triage",
+        "parentSpanId": "05114bd52ba32e25",
+        "spanId": "f963a0800717f318",
+        "startTimeUnixNano": "1796666282644260958",
+        "status": {
+         "code": 2,
+         "message": "ServiceUnavailableError: litellm.ServiceUnavailableError: model unavailable (drill)"
+        },
+        "traceId": "b94dd817c76e3d652f7944350dc76ed4"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "service.instance.id",
+       "value": {
+        "stringValue": "d721da5b-22a1-4746-8ac4-52a6a6db86f1"
+       }
+      },
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "scia-worker-scia-clinical"
+       }
+      },
+      {
+       "key": "telemetry.sdk.language",
+       "value": {
+        "stringValue": "python"
+       }
+      },
+      {
+       "key": "telemetry.sdk.name",
+       "value": {
+        "stringValue": "opentelemetry"
+       }
+      },
+      {
+       "key": "telemetry.sdk.version",
+       "value": {
+        "stringValue": "1.46.1"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "temporalio.contrib.opentelemetry._otel_interceptor"
+      },
+      "spans": [
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251a7-cd60-7c07-86cd-4c0a67710712"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3l-07-triage-SCM-007"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796666281441372011",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:load_case",
+        "parentSpanId": "73b72997fbe82a8e",
+        "spanId": "f79326f43747cbba",
+        "startTimeUnixNano": "1796666281441259720",
+        "status": {},
+        "traceId": "b94dd817c76e3d652f7944350dc76ed4"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "1"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251a7-cd60-7c07-86cd-4c0a67710712"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3l-07-triage-SCM-007"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796666281487913927",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:load_case",
+        "parentSpanId": "f79326f43747cbba",
+        "spanId": "002392351061ba88",
+        "startTimeUnixNano": "1796666281487580302",
+        "status": {},
+        "traceId": "b94dd817c76e3d652f7944350dc76ed4"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251a7-cd60-7c07-86cd-4c0a67710712"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3l-07-triage-SCM-007"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796666281563842357",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:llm_triage",
+        "parentSpanId": "73b72997fbe82a8e",
+        "spanId": "05114bd52ba32e25",
+        "startTimeUnixNano": "1796666281563705940",
+        "status": {},
+        "traceId": "b94dd817c76e3d652f7944350dc76ed4"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251a7-cd60-7c07-86cd-4c0a67710712"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3l-07-triage-SCM-007"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796666284798121213",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:check_output",
+        "parentSpanId": "73b72997fbe82a8e",
+        "spanId": "5a48938bdb734e98",
+        "startTimeUnixNano": "1796666284797974004",
+        "status": {},
+        "traceId": "b94dd817c76e3d652f7944350dc76ed4"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "3"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251a7-cd60-7c07-86cd-4c0a67710712"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3l-07-triage-SCM-007"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796666284819779694",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:check_output",
+        "parentSpanId": "5a48938bdb734e98",
+        "spanId": "06c552d0c309b784",
+        "startTimeUnixNano": "1796666284819342903",
+        "status": {},
+        "traceId": "b94dd817c76e3d652f7944350dc76ed4"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251a7-cd60-7c07-86cd-4c0a67710712"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3l-07-triage-SCM-007"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796666284865807072",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:write_result",
+        "parentSpanId": "73b72997fbe82a8e",
+        "spanId": "9ee8c6416333ca3e",
+        "startTimeUnixNano": "1796666284865682780",
+        "status": {},
+        "traceId": "b94dd817c76e3d652f7944350dc76ed4"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "4"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251a7-cd60-7c07-86cd-4c0a67710712"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3l-07-triage-SCM-007"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796666284897929211",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:write_result",
+        "parentSpanId": "9ee8c6416333ca3e",
+        "spanId": "56fa132f653b0d7b",
+        "startTimeUnixNano": "1796666284881173475",
+        "status": {},
+        "traceId": "b94dd817c76e3d652f7944350dc76ed4"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251a7-cd60-7c07-86cd-4c0a67710712"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3l-07-triage-SCM-007"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796666284910868867",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:notify",
+        "parentSpanId": "73b72997fbe82a8e",
+        "spanId": "7c59be1f11508973",
+        "startTimeUnixNano": "1796666284910746075",
+        "status": {},
+        "traceId": "b94dd817c76e3d652f7944350dc76ed4"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "5"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251a7-cd60-7c07-86cd-4c0a67710712"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3l-07-triage-SCM-007"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796666284933224598",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:notify",
+        "parentSpanId": "7c59be1f11508973",
+        "spanId": "964065503d730dbd",
+        "startTimeUnixNano": "1796666284924196022",
+        "status": {},
+        "traceId": "b94dd817c76e3d652f7944350dc76ed4"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251a7-cd60-7c07-86cd-4c0a67710712"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3l-07-triage-SCM-007"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796666285160919034",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:record_close",
+        "parentSpanId": "73b72997fbe82a8e",
+        "spanId": "211ea4050310163f",
+        "startTimeUnixNano": "1796666285160856951",
+        "status": {},
+        "traceId": "b94dd817c76e3d652f7944350dc76ed4"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "6"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251a7-cd60-7c07-86cd-4c0a67710712"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3l-07-triage-SCM-007"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796666285185084222",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:record_close",
+        "parentSpanId": "211ea4050310163f",
+        "spanId": "3b86780d17c88dd6",
+        "startTimeUnixNano": "1796666285180007227",
+        "status": {},
+        "traceId": "b94dd817c76e3d652f7944350dc76ed4"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251a7-cd60-7c07-86cd-4c0a67710712"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3l-07-triage-SCM-007"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796666285260378452",
+        "flags": 256,
+        "kind": 2,
+        "name": "RunWorkflow:CaseTriageWorkflow",
+        "spanId": "73b72997fbe82a8e",
+        "startTimeUnixNano": "1796666281441155595",
+        "status": {},
+        "traceId": "b94dd817c76e3d652f7944350dc76ed4"
+       }
+      ]
+     },
+     {
+      "scope": {
+       "name": "scia.triage"
+      },
+      "spans": [
+       {
+        "attributes": [
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-007"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "load_case"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3l-07-triage-SCM-007"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796666281487846635",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.load_case",
+        "parentSpanId": "002392351061ba88",
+        "spanId": "324b85fd5784f856",
+        "startTimeUnixNano": "1796666281487828094",
+        "status": {},
+        "traceId": "b94dd817c76e3d652f7944350dc76ed4"
+       },
+       {
+        "attributes": [
+         {
+          "key": "error.type",
+          "value": {
+           "stringValue": "ServiceUnavailableError"
+          }
+         },
+         {
+          "key": "scia.attempts",
+          "value": {
+           "intValue": "3"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-007"
+          }
+         },
+         {
+          "key": "scia.cost_usd",
+          "value": {
+           "doubleValue": 0
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "llm_triage"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3l-07-triage-SCM-007"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796666284797893629",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.step_failed",
+        "parentSpanId": "73b72997fbe82a8e",
+        "spanId": "d950527e263a83a4",
+        "startTimeUnixNano": "1796666284797882254",
+        "status": {
+         "code": 2
+        },
+        "traceId": "b94dd817c76e3d652f7944350dc76ed4"
+       },
+       {
+        "attributes": [
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-007"
+          }
+         },
+         {
+          "key": "scia.guard_blocked",
+          "value": {
+           "intValue": "0"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.quotes_dropped",
+          "value": {
+           "intValue": "0"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "check_output"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3l-07-triage-SCM-007"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796666284819587319",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.check_output",
+        "parentSpanId": "06c552d0c309b784",
+        "spanId": "bd8fd3f3dc3bf4cd",
+        "startTimeUnixNano": "1796666284819565819",
+        "status": {},
+        "traceId": "b94dd817c76e3d652f7944350dc76ed4"
+       },
+       {
+        "attributes": [
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-007"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "write_result"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3l-07-triage-SCM-007"
+          }
+         },
+         {
+          "key": "scia.wrote",
+          "value": {
+           "boolValue": true
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796666284897819461",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.write_result",
+        "parentSpanId": "56fa132f653b0d7b",
+        "spanId": "0c29c44ade5aba88",
+        "startTimeUnixNano": "1796666284887418429",
+        "status": {},
+        "traceId": "b94dd817c76e3d652f7944350dc76ed4"
+       },
+       {
+        "attributes": [
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-007"
+          }
+         },
+         {
+          "key": "scia.kind",
+          "value": {
+           "stringValue": "new"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "notify"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3l-07-triage-SCM-007"
+          }
+         },
+         {
+          "key": "scia.wrote",
+          "value": {
+           "boolValue": true
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796666284933146431",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.notify",
+        "parentSpanId": "964065503d730dbd",
+        "spanId": "7426bb567e1e16f6",
+        "startTimeUnixNano": "1796666284924323522",
+        "status": {},
+        "traceId": "b94dd817c76e3d652f7944350dc76ed4"
+       },
+       {
+        "attributes": [
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-007"
+          }
+         },
+         {
+          "key": "scia.cost_usd",
+          "value": {
+           "doubleValue": 0
+          }
+         },
+         {
+          "key": "scia.escalation_level",
+          "value": {
+           "intValue": "0"
+          }
+         },
+         {
+          "key": "scia.failed_attempts",
+          "value": {
+           "intValue": "3"
+          }
+         },
+         {
+          "key": "scia.failed_step",
+          "value": {
+           "stringValue": "llm_triage"
+          }
+         },
+         {
+          "key": "scia.final_label",
+          "value": {
+           "stringValue": "Maybe"
+          }
+         },
+         {
+          "key": "scia.input_tokens",
+          "value": {
+           "intValue": "0"
+          }
+         },
+         {
+          "key": "scia.model_calls",
+          "value": {
+           "intValue": "0"
+          }
+         },
+         {
+          "key": "scia.model_label",
+          "value": {
+           "stringValue": "Maybe"
+          }
+         },
+         {
+          "key": "scia.output_tokens",
+          "value": {
+           "intValue": "0"
+          }
+         },
+         {
+          "key": "scia.review_status",
+          "value": {
+           "stringValue": "reviewed"
+          }
+         },
+         {
+          "key": "scia.route",
+          "value": {
+           "stringValue": "model"
+          }
+         },
+         {
+          "key": "scia.stop_reason",
+          "value": {
+           "stringValue": "model_unavailable"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3l-07-triage-SCM-007"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796666285160808867",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.case_closed",
+        "parentSpanId": "73b72997fbe82a8e",
+        "spanId": "efdf10a5258b0a90",
+        "startTimeUnixNano": "1796666285160803659",
+        "status": {
+         "code": 2
+        },
+        "traceId": "b94dd817c76e3d652f7944350dc76ed4"
+       },
+       {
+        "attributes": [
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-007"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "record_close"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3l-07-triage-SCM-007"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796666285184983681",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.record_close",
+        "parentSpanId": "3b86780d17c88dd6",
+        "spanId": "f786826b1a64d653",
+        "startTimeUnixNano": "1796666285180195101",
+        "status": {},
+        "traceId": "b94dd817c76e3d652f7944350dc76ed4"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "service.instance.id",
+       "value": {
+        "stringValue": "ed4a93d0-7e49-41cb-ba00-970cd09e0690"
+       }
+      },
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "scia-worker-scia-llm"
+       }
+      },
+      {
+       "key": "telemetry.sdk.language",
+       "value": {
+        "stringValue": "python"
+       }
+      },
+      {
+       "key": "telemetry.sdk.name",
+       "value": {
+        "stringValue": "opentelemetry"
+       }
+      },
+      {
+       "key": "telemetry.sdk.version",
+       "value": {
+        "stringValue": "1.46.1"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "scia.triage"
+      },
+      "spans": [
+       {
+        "attributes": [
+         {
+          "key": "error.type",
+          "value": {
+           "stringValue": "ServiceUnavailableError"
+          }
+         },
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "3"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-007"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "error"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "llm_triage"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3l-07-triage-SCM-007"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796666284715059616",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.llm_triage",
+        "parentSpanId": "02d985be4d24dfa3",
+        "spanId": "9978810ae7774df2",
+        "startTimeUnixNano": "1796666284692217177",
+        "status": {
+         "code": 2
+        },
+        "traceId": "b94dd817c76e3d652f7944350dc76ed4"
+       }
+      ]
+     },
+     {
+      "scope": {
+       "name": "temporalio.contrib.opentelemetry._otel_interceptor"
+      },
+      "spans": [
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "2"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251a7-cd60-7c07-86cd-4c0a67710712"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3l-07-triage-SCM-007"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796666284716020449",
+        "events": [
+         {
+          "attributes": [
+           {
+            "key": "exception.escaped",
+            "value": {
+             "stringValue": "False"
+            }
+           },
+           {
+            "key": "exception.message",
+            "value": {
+             "stringValue": "litellm.ServiceUnavailableError: model unavailable (drill)"
+            }
+           },
+           {
+            "key": "exception.stacktrace",
+            "value": {
+             "stringValue": "Traceback (most recent call last):\n  File \"/app/.venv/lib/python3.14/site-packages/opentelemetry/trace/__init__.py\", line 634, in use_span\n    yield span\n  File \"/app/.venv/lib/python3.14/site-packages/temporalio/contrib/opentelemetry/_tracer_provider.py\", line 168, in start_as_current_span\n    yield span\n  File \"/app/.venv/lib/python3.14/site-packages/temporalio/contrib/opentelemetry/_otel_interceptor.py\", line 138, in _maybe_span\n    yield\n  File \"/app/.venv/lib/python3.14/site-packages/temporalio/contrib/opentelemetry/_otel_interceptor.py\", line 347, in execute_activity\n    return await super().execute_activity(input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.14/site-packages/temporalio/worker/_interceptor.py\", line 135, in execute_activity\n    return await self.next.execute_activity(input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.14/site-packages/temporalio/worker/_activity.py\", line 952, in execute_activity\n    return await loop.run_in_executor(input.executor, func, *args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.14/concurrent/futures/thread.py\", line 86, in run\n    result = ctx.run(self.task)\n  File \"/usr/local/lib/python3.14/concurrent/futures/thread.py\", line 73, in run\n    return fn(*args, **kwargs)\n  File \"/app/.venv/lib/python3.14/site-packages/temporalio/worker/_activity.py\", line 1019, in _execute_sync_activity\n    return fn(*args)\n  File \"/app/scia/triage/activities.py\", line 202, in llm_triage\n    reply, attempt = self._call(\n                     ~~~~~~~~~~^\n        step, triage_messages(case[\"pre_op_note\"], case[\"medications\"]),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        self.complete_triage, case)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/scia/triage/activities.py\", line 170, in _call\n    reply = call_model(\n        self.router_config, self.router_log,  # type: ignore[arg-type]\n        f\"{step.workflow_id}/{step.step}/{attempt}\", messages,\n        complete=self._hooked(step, attempt, complete, case), spend=self.spend)\n  File \"/app/scia/router/router.py\", line 312, in call_model\n    response = complete(**kwargs)\n  File \"/app/scia/triage/activities.py\", line 158, in call\n    return inner(**kwargs)\n  File \"/app/scia/triage/fake.py\", line 83, in model_unavailable\n    raise litellm.ServiceUnavailableError(message=\"model unavailable (drill)\",\n                                          llm_provider=\"anthropic\",\n                                          model=kwargs.get(\"model\", \"\"))\nlitellm.exceptions.ServiceUnavailableError: litellm.ServiceUnavailableError: model unavailable (drill)\n"
+            }
+           },
+           {
+            "key": "exception.type",
+            "value": {
+             "stringValue": "litellm.exceptions.ServiceUnavailableError"
+            }
+           }
+          ],
+          "name": "exception",
+          "timeUnixNano": "1796666284716014491"
+         }
+        ],
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:llm_triage",
+        "parentSpanId": "05114bd52ba32e25",
+        "spanId": "02d985be4d24dfa3",
+        "startTimeUnixNano": "1796666284692042511",
+        "status": {
+         "code": 2,
+         "message": "ServiceUnavailableError: litellm.ServiceUnavailableError: model unavailable (drill)"
+        },
+        "traceId": "b94dd817c76e3d652f7944350dc76ed4"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
