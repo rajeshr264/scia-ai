@@ -1,0 +1,9 @@
+# Supporting services for SCIA. Spec: docs/specs/cluster-services.md.
+# Same pod security as SCIA's own namespace: no root, no capabilities, seccomp on.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: scia-infra
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/warn: restricted

@@ -108,3 +108,35 @@ kubectl scale deployment/scia-web -n scia --replicas=1
 ```sh
 kubectl delete namespace scia      # deletes the volumes too: the audit log goes with them
 ```
+
+## Supporting services: Postgres, Temporal, the collector and Jaeger
+
+Spec: [cluster services](../docs/specs/cluster-services.md). They live in their own namespace, `scia-infra`. Colima needs 4 CPUs and 8 GiB for them and SCIA together: `colima stop && colima start --cpu 4 --memory 8 --kubernetes`.
+
+```sh
+kubectl apply -f k8s/infra/namespace.yaml
+kubectl create secret generic scia-postgres -n scia-infra \
+  --from-literal=POSTGRES_PASSWORD="$(python3 -c 'import secrets; print(secrets.token_urlsafe(24))')"
+kubectl apply -f k8s/infra/
+kubectl get pods -n scia-infra             # postgres-0, temporal, otel-collector, jaeger: all 1/1
+```
+
+Check each one answers:
+
+```sh
+kubectl exec -n scia-infra postgres-0 -- psql -U scia -d scia -tAc "select version()"
+kubectl exec -n scia-infra deploy/temporal -- temporal operator namespace list --address 127.0.0.1:7233
+```
+
+Reach the web UIs from the laptop, one terminal each:
+
+```sh
+kubectl port-forward -n scia-infra svc/temporal 8233:8233     # Temporal UI: http://localhost:8233
+kubectl port-forward -n scia-infra svc/jaeger 16686:16686     # Jaeger UI:   http://localhost:16686
+```
+
+Inside the cluster: Postgres is `postgres.scia-infra.svc.cluster.local:5432` (user and database `scia`), Temporal is `temporal.scia-infra.svc.cluster.local:7233`, and the collector takes OTLP on `otel-collector.scia-infra.svc.cluster.local:4317` (gRPC) and `:4318` (HTTP).
+
+Jaeger keeps traces in memory, so they go when its pod restarts. The Temporal dev server keeps its history in a SQLite file on its volume. Both are laptop choices: Temporal moves to its own machine later (D10).
+
+To remove them: `kubectl delete namespace scia-infra`. That deletes the Postgres data too.
