@@ -1,6 +1,6 @@
 # ADR-012: Which tool shows the assistant's chain of actions?
 
-- **Status:** Draft. On the backlog; not needed for the first build.
+- **Status:** Draft until 2026-12-06; see the dated update under Decision: OpenTelemetry and Jaeger (D11).
 - **Date drafted:** 2026-11-20
 
 ## Question
@@ -52,7 +52,17 @@ Record the step fields now (R5a). Later, pick a tool that runs on your own machi
 
 _The Developer writes this._
 
-## What follows from it
+### Update, 2026-12-06: OpenTelemetry, with Jaeger as the trace store
+
+Picked by the Developer on 2026-12-04 ([decision log](../devlog/2026-12-04-temporal-containers-simulation-decisions.md), picks 14 and 15) and set as D11 in the [durable workflows plan](../plans/durable-workflows.md). Drafted by Claude for his review. Serves [PRD](../PRD.md) R22 (every failure explainable from traces).
+
+- **Decided (D11):** spans in OpenTelemetry, sent through an OpenTelemetry collector to **Jaeger**. One trace per workflow interaction, joined by workflow ID, so all traces for one case can be found together.
+- **What a span holds:** step, model, tokens, cost, attempt number, outcome and error type. **No patient text** (plan rule A9); the transcript store stays the place for content ([ADR-007](007-audit-log.md)).
+- **Temporal:** its Python SDK's OpenTelemetry plugin, with the replay-safe tracer provider, so a replay doesn't emit spans twice.
+- **Logs:** JSON, with case ID, workflow ID and trace ID added to the allowed fields.
+- **Built so far (P01):** the collector and Jaeger v2 run in laptop k3s; a test span went through to Jaeger ([cluster services](../specs/cluster-services.md)). Nothing in SCIA sends spans yet (P06).
+- **Not chosen now:** Loki for logs, unless time allows; a hosted tracing service.
+
 
 _Fill in after the decision._
 

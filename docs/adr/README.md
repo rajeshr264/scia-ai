@@ -29,6 +29,13 @@ One file per topic. The requirements are in the [PRD](../PRD.md). Each says what
 | [013](013-pressure-test.md) | How does SCIA test whether the agent follows stated rules under pressure? | Decided | Before evals |
 | [014](014-step-map.md) | Which step does what, and where does each check run? | Decided | Later |
 | [015](015-writes.md) | How does SCIA change a patient record? | Decided | Later |
+| [016](016-cost-per-case.md) | How is the cost of each case tracked, and which model does each step use? | Decided; routing Proposed | P05 |
+| [017](017-idempotency-and-payload-codec.md) | How do side effects happen once, and how is patient text kept out of workflow history? | Decided | P04 |
+| [018](018-containers-health-and-state.md) | How does SCIA run in containers: health checks, state, and failing closed? | Decided | Built (E1 to E6, P02) |
+| [019](019-simulation-and-faults.md) | How does SCIA show it survives failures? | Decided | P07 |
+| [020](020-rules-before-models.md) | Does a rule screen run before the model in triage? | Proposed (bake-off B3) | P04, P08 |
+
+**2026-12-06, the [durable workflows plan](../plans/durable-workflows.md):** ADRs 016 to 020 are new topics the plan names. Two of the plan's topics already had an ADR, so they are dated updates there instead, as rule 4 asks: durable workflows in [ADR-009](009-temporal.md), and observability in [ADR-012](012-observability.md). [ADR-005](005-guard.md) and [ADR-007](007-audit-log.md) carry P02 updates (the kill switch and the stores in Postgres). Claude drafted all of them; each waits for the Developer's review. "Decided" there means the Developer decided it in the plan (D1 to D16); "Proposed" means a bake-off decides it.
 
 ADRs 001, 003 to 010 and 013 each carry an update dated 2026-11-26, from the design review. Claude drafted them from the Developer's picks, and each waits for his review. The picks are in the [decision log](../devlog/2026-11-26-design-review-decisions.md).
 
