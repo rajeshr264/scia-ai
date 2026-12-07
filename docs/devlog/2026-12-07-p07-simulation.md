@@ -44,7 +44,7 @@ Traces: the JSON of every faulted case is saved beside each report (`sim-runs/<r
 | Pair | Result | Cause | Fix |
 |---|---|---|---|
 | m3a | stopped | Run A's report charged 429 retries as extra cost | Extra cost = money past one paid call per step |
-| m3c, m3d | 13/13 and 13/13, 14 cases differ | **The laptop slept** three times; on wake every timer fired at once | `caffeinate` during a run; `host_stayed_awake` check per scenario |
+| m3c, m3d | 13/13 and 13/13, 14 cases differ | **The laptop slept** three times; on wake every timer fired at once | `host_stayed_awake` check per scenario; the Mac set to stay awake (a `caffeinate` call in the simulator was removed 2026-12-07 at the Developer's request) |
 | m3e | void | The laptop slept for 7 hours (lid closed) | None possible in code: keep the lid open |
 | m3g, m3h | 13/13 and 13/13, 6 cases differ (reminder count) | The simulated clinicians queried each workflow in turn; slow queries held up answers | Answers run concurrently; hospitalist taken from the inbox row |
 | m3i, m3j | 13/13 and 12/13, 2 differences | A one-way cut lets the pod still receive tasks, so it can swallow several attempts; Postgres down 64 s outlasts the 60 s window | Partition retry bound names the cut pod; postgres-down clinicians never answer |

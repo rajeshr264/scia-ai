@@ -73,14 +73,6 @@ def secret(ns: str, name: str, key: str) -> str:
 SLEEP_TOLERANCE_S = 5.0
 
 
-def keep_awake() -> None:
-    """A laptop that sleeps mid-run freezes the cluster's VM; on wake every timer fires at
-    once and end states change (seen 2026-12-07). On macOS, hold the system awake while this
-    process lives."""
-    if sys.platform == "darwin":
-        subprocess.Popen(["caffeinate", "-i", "-s", "-w", str(os.getpid())])
-
-
 def awake_check(result: dict, slept_s: float) -> None:
     """Wall clock minus monotonic clock: the time the host spent asleep in this scenario.
     Any sleep makes the scenario void, so a compare between runs can be trusted."""
@@ -134,7 +126,6 @@ async def main(args: argparse.Namespace) -> int:
     db_url = f"postgresql://scia:{pw}@127.0.0.1:15432/scia"
     started_at = cluster.now()
     print(f"run {run_id}, seed {args.seed}: {len(scenarios)} scenario(s); report in {out}")
-    keep_awake()
     drill_env(config.fake_model_delay_s, on=True)
     results = []
     try:

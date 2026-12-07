@@ -37,7 +37,7 @@
 13. **Payload codec covers failures.** Failure messages are encoded (`DefaultFailureConverterWithEncodedAttributes`). A history search for note text, medication names and model quotes finds none with the codec, and finds each without it (the control).
 14. **Worker versioning** (`SCIA_BUILD_ID`, pinned). A new build runs as a second Deployment with its own build ID; `deploy-mid-wait` shows old cases finishing on the old build and new cases on the new one, then sets git's build back as current.
 
-15. **The host stays awake.** On macOS the simulator holds the system awake with `caffeinate` while it runs. Each scenario gets a `host_stayed_awake` check: the wall clock may run at most 5 s ahead of the monotonic clock, or the scenario fails as void.
+15. **The host stays awake.** The laptop must not sleep during a run; the Developer sets this in the Mac's Energy settings, not the simulator. Each scenario gets a `host_stayed_awake` check: the wall clock may run at most 5 s ahead of the monotonic clock, or the scenario fails as void.
 
 Drill timers (default): reminder 20 s, escalation 40 s, deadline 60 s, from `config/simulation.yaml`. Production timers are unchanged.
 

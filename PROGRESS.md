@@ -49,7 +49,7 @@ Plan: [durable workflows](docs/plans/durable-workflows.md). M1 (P01 to P03) and 
 **Choices made this session that are not in an ADR** (all in PR #23 and the spec): partition = NetworkPolicy plus a DROP in the pod's netns; recovery proven from Temporal's poller list; extra cost = money past one paid call per step, cut-off calls estimated outside the total; the open-workflow alert lives in the simulator, not deployed; a guard-blocked output keeps nothing of the model's reply; scenarios 3 and 5 use clinicians that never answer.
 
 **Traps found:**
-- **The laptop sleeping mid-run** freezes the VM; on wake every timer fires at once, and the run looks fine from inside. The simulator now runs `caffeinate` and checks `host_stayed_awake`; a closed lid still wins. Check `pmset -g log` when end states differ.
+- **The laptop sleeping mid-run** freezes the VM; on wake every timer fires at once, and the run looks fine from inside. The Mac's Energy settings now keep it awake when the display is off (set by the Developer); the simulator checks `host_stayed_awake` and fails a scenario the host slept through. A closed lid still sleeps. Check `pmset -g log` when end states differ.
 - A NetworkPolicy does not cut an open connection on k3s; the drill also drops packets in the pod's netns. The cut is one-way, so the pod can still receive (and swallow) tasks.
 - Workflow review timers count from the case's start: any delay before the inbox eats the 20/40/60 s drill window.
 - A one-at-a-time clinician loop that queries each workflow lets one slow query delay every answer.
