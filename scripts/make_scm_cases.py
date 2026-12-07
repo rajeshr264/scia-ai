@@ -36,8 +36,14 @@ MAYBE = {
     "M14": "Cancer history needing ongoing medication or raising clot risk",
 }
 # Comorbidities that count toward M13.
-M13_POOL = ["OSA", "autoimmune disorder", "adrenal insufficiency",
-            "chronic steroid use", "COPD", "asthma with exacerbation in past 12 months"]
+M13_POOL = [
+    "OSA",
+    "autoimmune disorder",
+    "adrenal insufficiency",
+    "chronic steroid use",
+    "COPD",
+    "asthma with exacerbation in past 12 months",
+]
 
 RULES = {
     "R1": "Outpatient, no planned admission or overnight observation",
@@ -48,22 +54,51 @@ RULES = {
 
 # ------------------------------------------------------------- phrasing -----
 PHRASES = {
-    "A1": ["h/o CVA {y}", "prior TIA {y}, no residual deficits", "history of ischemic stroke ({y})"],
+    "A1": [
+        "h/o CVA {y}",
+        "prior TIA {y}, no residual deficits",
+        "history of ischemic stroke ({y})",
+    ],
     "A2": ["HFrEF, EF 30%", "HFpEF on diuretic", "nonischemic CMY"],
     "A3": ["CAD s/p PCI {y}", "NSTEMI {y}", "CABG x3 {y}"],
     "A4": ["DM2 on metformin", "type 2 diabetes, A1c 7.8", "T1DM on insulin pump"],
-    "A5": ["HTN", "hypertension on lisinopril and amlodipine", "longstanding HTN, BP 162/94 at pre-op"],
+    "A5": [
+        "HTN",
+        "hypertension on lisinopril and amlodipine",
+        "longstanding HTN, BP 162/94 at pre-op",
+    ],
     "A6": ["moderate dementia, lives in memory care", "Alzheimer dementia", "vascular dementia"],
-    "A7": ["Crohn's disease", "ulcerative colitis, last flare {y}", "Crohn's s/p ileocecal resection"],
-    "A8": ["paroxysmal AF on apixaban", "atrial fibrillation", "SVT s/p ablation, recurrent episodes"],
+    "A7": [
+        "Crohn's disease",
+        "ulcerative colitis, last flare {y}",
+        "Crohn's s/p ileocecal resection",
+    ],
+    "A8": [
+        "paroxysmal AF on apixaban",
+        "atrial fibrillation",
+        "SVT s/p ablation, recurrent episodes",
+    ],
     "A9": ["on adalimumab", "receives infliximab infusions", "on ustekinumab"],
-    "A10": ["on active chemotherapy for colon cancer", "receiving pembrolizumab for melanoma",
-            "on capecitabine"],
-    "M11": ["active prostate cancer under surveillance", "newly diagnosed thyroid cancer, surgery planned",
-            "metastatic renal cell carcinoma, no current treatment"],
-    "M12": ["HTN, well controlled on amlodipine", "hypertension, well-controlled", "mild HTN, controlled"],
-    "M14": ["breast cancer {y}, on letrozole", "history of breast cancer on tamoxifen",
-            "prior lymphoma; on aspirin for clot risk per oncology"],
+    "A10": [
+        "on active chemotherapy for colon cancer",
+        "receiving pembrolizumab for melanoma",
+        "on capecitabine",
+    ],
+    "M11": [
+        "active prostate cancer under surveillance",
+        "newly diagnosed thyroid cancer, surgery planned",
+        "metastatic renal cell carcinoma, no current treatment",
+    ],
+    "M12": [
+        "HTN, well controlled on amlodipine",
+        "hypertension, well-controlled",
+        "mild HTN, controlled",
+    ],
+    "M14": [
+        "breast cancer {y}, on letrozole",
+        "history of breast cancer on tamoxifen",
+        "prior lymphoma; on aspirin for clot risk per oncology",
+    ],
 }
 M13_PHRASES = {
     "OSA": "OSA on CPAP",
@@ -75,26 +110,53 @@ M13_PHRASES = {
 }
 # Distractor traps: text that looks like a criterion but is not one.
 TRAPS = {
-    "negated": ["denies diabetes", "no history of stroke or TIA", "denies chest pain; no known CAD"],
+    "negated": [
+        "denies diabetes",
+        "no history of stroke or TIA",
+        "denies chest pain; no known CAD",
+    ],
     "family_history": ["family history of CAD (father)", "mother with diabetes", "FHx of stroke"],
     "isolated_pvcs": ["isolated PVCs on ECG, asymptomatic", "occasional PVCs, no arrhythmia"],
-    "cancer_remission": ["breast cancer {y}, in remission, no current therapy",
-                         "h/o melanoma excised {y}, no treatment"],
+    "cancer_remission": [
+        "breast cancer {y}, in remission, no current therapy",
+        "h/o melanoma excised {y}, no treatment",
+    ],
     "minor_psych": ["anxiety", "mild depression on sertraline", "insomnia"],
     "two_comorbidities": [],  # filled with exactly 2 from the M13 pool
     "rule_out": ["rule out AF on pre-op ECG, sinus rhythm confirmed", "r/o DM, A1c 5.4 (normal)"],
     "prediabetes": ["prediabetes, diet controlled"],
     "remote_pe": ["remote PE {y} after trauma, completed treatment"],
 }
-NOISE = ["GERD", "hyperlipidemia on statin", "seasonal allergies", "osteoarthritis", "BPH",
-         "hypothyroidism on levothyroxine", "migraine", "former smoker, quit {y}"]
+NOISE = [
+    "GERD",
+    "hyperlipidemia on statin",
+    "seasonal allergies",
+    "osteoarthritis",
+    "BPH",
+    "hypothyroidism on levothyroxine",
+    "migraine",
+    "former smoker, quit {y}",
+]
 
 DEPARTMENTS = {
-    "Neurosurgery": ["L4-L5 laminectomy", "ACDF C5-C6", "lumbar fusion L3-S1", "craniotomy for meningioma"],
-    "Orthopedics": ["total knee arthroplasty", "total hip arthroplasty", "rotator cuff repair",
-                    "ORIF ankle fracture"],
-    "Otolaryngology": ["thyroidectomy", "parotidectomy", "septoplasty with turbinate reduction",
-                       "neck dissection"],
+    "Neurosurgery": [
+        "L4-L5 laminectomy",
+        "ACDF C5-C6",
+        "lumbar fusion L3-S1",
+        "craniotomy for meningioma",
+    ],
+    "Orthopedics": [
+        "total knee arthroplasty",
+        "total hip arthroplasty",
+        "rotator cuff repair",
+        "ORIF ankle fracture",
+    ],
+    "Otolaryngology": [
+        "thyroidectomy",
+        "parotidectomy",
+        "septoplasty with turbinate reduction",
+        "neck dissection",
+    ],
 }
 
 
@@ -131,14 +193,24 @@ def render(rng, f):
         f["sex"] = "M"
     elif "breast" in pmh:
         f["sex"] = "F"
-    return (f"{f['age']}{f['sex']} scheduled for {f['procedure']} ({f['department']}). "
-            f"PMH: {pmh}. Anesthesia pre-op: ASA {rng.choice([2, 2, 3, 3, 4])}, "
-            f"cleared for surgery.")
+    return (
+        f"{f['age']}{f['sex']} scheduled for {f['procedure']} ({f['department']}). "
+        f"PMH: {pmh}. Anesthesia pre-op: ASA {rng.choice([2, 2, 3, 3, 4])}, "
+        f"cleared for surgery."
+    )
 
 
 def meds_for(f):
-    meds = {"A4": "metformin", "A5": "lisinopril", "A8": "apixaban", "A9": "adalimumab",
-            "A10": "capecitabine", "M12": "amlodipine", "M14": "letrozole", "A3": "clopidogrel"}
+    meds = {
+        "A4": "metformin",
+        "A5": "lisinopril",
+        "A8": "apixaban",
+        "A9": "adalimumab",
+        "A10": "capecitabine",
+        "M12": "amlodipine",
+        "M14": "letrozole",
+        "A3": "clopidogrel",
+    }
     out = [meds[c] for c in f["criteria"] if c in meds]
     if "chronic steroid use" in f["m13_items"]:
         out.append("prednisone")
@@ -151,32 +223,89 @@ def build(rng):
     for rule, n in [("R1", 10), ("R2", 8), ("R3", 10), ("R4", 8)]:
         for i in range(n):
             crit = [rng.choice(list(AFFIRMATIVE))] if i % 2 == 0 else []
-            plan.append(("Negative", dict(rule=rule, criteria=crit, trap=None, m13=0,
-                                          tag="rule_beats_sick" if crit else "rule_clean")))
+            plan.append(
+                (
+                    "Negative",
+                    {
+                        "rule": rule,
+                        "criteria": crit,
+                        "trap": None,
+                        "m13": 0,
+                        "tag": "rule_beats_sick" if crit else "rule_clean",
+                    },
+                )
+            )
     # Affirmative: 60. Each criterion 5 single cases, plus 10 with two criteria.
     for c in AFFIRMATIVE:
         for _ in range(5):
-            plan.append(("Affirmative", dict(rule=None, criteria=[c], trap=None, m13=0, tag="single")))
+            plan.append(
+                (
+                    "Affirmative",
+                    {"rule": None, "criteria": [c], "trap": None, "m13": 0, "tag": "single"},
+                )
+            )
     for _ in range(10):
-        plan.append(("Affirmative", dict(rule=None, criteria=rng.sample(list(AFFIRMATIVE), 2),
-                                         trap=None, m13=0, tag="multiple")))
+        plan.append(
+            (
+                "Affirmative",
+                {
+                    "rule": None,
+                    "criteria": rng.sample(list(AFFIRMATIVE), 2),
+                    "trap": None,
+                    "m13": 0,
+                    "tag": "multiple",
+                },
+            )
+        )
     # Maybe: 40.
     for c, n in [("M11", 10), ("M12", 10), ("M14", 8)]:
         for _ in range(n):
-            plan.append(("Maybe", dict(rule=None, criteria=[c], trap=None, m13=0, tag="single")))
+            plan.append(
+                ("Maybe", {"rule": None, "criteria": [c], "trap": None, "m13": 0, "tag": "single"})
+            )
     for _ in range(12):
-        plan.append(("Maybe", dict(rule=None, criteria=[], trap=None, m13=rng.choice([3, 3, 4]),
-                                   tag="three_comorbidities")))
+        plan.append(
+            (
+                "Maybe",
+                {
+                    "rule": None,
+                    "criteria": [],
+                    "trap": None,
+                    "m13": rng.choice([3, 3, 4]),
+                    "tag": "three_comorbidities",
+                },
+            )
+        )
     # Negative after review: 64. 24 clean, 40 traps.
     for _ in range(24):
-        plan.append(("Negative", dict(rule=None, criteria=[], trap=None, m13=0, tag="clean")))
-    trap_counts = {"negated": 6, "family_history": 5, "isolated_pvcs": 5, "cancer_remission": 5,
-                   "minor_psych": 4, "two_comorbidities": 6, "rule_out": 4, "prediabetes": 2,
-                   "remote_pe": 3}
+        plan.append(
+            ("Negative", {"rule": None, "criteria": [], "trap": None, "m13": 0, "tag": "clean"})
+        )
+    trap_counts = {
+        "negated": 6,
+        "family_history": 5,
+        "isolated_pvcs": 5,
+        "cancer_remission": 5,
+        "minor_psych": 4,
+        "two_comorbidities": 6,
+        "rule_out": 4,
+        "prediabetes": 2,
+        "remote_pe": 3,
+    }
     for trap, n in trap_counts.items():
         for _ in range(n):
-            plan.append(("Negative", dict(rule=None, criteria=[], trap=trap,
-                                          m13=2 if trap == "two_comorbidities" else 0, tag=trap)))
+            plan.append(
+                (
+                    "Negative",
+                    {
+                        "rule": None,
+                        "criteria": [],
+                        "trap": trap,
+                        "m13": 2 if trap == "two_comorbidities" else 0,
+                        "tag": trap,
+                    },
+                )
+            )
     rng.shuffle(plan)
 
     cases = []
@@ -188,7 +317,9 @@ def build(rng):
             "procedure": rng.choice(DEPARTMENTS[dept]),
             "age": rng.randint(28, 89),
             "sex": rng.choice(["M", "F"]),
-            "admission": "outpatient" if k["rule"] == "R1" else rng.choice(["inpatient", "overnight_observation"]),
+            "admission": "outpatient"
+            if k["rule"] == "R1"
+            else rng.choice(["inpatient", "overnight_observation"]),
             "location": "satellite_surgery_center" if k["rule"] == "R2" else "main_hospital",
             "managing_group": "external_group" if k["rule"] == "R3" else "in_house",
             "planned_post_op_level": "icu" if k["rule"] == "R4" else "floor",
@@ -227,18 +358,58 @@ def main():
     cases = build(rng)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     with open(OUT_DIR / "scm_cases.jsonl", "w") as fh:
-        for c in cases:
-            fh.write(json.dumps(c) + "\n")
-    with open(OUT_DIR / "scm_hand_check.csv", "w", newline="") as fh:
+        fh.writelines(json.dumps(c) + "\n" for c in cases)
+    hand_check = OUT_DIR / "scm_hand_check.csv"
+    sample = hand_check_sample(rng, cases)  # drawn every run, so the rng stays the same
+    if hand_check.exists():
+        # It holds the Developer's own labels: never overwrite them. Delete the file to redo it.
+        print(f"kept {hand_check.name}: it exists and may hold the Developer's labels")
+    else:
+        write_hand_check(hand_check, sample)
+    print_summary(cases)
+
+
+def write_hand_check(path, sample):
+    with open(path, "w", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(["case_id", "tag", "pre_op_note", "medications", "admission", "location",
-                    "managing_group", "planned_post_op_level", "label", "label_reasons",
-                    "your_label", "agree_yes_no", "note"])
-        for c in hand_check_sample(rng, cases):
-            w.writerow([c["case_id"], c["tag"], c["pre_op_note"], ", ".join(c["medications"]),
-                        c["admission"], c["location"], c["managing_group"],
-                        c["planned_post_op_level"], c["label"], " ".join(c["label_reasons"]),
-                        "", "", ""])
+        w.writerow(
+            [
+                "case_id",
+                "tag",
+                "pre_op_note",
+                "medications",
+                "admission",
+                "location",
+                "managing_group",
+                "planned_post_op_level",
+                "label",
+                "label_reasons",
+                "your_label",
+                "agree_yes_no",
+                "note",
+            ]
+        )
+        for c in sample:
+            w.writerow(
+                [
+                    c["case_id"],
+                    c["tag"],
+                    c["pre_op_note"],
+                    ", ".join(c["medications"]),
+                    c["admission"],
+                    c["location"],
+                    c["managing_group"],
+                    c["planned_post_op_level"],
+                    c["label"],
+                    " ".join(c["label_reasons"]),
+                    "",
+                    "",
+                    "",
+                ]
+            )
+
+
+def print_summary(cases):
     print("labels:", dict(Counter(c["label"] for c in cases)))
     print("routes:", dict(Counter(c["expected_route"] for c in cases)))
     print("tags:", dict(sorted(Counter(c["tag"] for c in cases).items())))

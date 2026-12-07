@@ -7,6 +7,9 @@ models:
     input_per_million: 0.10
     output_per_million: 0.50
     max_tokens: 1024
+    # Approved by the Developer 2026-12-06 (rule J4 from the E6 run: 3x the slowest call,
+    # 1.72 s, rounded up, floor 30 s). See docs/devlog/2026-12-05-container-e6-timing.md.
+    timeout_seconds: 30
   # Router amendment 1: a cheap second model through OpenRouter, for the evaluation harness
   # only (the web app refuses an OpenRouter default). Prices from November 2026 sources,
   # unverified: check https://openrouter.ai/openai/gpt-oss-20b on the day. Needs

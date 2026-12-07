@@ -1,6 +1,6 @@
 # P01: supporting services in laptop k3s
 
-- **Status:** Draft, written by Claude under the [durable workflows plan](../plans/durable-workflows.md) (P01 tasks 2 and 3), which says to build without waiting. The Developer reviews it in the phase PR.
+- **Status:** Approved by the Developer on 2026-12-06. Was a draft, written by Claude under the [durable workflows plan](../plans/durable-workflows.md) (P01 tasks 2 and 3), which says to build without waiting. The Developer reviews it in the phase PR.
 - **Drafted:** 2026-12-06.
 - **Builds on:** [containers E3](containerize-e3-kubernetes.md) and its [runbook](../../k8s/README.md).
 
