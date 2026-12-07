@@ -53,7 +53,7 @@ class Rig:
         return sqlite3.connect(self.router_log).execute("SELECT COUNT(*) FROM calls").fetchone()[0]
 
 
-async def _rig(tmp_path: Path, converter=None) -> AsyncIterator[Rig]:
+async def _rig(tmp_path: Path, converter=None, spend=None) -> AsyncIterator[Rig]:
     try:
         kwargs = {"data_converter": converter} if converter else {}
         env = await WorkflowEnvironment.start_time_skipping(**kwargs)
@@ -66,6 +66,7 @@ async def _rig(tmp_path: Path, converter=None) -> AsyncIterator[Rig]:
         router_config=load_router_config(ROOT / "config" / "models.yaml"),
         router_log=router_log,
         complete_triage=fake_triage_completion, complete_parse=fake_parse_completion,
+        spend=spend,
     )
     pool = ThreadPoolExecutor(8)
     clinical = Worker(env.client, task_queue=CLINICAL_QUEUE, workflows=WORKFLOWS,
@@ -238,3 +239,30 @@ async def test_a_fresh_history_replays(rig):
     handle = await start_case(rig, MODEL_CASES[0], FAST)
     await handle.result()
     await Replayer(workflows=WORKFLOWS).replay_workflow(await handle.fetch_history())
+
+
+# --- P05 (docs/specs/cost-tracking.md rules 2 and 4) ----------------------------------------
+
+async def test_per_case_cost_limit_stops_model_calls_and_sends_to_review(rig):
+    settings = CaseSettings(cost_limit_usd=0.000001, reminder_after_s=60,
+                            escalate_after_s=120, deadline_after_s=180)
+    handle = await start_case(rig, MODEL_CASES[0], settings)
+    status = await wait_for_review(handle)
+    await handle.execute_update(CaseTriageWorkflow.review,
+                                ReviewInput(status["hospitalist"], "confirm"))
+    outcome = await handle.result()
+    assert (outcome.stop_reason, outcome.model_calls, outcome.model_label) == (
+        "cost_limit", 1, "Maybe")
+    assert rig.model_calls() == 1  # the parse call was never made
+    assert outcome.review_status == "reviewed"
+
+
+async def test_spend_cap_sends_the_case_to_review_with_no_model_call(tmp_path):
+    from scia.router.spend import SpendLedger
+    ledger = SpendLedger(tmp_path / "spend.json", cap_usd=5.0)
+    ledger.add(ledger.today(), "anthropic", 5.0)
+    async for rig in _rig(tmp_path, spend=ledger):
+        outcome = await (await start_case(rig, MODEL_CASES[0], FAST)).result()
+        assert (outcome.stop_reason, outcome.model_calls) == ("spend_cap", 0)
+        assert (outcome.failed_step, outcome.model_label) == ("llm_triage", "Maybe")
+        assert rig.model_calls() == 0

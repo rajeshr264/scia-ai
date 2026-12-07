@@ -32,6 +32,10 @@ A hospital asks what the automation costs per case before it asks how clever it 
 
 **Proposed: model routing is backlog.** Routing between models waits for the model evals (plan Part D, bake-off B2). Before routing, those evals must show, on the 200 labeled cases: accuracy, sensitivity and specificity per group; the parse-failure rate; cost per case; latency p50 and p95.
 
+### Update, 2026-12-07: built in P05
+
+Drafted by Claude; the Developer reviews it. Cost tracking (options B, 1 to 5 above) is built: [cost-tracking spec](../specs/cost-tracking.md). The per-case limit and the daily cap each send a case to review with label Maybe (`stop_reason` `cost_limit` or `spend_cap`). `scripts/cost_report.py` gives cost per case, step and run, and checks that the totals add up. One finding from the P04 crash run: a model call cut off by a crash leaves no router row, so the report also counts **unlogged attempts** from gaps in attempt numbers (5 in that run). With a real model those calls may still be billed. **Model routing stays Proposed** until the model evals (plan Part D, B2) show, on the 200 labeled cases: accuracy, sensitivity and specificity per group; the parse-failure rate; cost per case; latency p50 and p95.
+
 ## What follows from it
 
 - P05 builds the cost report and the per-case limit; P07 counts the extra cost of repeated calls in each drill.

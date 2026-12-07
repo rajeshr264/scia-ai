@@ -21,6 +21,7 @@ import litellm
 import litellm._logging
 import yaml
 
+from scia.router.spend import SpendLedger
 from scia.store.db import Target, connect, init_postgres, is_postgres
 
 SCHEMA = """
@@ -263,8 +264,10 @@ def call_model(
     model: str | None = None,
     complete: Callable[..., Any] = litellm.completion,
     clock: Callable[[], float] = time.perf_counter,
+    spend: SpendLedger | None = None,
 ) -> ModelReply:
-    """Pick the model, call it, write one log row, return the reply."""
+    """Pick the model, call it, write one log row, return the reply. With a spend ledger
+    (P05, cost-tracking spec rule 3): refuse when today is at the cap, add the cost after."""
     # 6a. Empty request_id: ValueError. Alias = model or config.default; unknown: ValueError.
     if not request_id:
         raise ValueError("request_id must not be empty")
@@ -272,6 +275,9 @@ def call_model(
     if alias not in config.models:
         raise ValueError(f"Unknown model alias {alias!r}")
     chosen = config.models[alias]
+    day = SpendLedger.today()
+    if spend is not None:
+        spend.check(day)  # raises SpendCapReached before anything is sent
 
     # 6b. Note the start time as ISO UTC text ending in Z, and start = clock().
     started_at = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -321,6 +327,9 @@ def call_model(
     seconds = clock() - start
     text, tool_calls, stop_reason, input_tokens, output_tokens = _parse_reply(response)
     cost = cost_usd(chosen, input_tokens, output_tokens)
+    if spend is not None:
+        spend.add(day, "openrouter" if is_openrouter(chosen)
+                  else chosen.litellm_name.split("/")[0], cost)
 
     # 6g. Write the ok row, then return the ModelReply.
     _write_row(db_path, row | {

@@ -19,6 +19,7 @@ from scia.router.router import (
     init_router_db,
     load_router_config,
 )
+from scia.router.spend import SpendCapReached, SpendLedger
 from scia.store.db import Target
 from scia.triage import rules, store
 from scia.triage.fake import fake_parse_completion, fake_triage_completion
@@ -44,13 +45,14 @@ def load_cases(path: Path) -> dict[str, dict[str, Any]]:
 class TriageActivities:
     def __init__(self, store: Target, cases_path: Path, router_config: RouterConfig,
                  router_log: Target, complete_triage: Callable[..., Any],
-                 complete_parse: Callable[..., Any]) -> None:
+                 complete_parse: Callable[..., Any], spend: SpendLedger | None = None) -> None:
         self.store = store
         self.cases = load_cases(cases_path)
         self.router_config = router_config
         self.router_log = router_log
         self.complete_triage = complete_triage
         self.complete_parse = complete_parse
+        self.spend = spend  # P05: the daily cap; None with the fake model
         init_router_db(router_log)
 
     @classmethod
@@ -71,6 +73,8 @@ class TriageActivities:
             router_log=url or data_dir / "router.db",
             complete_triage=fake_triage_completion if fake else litellm.completion,
             complete_parse=fake_parse_completion if fake else litellm.completion,
+            spend=None if fake else SpendLedger(Path(environ.get(
+                "SCIA_SPEND_FILE", data_dir / "spend.json"))),
         )
 
     def clinical(self) -> list[Callable[..., Any]]:
@@ -88,9 +92,13 @@ class TriageActivities:
     def _call(self, step: ModelStepInput, messages: list[dict[str, str]],
               complete: Callable[..., Any]) -> tuple[Any, int]:
         attempt = activity.info().attempt
-        reply = call_model(self.router_config, self.router_log,  # type: ignore[arg-type]
-                           f"{step.workflow_id}/{step.step}/{attempt}", messages,
-                           complete=complete)
+        try:
+            reply = call_model(self.router_config, self.router_log,  # type: ignore[arg-type]
+                               f"{step.workflow_id}/{step.step}/{attempt}", messages,
+                               complete=complete, spend=self.spend)
+        except SpendCapReached as err:  # spec rule 4: no retry can help today
+            raise ApplicationError(str(err), type="SpendCapReached",
+                                   non_retryable=True) from None
         if step.fail:  # a drill: the call was made and paid for, then the step fails
             raise ApplicationError(f"injected failure in {step.step} (drill)",
                                    type="InjectedFailure")
