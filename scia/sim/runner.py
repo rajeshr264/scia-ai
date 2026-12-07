@@ -766,6 +766,37 @@ def _at_most_one_extra_attempt(ev: Evidence, _: SimConfig) -> tuple[bool, str]:
                       f" over 2: {over or 'none'}")
 
 
+def _extra_attempts_lost_to_cut_pod(ev: Evidence, _: SimConfig) -> tuple[bool, str]:
+    """A one-way cut lets the pod still receive tasks through polls it sent before the cut,
+    so it can swallow more than one attempt. The bound: every attempt but the last ran on the
+    cut pod while it was cut, and the last one finished."""
+    f = ev.ctx.fault
+    starts: dict[tuple[str, str], dict[int, tuple[str, str]]] = defaultdict(dict)
+    ends = set()
+    for wid, step, attempt, event, at, pod in ev.events:
+        key = (ev.case_of(wid), step)
+        if event == "start":
+            starts[key].setdefault(attempt, (pod, at))
+        else:
+            ends.add((*key, attempt))
+    bad, lost = [], []
+    for (case_id, step), tries in starts.items():
+        last = max(tries)
+        for n, (pod, at) in tries.items():
+            if n == last:
+                if (case_id, step, n) not in ends:
+                    bad.append(f"{case_id}:{step}:{n} never finished")
+            elif pod == f["pod"] and f["cut_at"] <= at <= f["healed_at"]:
+                lost.append(f"{case_id}:{step}:{n}")
+            elif not (pod == f["pod"] and at < f["cut_at"]):
+                bad.append(f"{case_id}:{step}:{n} retried off the cut pod")
+    other = {c: max(h.get("attempts", {}).values() or [1]) for c, h in ev.history.items()
+             if any(v > 1 for k, v in h.get("attempts", {}).items() if not k.startswith("llm"))}
+    return not bad and not other, (
+        f"attempts the cut pod swallowed while cut: {len(lost)} ({lost}); "
+        f"other retries: {bad or 'none'}; non-model steps retried: {other or 'none'}")
+
+
 def _span_shows_attempt_2(ev: Evidence, _: SimConfig) -> tuple[bool, str]:
     case = ev.ctx.fault["kills"][0]["case"]
     step = ev.ctx.fault["kills"][0]["step"]
@@ -986,6 +1017,7 @@ def _partitioned_pod_stalled_then_recovered(ev: Evidence, _: SimConfig) -> tuple
 
 CHECKS = {
     "all_closed": _all_closed, "no_duplicate_effects": _no_duplicate_effects,
+    "extra_attempts_lost_to_cut_pod": _extra_attempts_lost_to_cut_pod,
     "killed_once": _killed_once, "killed_twice": _killed_twice,
     "at_most_one_extra_attempt": _at_most_one_extra_attempt,
     "span_shows_attempt_2": _span_shows_attempt_2,

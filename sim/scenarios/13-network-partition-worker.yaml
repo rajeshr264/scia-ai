@@ -2,4 +2,4 @@ name: network-partition-worker
 what: Cut one scia-llm pod's network to Temporal with a NetworkPolicy, then heal it.
 load: {mode: batch, cases: 6, after_fault: 4}
 fault: {kind: partition, point: mid_call, step: llm_triage, target: scia-llm, seconds: 60}
-checks: [all_closed, no_duplicate_effects, partitioned_pod_stalled_then_recovered, at_most_one_extra_attempt]
+checks: [all_closed, no_duplicate_effects, partitioned_pod_stalled_then_recovered, extra_attempts_lost_to_cut_pod]

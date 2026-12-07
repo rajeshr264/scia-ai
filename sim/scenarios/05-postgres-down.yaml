@@ -1,6 +1,6 @@
 name: postgres-down
 what: Stop Postgres while every case is about to write; ask the web chat during the outage.
 load: {mode: batch, cases: 10}
-clinicians: {confirm: 0.5, never: 0.5}
+clinicians: {never: 1.0}  # the outage outlasts the 60 s review window: an answer would race the timers
 fault: {kind: postgres_down, seconds: 60, hold_s: 30}
 checks: [all_closed, no_duplicate_effects, writes_retried, web_chat_fails_closed]
