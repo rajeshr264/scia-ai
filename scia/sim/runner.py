@@ -863,12 +863,31 @@ def _outage_cases_model_unavailable(ev: Evidence, _: SimConfig) -> tuple[bool, s
                 "sent to a person as model_unavailable, label Maybe")
 
 
+def _attempt_gaps(ev: Evidence, step: str, cases: list[str]) -> tuple[list, list]:
+    """Seconds between the starts of attempts 1 and 2, and 2 and 3, per case."""
+    starts: dict[tuple[str, int], str] = {}
+    for wid, st, attempt, event, at, _ in ev.events:
+        if st == step and event == "start":
+            starts.setdefault((ev.case_of(wid), attempt), at)
+    first, second = [], []
+    for case_id in cases:
+        if (case_id, 3) in starts:
+            first.append(seconds_between(starts[(case_id, 1)], starts[(case_id, 2)]))
+            second.append(seconds_between(starts[(case_id, 2)], starts[(case_id, 3)]))
+    return first, second
+
+
 def _retried_with_backoff(ev: Evidence, _: SimConfig) -> tuple[bool, str]:
     per = {c: sorted(a) for (c, s), a in ev.model_attempts().items()
            if c in ev.ctx.first and s == "llm_triage"}
     errors = Counter(c["error_type"] for c in ev.calls if c["status"] == "error")
-    ok = all(a == [1, 2, 3] for a in per.values()) and len(per) == len(ev.ctx.first)
-    return ok, f"each outage case tried 3 times (1 s, then 2 s apart); errors {dict(errors)}"
+    gaps1, gaps2 = _attempt_gaps(ev, "llm_triage", ev.ctx.first)
+    ok = (all(a == [1, 2, 3] for a in per.values()) and len(per) == len(ev.ctx.first)
+          and len(gaps1) == len(per) and min(gaps1) >= 0.9 and min(gaps2) >= 1.8)
+    return ok, (f"each outage case tried 3 times; gap before attempt 2 min "
+                f"{min(gaps1, default=0):.1f} s, before attempt 3 min "
+                f"{min(gaps2, default=0):.1f} s (policy 1 s, then 2 s); router error rows "
+                f"{dict(errors)}")
 
 
 def _recovered_after_outage(ev: Evidence, _: SimConfig) -> tuple[bool, str]:
