@@ -1,0 +1,4350 @@
+{
+ "result": {
+  "resourceSpans": [
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "service.instance.id",
+       "value": {
+        "stringValue": "f619e7a5-7214-4a42-bc4d-663b0ea45b7d"
+       }
+      },
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "scia-worker-scia-clinical"
+       }
+      },
+      {
+       "key": "telemetry.sdk.language",
+       "value": {
+        "stringValue": "python"
+       }
+      },
+      {
+       "key": "telemetry.sdk.name",
+       "value": {
+        "stringValue": "opentelemetry"
+       }
+      },
+      {
+       "key": "telemetry.sdk.version",
+       "value": {
+        "stringValue": "1.46.1"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "scia.triage"
+      },
+      "spans": [
+       {
+        "attributes": [
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-146"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "load_case"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-146"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022250287897",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.load_case",
+        "parentSpanId": "a81cf807bca3625b",
+        "spanId": "90e31afd96be9ecd",
+        "startTimeUnixNano": "1796668022250251315",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-012"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "load_case"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-012"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022309288518",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.load_case",
+        "parentSpanId": "b09e6800db672fef",
+        "spanId": "55148e29ac9d6008",
+        "startTimeUnixNano": "1796668022309272227",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-018"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "load_case"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-018"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022359788617",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.load_case",
+        "parentSpanId": "5545ce9f07ae3a29",
+        "spanId": "ab4db1d6e90b3e5f",
+        "startTimeUnixNano": "1796668022359769034",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-111"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "load_case"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-111"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022387539520",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.load_case",
+        "parentSpanId": "e0b0e0881970f888",
+        "spanId": "3f07cdf533d790b3",
+        "startTimeUnixNano": "1796668022387516062",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-013"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "load_case"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-013"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022436480104",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.load_case",
+        "parentSpanId": "2e9505669ec409dd",
+        "spanId": "e6830103c55b07a9",
+        "startTimeUnixNano": "1796668022436466271",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-070"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "load_case"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-070"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022511599326",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.load_case",
+        "parentSpanId": "9b59d31df4d8264a",
+        "spanId": "1ed92d83915a68a4",
+        "startTimeUnixNano": "1796668022511576576",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       }
+      ]
+     },
+     {
+      "scope": {
+       "name": "temporalio.contrib.opentelemetry._otel_interceptor"
+      },
+      "spans": [
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5da6-7ef5-a6f1-4e2435fb8675"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-nightly-SCM-146"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=016f487098c6d04b is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022238748969",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartChildWorkflow:CaseTriageWorkflow",
+        "parentSpanId": "016f487098c6d04b",
+        "spanId": "574790ac0224bef2",
+        "startTimeUnixNano": "1796668022208875394",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5dc7-7ae5-9119-674287c466e5"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-146"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=3f2b32bdd558db38 is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022243855798",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:load_case",
+        "parentSpanId": "3f2b32bdd558db38",
+        "spanId": "c31c1f91f56d45b7",
+        "startTimeUnixNano": "1796668022243750259",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "1"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5dc7-7ae5-9119-674287c466e5"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-146"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022250373354",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:load_case",
+        "parentSpanId": "c31c1f91f56d45b7",
+        "spanId": "a81cf807bca3625b",
+        "startTimeUnixNano": "1796668022250073484",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5da6-7ef5-a6f1-4e2435fb8675"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-nightly-SCM-146"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=016f487098c6d04b is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022278468001",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartChildWorkflow:CaseTriageWorkflow",
+        "parentSpanId": "016f487098c6d04b",
+        "spanId": "92f40d1d8abe3c50",
+        "startTimeUnixNano": "1796668022238965548",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5dc7-7ae5-9119-674287c466e5"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-146"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=3f2b32bdd558db38 is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022282814802",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:llm_triage",
+        "parentSpanId": "3f2b32bdd558db38",
+        "spanId": "92a3611759ec8882",
+        "startTimeUnixNano": "1796668022282708179",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5de3-71e7-b9f0-76752dfa3b43"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-012"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=7cdf48da49a2ead5 is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022295704666",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:load_case",
+        "parentSpanId": "7cdf48da49a2ead5",
+        "spanId": "9830f2118daf15c0",
+        "startTimeUnixNano": "1796668022295601585",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "1"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5de3-71e7-b9f0-76752dfa3b43"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-012"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022309350642",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:load_case",
+        "parentSpanId": "9830f2118daf15c0",
+        "spanId": "b09e6800db672fef",
+        "startTimeUnixNano": "1796668022309114438",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5da6-7ef5-a6f1-4e2435fb8675"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-nightly-SCM-146"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=016f487098c6d04b is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022317755791",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartChildWorkflow:CaseTriageWorkflow",
+        "parentSpanId": "016f487098c6d04b",
+        "spanId": "f70598375a76b89f",
+        "startTimeUnixNano": "1796668022278661373",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5de3-71e7-b9f0-76752dfa3b43"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-012"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=7cdf48da49a2ead5 is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022336413432",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:llm_triage",
+        "parentSpanId": "7cdf48da49a2ead5",
+        "spanId": "160e82d7c6eb0276",
+        "startTimeUnixNano": "1796668022336311725",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5e0e-7319-becf-5271eb54c018"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-018"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=c9b49694a14402ba is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022343589560",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:load_case",
+        "parentSpanId": "c9b49694a14402ba",
+        "spanId": "a901b47cd05df896",
+        "startTimeUnixNano": "1796668022343484020",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "1"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5e0e-7319-becf-5271eb54c018"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-018"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022359852325",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:load_case",
+        "parentSpanId": "a901b47cd05df896",
+        "spanId": "5545ce9f07ae3a29",
+        "startTimeUnixNano": "1796668022359661120",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5da6-7ef5-a6f1-4e2435fb8675"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-nightly-SCM-146"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=016f487098c6d04b is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022369084334",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartChildWorkflow:CaseTriageWorkflow",
+        "parentSpanId": "016f487098c6d04b",
+        "spanId": "c360cf31e8407737",
+        "startTimeUnixNano": "1796668022317941079",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5e3a-7f2e-8617-c7b4f879c33c"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-111"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=958d2be59bc15c65 is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022382092571",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:load_case",
+        "parentSpanId": "958d2be59bc15c65",
+        "spanId": "c6a83b50875fe398",
+        "startTimeUnixNano": "1796668022381945574",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5e0e-7319-becf-5271eb54c018"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-018"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=c9b49694a14402ba is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022383270968",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:llm_triage",
+        "parentSpanId": "c9b49694a14402ba",
+        "spanId": "53ce58e5a8ee786e",
+        "startTimeUnixNano": "1796668022383189136",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "1"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5e3a-7f2e-8617-c7b4f879c33c"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-111"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022387593686",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:load_case",
+        "parentSpanId": "c6a83b50875fe398",
+        "spanId": "e0b0e0881970f888",
+        "startTimeUnixNano": "1796668022387385439",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5e3a-7f2e-8617-c7b4f879c33c"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-111"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=958d2be59bc15c65 is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022419580600",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:llm_triage",
+        "parentSpanId": "958d2be59bc15c65",
+        "spanId": "70f7e9ef41edeccf",
+        "startTimeUnixNano": "1796668022419483143",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5da6-7ef5-a6f1-4e2435fb8675"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-nightly-SCM-146"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=016f487098c6d04b is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022424016691",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartChildWorkflow:CaseTriageWorkflow",
+        "parentSpanId": "016f487098c6d04b",
+        "spanId": "3d299e634d7e26df",
+        "startTimeUnixNano": "1796668022369227998",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5e70-746d-8f95-61c04c9e952b"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-013"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=f8704fda65c0b172 is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022428900733",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:load_case",
+        "parentSpanId": "f8704fda65c0b172",
+        "spanId": "1592c976f8a676fc",
+        "startTimeUnixNano": "1796668022428813026",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "1"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5e70-746d-8f95-61c04c9e952b"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-013"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022436540686",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:load_case",
+        "parentSpanId": "1592c976f8a676fc",
+        "spanId": "2e9505669ec409dd",
+        "startTimeUnixNano": "1796668022436329023",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5da6-7ef5-a6f1-4e2435fb8675"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-nightly-SCM-146"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=016f487098c6d04b is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022496182005",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartChildWorkflow:CaseTriageWorkflow",
+        "parentSpanId": "016f487098c6d04b",
+        "spanId": "f85881b3eccc185b",
+        "startTimeUnixNano": "1796668022424146606",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5e70-746d-8f95-61c04c9e952b"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-013"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=f8704fda65c0b172 is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022498971374",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:llm_triage",
+        "parentSpanId": "f8704fda65c0b172",
+        "spanId": "def12d7f7244bfb8",
+        "startTimeUnixNano": "1796668022498871834",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5eab-7632-9b54-851bf4308595"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-070"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=c3839591180dc7da is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022504386865",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:load_case",
+        "parentSpanId": "c3839591180dc7da",
+        "spanId": "f19ba7272303fdc0",
+        "startTimeUnixNano": "1796668022504310533",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "1"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5eab-7632-9b54-851bf4308595"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-070"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022511650742",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:load_case",
+        "parentSpanId": "f19ba7272303fdc0",
+        "spanId": "9b59d31df4d8264a",
+        "startTimeUnixNano": "1796668022511452328",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5eab-7632-9b54-851bf4308595"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-070"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=c3839591180dc7da is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668022548257869",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:llm_triage",
+        "parentSpanId": "c3839591180dc7da",
+        "spanId": "38aeb21dc1ef7ae0",
+        "startTimeUnixNano": "1796668022548159412",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5dc7-7ae5-9119-674287c466e5"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-146"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=3f2b32bdd558db38 is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668024347417751",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:llm_parse",
+        "parentSpanId": "3f2b32bdd558db38",
+        "spanId": "ba0c8e7efac74f51",
+        "startTimeUnixNano": "1796668024347276961",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5e0e-7319-becf-5271eb54c018"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-018"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=c9b49694a14402ba is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668024444946975",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:llm_parse",
+        "parentSpanId": "c9b49694a14402ba",
+        "spanId": "511439d5db7c732e",
+        "startTimeUnixNano": "1796668024444815102",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5e70-746d-8f95-61c04c9e952b"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-013"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=f8704fda65c0b172 is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668024589476738",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:llm_parse",
+        "parentSpanId": "f8704fda65c0b172",
+        "spanId": "449f4ae7b96606d2",
+        "startTimeUnixNano": "1796668024589334074",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5de3-71e7-b9f0-76752dfa3b43"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-012"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=7cdf48da49a2ead5 is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668024619287942",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:llm_parse",
+        "parentSpanId": "7cdf48da49a2ead5",
+        "spanId": "13b55b25d03db05b",
+        "startTimeUnixNano": "1796668024619172860",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5e3a-7f2e-8617-c7b4f879c33c"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-111"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=958d2be59bc15c65 is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668024627078102",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:llm_parse",
+        "parentSpanId": "958d2be59bc15c65",
+        "spanId": "819cddf8e9c93f89",
+        "startTimeUnixNano": "1796668024626969687",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5eab-7632-9b54-851bf4308595"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-070"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=c3839591180dc7da is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668024646459690",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:llm_parse",
+        "parentSpanId": "c3839591180dc7da",
+        "spanId": "f7e35b859f80f387",
+        "startTimeUnixNano": "1796668024646349484",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "service.instance.id",
+       "value": {
+        "stringValue": "6fa42dac-4573-48ad-b9d6-2428dcbb2f0c"
+       }
+      },
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "scia-worker-scia-llm"
+       }
+      },
+      {
+       "key": "telemetry.sdk.language",
+       "value": {
+        "stringValue": "python"
+       }
+      },
+      {
+       "key": "telemetry.sdk.name",
+       "value": {
+        "stringValue": "opentelemetry"
+       }
+      },
+      {
+       "key": "telemetry.sdk.version",
+       "value": {
+        "stringValue": "1.46.1"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "scia.triage"
+      },
+      "spans": [
+       {
+        "attributes": [
+         {
+          "key": "gen_ai.request.model",
+          "value": {
+           "stringValue": "anthropic/claude-haiku-5-5"
+          }
+         },
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-146"
+          }
+         },
+         {
+          "key": "scia.cost_usd",
+          "value": {
+           "doubleValue": 1.1000000000000001e-05
+          }
+         },
+         {
+          "key": "scia.input_tokens",
+          "value": {
+           "intValue": "10"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.output_tokens",
+          "value": {
+           "intValue": "20"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "llm_triage"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-146"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668024337328671",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.llm_triage",
+        "parentSpanId": "792e55095d8c3cb8",
+        "spanId": "b9f4e0402df741ba",
+        "startTimeUnixNano": "1796668022299274772",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "gen_ai.request.model",
+          "value": {
+           "stringValue": "anthropic/claude-haiku-5-5"
+          }
+         },
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-018"
+          }
+         },
+         {
+          "key": "scia.cost_usd",
+          "value": {
+           "doubleValue": 1.1000000000000001e-05
+          }
+         },
+         {
+          "key": "scia.input_tokens",
+          "value": {
+           "intValue": "10"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.output_tokens",
+          "value": {
+           "intValue": "20"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "llm_triage"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-018"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668024434697440",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.llm_triage",
+        "parentSpanId": "0b0d353c6e5c96d4",
+        "spanId": "64f1fc144c1f53c2",
+        "startTimeUnixNano": "1796668022404682062",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "gen_ai.request.model",
+          "value": {
+           "stringValue": "anthropic/claude-haiku-5-5"
+          }
+         },
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-013"
+          }
+         },
+         {
+          "key": "scia.cost_usd",
+          "value": {
+           "doubleValue": 1.1000000000000001e-05
+          }
+         },
+         {
+          "key": "scia.input_tokens",
+          "value": {
+           "intValue": "10"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.output_tokens",
+          "value": {
+           "intValue": "20"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "llm_triage"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-013"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668024576798161",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.llm_triage",
+        "parentSpanId": "45a674732fe010a8",
+        "spanId": "72a39a1923ebb87e",
+        "startTimeUnixNano": "1796668022547975873",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       }
+      ]
+     },
+     {
+      "scope": {
+       "name": "temporalio.contrib.opentelemetry._otel_interceptor"
+      },
+      "spans": [
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "2"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5dc7-7ae5-9119-674287c466e5"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-146"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668024337542376",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:llm_triage",
+        "parentSpanId": "92a3611759ec8882",
+        "spanId": "792e55095d8c3cb8",
+        "startTimeUnixNano": "1796668022298981985",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "2"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5e0e-7319-becf-5271eb54c018"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-018"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668024434840980",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:llm_triage",
+        "parentSpanId": "53ce58e5a8ee786e",
+        "spanId": "0b0d353c6e5c96d4",
+        "startTimeUnixNano": "1796668022404484815",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "2"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5e70-746d-8f95-61c04c9e952b"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-013"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668024576963783",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:llm_triage",
+        "parentSpanId": "def12d7f7244bfb8",
+        "spanId": "45a674732fe010a8",
+        "startTimeUnixNano": "1796668022547799835",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "service.instance.id",
+       "value": {
+        "stringValue": "14b2a3a6-d998-4e77-bffa-74035da0560d"
+       }
+      },
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "scia-worker-scia-llm"
+       }
+      },
+      {
+       "key": "telemetry.sdk.language",
+       "value": {
+        "stringValue": "python"
+       }
+      },
+      {
+       "key": "telemetry.sdk.name",
+       "value": {
+        "stringValue": "opentelemetry"
+       }
+      },
+      {
+       "key": "telemetry.sdk.version",
+       "value": {
+        "stringValue": "1.46.1"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "scia.triage"
+      },
+      "spans": [
+       {
+        "attributes": [
+         {
+          "key": "gen_ai.request.model",
+          "value": {
+           "stringValue": "anthropic/claude-haiku-5-5"
+          }
+         },
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-012"
+          }
+         },
+         {
+          "key": "scia.cost_usd",
+          "value": {
+           "doubleValue": 1.1000000000000001e-05
+          }
+         },
+         {
+          "key": "scia.input_tokens",
+          "value": {
+           "intValue": "10"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.output_tokens",
+          "value": {
+           "intValue": "20"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "llm_triage"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-012"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668024596641325",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.llm_triage",
+        "parentSpanId": "629ab7bc9672a622",
+        "spanId": "06cb7e6dcf426cdc",
+        "startTimeUnixNano": "1796668022350310779",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "gen_ai.request.model",
+          "value": {
+           "stringValue": "anthropic/claude-haiku-5-5"
+          }
+         },
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-111"
+          }
+         },
+         {
+          "key": "scia.cost_usd",
+          "value": {
+           "doubleValue": 1.1000000000000001e-05
+          }
+         },
+         {
+          "key": "scia.input_tokens",
+          "value": {
+           "intValue": "10"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.output_tokens",
+          "value": {
+           "intValue": "20"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "llm_triage"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-111"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668024599921561",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.llm_triage",
+        "parentSpanId": "b437a8925717f7b9",
+        "spanId": "4d682cc1bee71554",
+        "startTimeUnixNano": "1796668022434369223",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "gen_ai.request.model",
+          "value": {
+           "stringValue": "anthropic/claude-haiku-5-5"
+          }
+         },
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-070"
+          }
+         },
+         {
+          "key": "scia.cost_usd",
+          "value": {
+           "doubleValue": 1.1000000000000001e-05
+          }
+         },
+         {
+          "key": "scia.input_tokens",
+          "value": {
+           "intValue": "10"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.output_tokens",
+          "value": {
+           "intValue": "20"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "llm_triage"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-070"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668024628571868",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.llm_triage",
+        "parentSpanId": "e1ec8340540327c8",
+        "spanId": "f052b1debf34a696",
+        "startTimeUnixNano": "1796668022595512773",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       }
+      ]
+     },
+     {
+      "scope": {
+       "name": "temporalio.contrib.opentelemetry._otel_interceptor"
+      },
+      "spans": [
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "2"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5de3-71e7-b9f0-76752dfa3b43"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-012"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668024596757948",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:llm_triage",
+        "parentSpanId": "160e82d7c6eb0276",
+        "spanId": "629ab7bc9672a622",
+        "startTimeUnixNano": "1796668022349998326",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "2"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5e3a-7f2e-8617-c7b4f879c33c"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-111"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668024600016435",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:llm_triage",
+        "parentSpanId": "70f7e9ef41edeccf",
+        "spanId": "b437a8925717f7b9",
+        "startTimeUnixNano": "1796668022434122394",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "2"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5eab-7632-9b54-851bf4308595"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-070"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668024628641534",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:llm_triage",
+        "parentSpanId": "38aeb21dc1ef7ae0",
+        "spanId": "e1ec8340540327c8",
+        "startTimeUnixNano": "1796668022595276527",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "service.instance.id",
+       "value": {
+        "stringValue": "6fa42dac-4573-48ad-b9d6-2428dcbb2f0c"
+       }
+      },
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "scia-worker-scia-llm"
+       }
+      },
+      {
+       "key": "telemetry.sdk.language",
+       "value": {
+        "stringValue": "python"
+       }
+      },
+      {
+       "key": "telemetry.sdk.name",
+       "value": {
+        "stringValue": "opentelemetry"
+       }
+      },
+      {
+       "key": "telemetry.sdk.version",
+       "value": {
+        "stringValue": "1.46.1"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "scia.triage"
+      },
+      "spans": [
+       {
+        "attributes": [
+         {
+          "key": "gen_ai.request.model",
+          "value": {
+           "stringValue": "anthropic/claude-haiku-5-5"
+          }
+         },
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-146"
+          }
+         },
+         {
+          "key": "scia.cost_usd",
+          "value": {
+           "doubleValue": 1.1000000000000001e-05
+          }
+         },
+         {
+          "key": "scia.input_tokens",
+          "value": {
+           "intValue": "10"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.output_tokens",
+          "value": {
+           "intValue": "20"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "llm_parse"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-146"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668026398672542",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.llm_parse",
+        "parentSpanId": "7e299e52a332f78d",
+        "spanId": "dc73ff40525bc61b",
+        "startTimeUnixNano": "1796668024355743360",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "gen_ai.request.model",
+          "value": {
+           "stringValue": "anthropic/claude-haiku-5-5"
+          }
+         },
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-018"
+          }
+         },
+         {
+          "key": "scia.cost_usd",
+          "value": {
+           "doubleValue": 1.1000000000000001e-05
+          }
+         },
+         {
+          "key": "scia.input_tokens",
+          "value": {
+           "intValue": "10"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.output_tokens",
+          "value": {
+           "intValue": "20"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "llm_parse"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-018"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668026483112788",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.llm_parse",
+        "parentSpanId": "9d402464cf1d5be8",
+        "spanId": "4f0cd80e2d67dd8e",
+        "startTimeUnixNano": "1796668024450990165",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "gen_ai.request.model",
+          "value": {
+           "stringValue": "anthropic/claude-haiku-5-5"
+          }
+         },
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-070"
+          }
+         },
+         {
+          "key": "scia.cost_usd",
+          "value": {
+           "doubleValue": 1.1000000000000001e-05
+          }
+         },
+         {
+          "key": "scia.input_tokens",
+          "value": {
+           "intValue": "10"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.output_tokens",
+          "value": {
+           "intValue": "20"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "llm_parse"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-070"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668026688042965",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.llm_parse",
+        "parentSpanId": "e52e4efb639c62a5",
+        "spanId": "b2241f751e9468f7",
+        "startTimeUnixNano": "1796668024654391806",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       }
+      ]
+     },
+     {
+      "scope": {
+       "name": "temporalio.contrib.opentelemetry._otel_interceptor"
+      },
+      "spans": [
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "3"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5dc7-7ae5-9119-674287c466e5"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-146"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668026398854123",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:llm_parse",
+        "parentSpanId": "ba0c8e7efac74f51",
+        "spanId": "7e299e52a332f78d",
+        "startTimeUnixNano": "1796668024355568738",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "3"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5e0e-7319-becf-5271eb54c018"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-018"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668026483258869",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:llm_parse",
+        "parentSpanId": "511439d5db7c732e",
+        "spanId": "9d402464cf1d5be8",
+        "startTimeUnixNano": "1796668024450829501",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "3"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5eab-7632-9b54-851bf4308595"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-070"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668026688308502",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:llm_parse",
+        "parentSpanId": "f7e35b859f80f387",
+        "spanId": "e52e4efb639c62a5",
+        "startTimeUnixNano": "1796668024654221434",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "service.instance.id",
+       "value": {
+        "stringValue": "14b2a3a6-d998-4e77-bffa-74035da0560d"
+       }
+      },
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "scia-worker-scia-llm"
+       }
+      },
+      {
+       "key": "telemetry.sdk.language",
+       "value": {
+        "stringValue": "python"
+       }
+      },
+      {
+       "key": "telemetry.sdk.name",
+       "value": {
+        "stringValue": "opentelemetry"
+       }
+      },
+      {
+       "key": "telemetry.sdk.version",
+       "value": {
+        "stringValue": "1.46.1"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "scia.triage"
+      },
+      "spans": [
+       {
+        "attributes": [
+         {
+          "key": "gen_ai.request.model",
+          "value": {
+           "stringValue": "anthropic/claude-haiku-5-5"
+          }
+         },
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-013"
+          }
+         },
+         {
+          "key": "scia.cost_usd",
+          "value": {
+           "doubleValue": 1.1000000000000001e-05
+          }
+         },
+         {
+          "key": "scia.input_tokens",
+          "value": {
+           "intValue": "10"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.output_tokens",
+          "value": {
+           "intValue": "20"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "llm_parse"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-013"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668026642153737",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.llm_parse",
+        "parentSpanId": "ee3bf0bb61e9c00d",
+        "spanId": "e10e89e955f344a3",
+        "startTimeUnixNano": "1796668024599569984",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "gen_ai.request.model",
+          "value": {
+           "stringValue": "anthropic/claude-haiku-5-5"
+          }
+         },
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-012"
+          }
+         },
+         {
+          "key": "scia.cost_usd",
+          "value": {
+           "doubleValue": 1.1000000000000001e-05
+          }
+         },
+         {
+          "key": "scia.input_tokens",
+          "value": {
+           "intValue": "10"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.output_tokens",
+          "value": {
+           "intValue": "20"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "llm_parse"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-012"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668026662066069",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.llm_parse",
+        "parentSpanId": "f337613d00cca0ca",
+        "spanId": "a76188fa4da4b6c2",
+        "startTimeUnixNano": "1796668024628346164",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "gen_ai.request.model",
+          "value": {
+           "stringValue": "anthropic/claude-haiku-5-5"
+          }
+         },
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-111"
+          }
+         },
+         {
+          "key": "scia.cost_usd",
+          "value": {
+           "doubleValue": 1.1000000000000001e-05
+          }
+         },
+         {
+          "key": "scia.input_tokens",
+          "value": {
+           "intValue": "10"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.output_tokens",
+          "value": {
+           "intValue": "20"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "llm_parse"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-111"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668026706640819",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.llm_parse",
+        "parentSpanId": "f1709913d4b91ef7",
+        "spanId": "3d1cb606162ef314",
+        "startTimeUnixNano": "1796668024640393835",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       }
+      ]
+     },
+     {
+      "scope": {
+       "name": "temporalio.contrib.opentelemetry._otel_interceptor"
+      },
+      "spans": [
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "3"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5e70-746d-8f95-61c04c9e952b"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-013"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668026645292934",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:llm_parse",
+        "parentSpanId": "449f4ae7b96606d2",
+        "spanId": "ee3bf0bb61e9c00d",
+        "startTimeUnixNano": "1796668024599368862",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "3"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5de3-71e7-b9f0-76752dfa3b43"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-012"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668026662258941",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:llm_parse",
+        "parentSpanId": "13b55b25d03db05b",
+        "spanId": "f337613d00cca0ca",
+        "startTimeUnixNano": "1796668024628206249",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "3"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5e3a-7f2e-8617-c7b4f879c33c"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-111"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668026706825191",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:llm_parse",
+        "parentSpanId": "819cddf8e9c93f89",
+        "spanId": "f1709913d4b91ef7",
+        "startTimeUnixNano": "1796668024640257045",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "service.instance.id",
+       "value": {
+        "stringValue": "4278312f-bef0-439f-bf44-52f42a336024"
+       }
+      },
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "scia-worker-scia-clinical"
+       }
+      },
+      {
+       "key": "telemetry.sdk.language",
+       "value": {
+        "stringValue": "python"
+       }
+      },
+      {
+       "key": "telemetry.sdk.name",
+       "value": {
+        "stringValue": "opentelemetry"
+       }
+      },
+      {
+       "key": "telemetry.sdk.version",
+       "value": {
+        "stringValue": "1.46.1"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "temporalio.contrib.opentelemetry._otel_interceptor"
+      },
+      "spans": [
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5dc7-7ae5-9119-674287c466e5"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-146"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=3f2b32bdd558db38 is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668042281216877",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:notify",
+        "parentSpanId": "3f2b32bdd558db38",
+        "spanId": "0b2dfc36c30b7b0b",
+        "startTimeUnixNano": "1796668042281156753",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "7"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5dc7-7ae5-9119-674287c466e5"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-146"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668042296576755",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:notify",
+        "parentSpanId": "0b2dfc36c30b7b0b",
+        "spanId": "d896de43de5d590c",
+        "startTimeUnixNano": "1796668042287076408",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5e0e-7319-becf-5271eb54c018"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-018"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=c9b49694a14402ba is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668042359601616",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:notify",
+        "parentSpanId": "c9b49694a14402ba",
+        "spanId": "c0a422152d1a20c6",
+        "startTimeUnixNano": "1796668042359540784",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "7"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5e0e-7319-becf-5271eb54c018"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-018"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668042379989122",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:notify",
+        "parentSpanId": "c0a422152d1a20c6",
+        "spanId": "bc29dc5db2e705c7",
+        "startTimeUnixNano": "1796668042367909733",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       }
+      ]
+     },
+     {
+      "scope": {
+       "name": "scia.triage"
+      },
+      "spans": [
+       {
+        "attributes": [
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-146"
+          }
+         },
+         {
+          "key": "scia.kind",
+          "value": {
+           "stringValue": "reminder"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "notify"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-146"
+          }
+         },
+         {
+          "key": "scia.wrote",
+          "value": {
+           "boolValue": true
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668042296462632",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.notify",
+        "parentSpanId": "d896de43de5d590c",
+        "spanId": "ddf455dbcc6ebbf9",
+        "startTimeUnixNano": "1796668042287315362",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-018"
+          }
+         },
+         {
+          "key": "scia.kind",
+          "value": {
+           "stringValue": "reminder"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "notify"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-018"
+          }
+         },
+         {
+          "key": "scia.wrote",
+          "value": {
+           "boolValue": true
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668042379598295",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.notify",
+        "parentSpanId": "bc29dc5db2e705c7",
+        "spanId": "b9940018e1e7f8c1",
+        "startTimeUnixNano": "1796668042368140312",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "service.instance.id",
+       "value": {
+        "stringValue": "ae68a705-36a2-41e5-b003-0965fc7494ae"
+       }
+      },
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "scia-worker-scia-clinical"
+       }
+      },
+      {
+       "key": "telemetry.sdk.language",
+       "value": {
+        "stringValue": "python"
+       }
+      },
+      {
+       "key": "telemetry.sdk.name",
+       "value": {
+        "stringValue": "opentelemetry"
+       }
+      },
+      {
+       "key": "telemetry.sdk.version",
+       "value": {
+        "stringValue": "1.46.1"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "scia.triage"
+      },
+      "spans": [
+       {
+        "attributes": [
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "2"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-012"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "write_result"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-012"
+          }
+         },
+         {
+          "key": "scia.wrote",
+          "value": {
+           "boolValue": false
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668061746990860",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.write_result",
+        "parentSpanId": "89b13fea1f7b3e45",
+        "spanId": "11acb1984347005b",
+        "startTimeUnixNano": "1796668061720201851",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-012"
+          }
+         },
+         {
+          "key": "scia.kind",
+          "value": {
+           "stringValue": "new"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "notify"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-012"
+          }
+         },
+         {
+          "key": "scia.wrote",
+          "value": {
+           "boolValue": true
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668061785061780",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.notify",
+        "parentSpanId": "11a426556943ec02",
+        "spanId": "46986cd6a6248654",
+        "startTimeUnixNano": "1796668061775715881",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-012"
+          }
+         },
+         {
+          "key": "scia.kind",
+          "value": {
+           "stringValue": "reminder"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "notify"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-012"
+          }
+         },
+         {
+          "key": "scia.wrote",
+          "value": {
+           "boolValue": true
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668061812347532",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.notify",
+        "parentSpanId": "447826f25a43f7c9",
+        "spanId": "b3062f81da4c95ae",
+        "startTimeUnixNano": "1796668061802260227",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-146"
+          }
+         },
+         {
+          "key": "scia.kind",
+          "value": {
+           "stringValue": "escalation"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "notify"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-146"
+          }
+         },
+         {
+          "key": "scia.wrote",
+          "value": {
+           "boolValue": true
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668062280028756",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.notify",
+        "parentSpanId": "99de56830a567826",
+        "spanId": "4e9fbc13475b8cf8",
+        "startTimeUnixNano": "1796668062270902770",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-018"
+          }
+         },
+         {
+          "key": "scia.kind",
+          "value": {
+           "stringValue": "escalation"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "notify"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-018"
+          }
+         },
+         {
+          "key": "scia.wrote",
+          "value": {
+           "boolValue": true
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668062376712539",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.notify",
+        "parentSpanId": "34c08359e7ee122a",
+        "spanId": "03aa59563a1071b4",
+        "startTimeUnixNano": "1796668062365843537",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-013"
+          }
+         },
+         {
+          "key": "scia.kind",
+          "value": {
+           "stringValue": "escalation"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "notify"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-013"
+          }
+         },
+         {
+          "key": "scia.wrote",
+          "value": {
+           "boolValue": true
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668062460938802",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.notify",
+        "parentSpanId": "cfe9c601efa1876e",
+        "spanId": "2f858a59099cb8b0",
+        "startTimeUnixNano": "1796668062451426113",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-070"
+          }
+         },
+         {
+          "key": "scia.kind",
+          "value": {
+           "stringValue": "escalation"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "notify"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-070"
+          }
+         },
+         {
+          "key": "scia.wrote",
+          "value": {
+           "boolValue": true
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668062532612464",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.notify",
+        "parentSpanId": "d9be3cc5f7f8997d",
+        "spanId": "a008926ab94702b3",
+        "startTimeUnixNano": "1796668062523196065",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-012"
+          }
+         },
+         {
+          "key": "scia.kind",
+          "value": {
+           "stringValue": "escalation"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "notify"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-012"
+          }
+         },
+         {
+          "key": "scia.wrote",
+          "value": {
+           "boolValue": true
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668062844581144",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.notify",
+        "parentSpanId": "c57b043dd2293358",
+        "spanId": "809bfebf3c561f78",
+        "startTimeUnixNano": "1796668062834521630",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       }
+      ]
+     },
+     {
+      "scope": {
+       "name": "temporalio.contrib.opentelemetry._otel_interceptor"
+      },
+      "spans": [
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "5"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5de3-71e7-b9f0-76752dfa3b43"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-012"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=32d640a7726fb6d8 is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668061747151857",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:write_result",
+        "parentSpanId": "32d640a7726fb6d8",
+        "spanId": "89b13fea1f7b3e45",
+        "startTimeUnixNano": "1796668061714393690",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5de3-71e7-b9f0-76752dfa3b43"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-012"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=7cdf48da49a2ead5 is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668061770014801",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:notify",
+        "parentSpanId": "7cdf48da49a2ead5",
+        "spanId": "b4c341e6becac6ca",
+        "startTimeUnixNano": "1796668061769942219",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "6"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5de3-71e7-b9f0-76752dfa3b43"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-012"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668061785179237",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:notify",
+        "parentSpanId": "b4c341e6becac6ca",
+        "spanId": "11a426556943ec02",
+        "startTimeUnixNano": "1796668061775593799",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5de3-71e7-b9f0-76752dfa3b43"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-012"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=7cdf48da49a2ead5 is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668061796940016",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:notify",
+        "parentSpanId": "7cdf48da49a2ead5",
+        "spanId": "e79250a2bd180c87",
+        "startTimeUnixNano": "1796668061796804893",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "7"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5de3-71e7-b9f0-76752dfa3b43"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-012"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668061812468738",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:notify",
+        "parentSpanId": "e79250a2bd180c87",
+        "spanId": "447826f25a43f7c9",
+        "startTimeUnixNano": "1796668061802085563",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5dc7-7ae5-9119-674287c466e5"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-146"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=3f2b32bdd558db38 is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668062264826112",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:notify",
+        "parentSpanId": "3f2b32bdd558db38",
+        "spanId": "909634bc62e990a6",
+        "startTimeUnixNano": "1796668062264757363",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "8"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5dc7-7ae5-9119-674287c466e5"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-146"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668062280147463",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:notify",
+        "parentSpanId": "909634bc62e990a6",
+        "spanId": "99de56830a567826",
+        "startTimeUnixNano": "1796668062270739106",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5e0e-7319-becf-5271eb54c018"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-018"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=c9b49694a14402ba is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668062359994667",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:notify",
+        "parentSpanId": "c9b49694a14402ba",
+        "spanId": "40a0242d5de87e1e",
+        "startTimeUnixNano": "1796668062359941710",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "8"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5e0e-7319-becf-5271eb54c018"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-018"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668062376834412",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:notify",
+        "parentSpanId": "40a0242d5de87e1e",
+        "spanId": "34c08359e7ee122a",
+        "startTimeUnixNano": "1796668062365699831",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5e70-746d-8f95-61c04c9e952b"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-013"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=f8704fda65c0b172 is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668062445162958",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:notify",
+        "parentSpanId": "f8704fda65c0b172",
+        "spanId": "3f393c7ce353cac4",
+        "startTimeUnixNano": "1796668062445108500",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "8"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5e70-746d-8f95-61c04c9e952b"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-013"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668062461055592",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:notify",
+        "parentSpanId": "3f393c7ce353cac4",
+        "spanId": "cfe9c601efa1876e",
+        "startTimeUnixNano": "1796668062451269448",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5eab-7632-9b54-851bf4308595"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-070"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=c3839591180dc7da is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668062518204682",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:notify",
+        "parentSpanId": "c3839591180dc7da",
+        "spanId": "c68a70908e6ea61c",
+        "startTimeUnixNano": "1796668062518147808",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "8"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5eab-7632-9b54-851bf4308595"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-070"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668062532728087",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:notify",
+        "parentSpanId": "c68a70908e6ea61c",
+        "spanId": "d9be3cc5f7f8997d",
+        "startTimeUnixNano": "1796668062523063900",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5de3-71e7-b9f0-76752dfa3b43"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-012"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=7cdf48da49a2ead5 is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668062828959756",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:notify",
+        "parentSpanId": "7cdf48da49a2ead5",
+        "spanId": "6cce3c87aff2ae84",
+        "startTimeUnixNano": "1796668062828808884",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "8"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5de3-71e7-b9f0-76752dfa3b43"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-012"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668062844698892",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:notify",
+        "parentSpanId": "6cce3c87aff2ae84",
+        "spanId": "c57b043dd2293358",
+        "startTimeUnixNano": "1796668062834367424",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "service.instance.id",
+       "value": {
+        "stringValue": "ae68a705-36a2-41e5-b003-0965fc7494ae"
+       }
+      },
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "scia-worker-scia-clinical"
+       }
+      },
+      {
+       "key": "telemetry.sdk.language",
+       "value": {
+        "stringValue": "python"
+       }
+      },
+      {
+       "key": "telemetry.sdk.name",
+       "value": {
+        "stringValue": "opentelemetry"
+       }
+      },
+      {
+       "key": "telemetry.sdk.version",
+       "value": {
+        "stringValue": "1.46.1"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "scia.triage"
+      },
+      "spans": [
+       {
+        "attributes": [
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "2"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-111"
+          }
+         },
+         {
+          "key": "scia.kind",
+          "value": {
+           "stringValue": "reminder"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "notify"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-111"
+          }
+         },
+         {
+          "key": "scia.wrote",
+          "value": {
+           "boolValue": false
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668073439527168",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.notify",
+        "parentSpanId": "159c1abd46499893",
+        "spanId": "db12d275c5f815db",
+        "startTimeUnixNano": "1796668073422590917",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-111"
+          }
+         },
+         {
+          "key": "scia.kind",
+          "value": {
+           "stringValue": "escalation"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "ok"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "notify"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-111"
+          }
+         },
+         {
+          "key": "scia.wrote",
+          "value": {
+           "boolValue": true
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668073484317634",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.notify",
+        "parentSpanId": "d02e0d64c2be2f34",
+        "spanId": "6a0932ac005e97f6",
+        "startTimeUnixNano": "1796668073474271990",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       }
+      ]
+     },
+     {
+      "scope": {
+       "name": "temporalio.contrib.opentelemetry._otel_interceptor"
+      },
+      "spans": [
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "7"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5e3a-7f2e-8617-c7b4f879c33c"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-111"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=e8d4e007f6ada272 is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668073439702415",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:notify",
+        "parentSpanId": "e8d4e007f6ada272",
+        "spanId": "159c1abd46499893",
+        "startTimeUnixNano": "1796668073422236130",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5e3a-7f2e-8617-c7b4f879c33c"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-111"
+          }
+         },
+         {
+          "key": "@jaeger@warnings",
+          "value": {
+           "arrayValue": {
+            "values": [
+             {
+              "stringValue": "parent span ID=958d2be59bc15c65 is not in the trace; skipping clock skew adjustment"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668073468068498",
+        "flags": 256,
+        "kind": 3,
+        "name": "StartActivity:notify",
+        "parentSpanId": "958d2be59bc15c65",
+        "spanId": "b4154f6ffa5ce8d2",
+        "startTimeUnixNano": "1796668073468006749",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       },
+       {
+        "attributes": [
+         {
+          "key": "temporalActivityID",
+          "value": {
+           "stringValue": "8"
+          }
+         },
+         {
+          "key": "temporalRunID",
+          "value": {
+           "stringValue": "01a251c2-5e3a-7f2e-8617-c7b4f879c33c"
+          }
+         },
+         {
+          "key": "temporalWorkflowID",
+          "value": {
+           "stringValue": "sim-m3m-03-triage-SCM-111"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796668073484439716",
+        "flags": 768,
+        "kind": 2,
+        "name": "RunActivity:notify",
+        "parentSpanId": "b4154f6ffa5ce8d2",
+        "spanId": "d02e0d64c2be2f34",
+        "startTimeUnixNano": "1796668073474141742",
+        "status": {},
+        "traceId": "91163d322b3feca4a5b90afdc5e5d568"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

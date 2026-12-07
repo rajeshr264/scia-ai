@@ -4,22 +4,16 @@ Plan: [durable workflows](../plans/durable-workflows.md), P07 (M3). Spec: [simul
 
 ## Gate runs
 
-Both runs: `uv run scripts/simulate.py --all --seed 7`, with run IDs `m3k` and `m3l`, one after the other.
+Both runs: `uv run scripts/simulate.py --all --seed 7`, with run IDs `m3m` and `m3n`, one after the other.
 
 | Run | Report | Scenarios passed | Workflows started / deduplicated |
 |---|---|---|---|
-| m3k | [report](sim-runs/m3k/report.md) | 13 of 13 | 146 / 0 |
-| m3l | [report](sim-runs/m3l/report.md) | 13 of 13 | 146 / 0 |
+| m3m | [report](sim-runs/m3m/report.md) | 13 of 13 | 146 / 0 |
+| m3n | [report](sim-runs/m3n/report.md) | 13 of 13 | 146 / 0 |
 
-`uv run scripts/sim_compare.py sim-runs/m3k/report.json sim-runs/m3l/report.json` printed **one** difference, so the gate's "empty diff" is **not met**:
+`uv run scripts/sim_compare.py docs/devlog/sim-runs/m3m/report.json docs/devlog/sim-runs/m3n/report.json` printed nothing and exited 0: **the gate is met.** Every check gave the same pass or fail, and every case in all 13 scenarios ended in the same state (labels, review status, escalation level, stop reason, record rows, notices by kind).
 
-```
-network-partition-worker cases SCM-046: {... 'notifies': {'new': 1}} != {... 'notifies': {'new': 1, 'reminder': 1}}
-```
-
-Every check passed in both runs, and every other case in all 13 scenarios ended in the same state. SCM-046 was confirmed in both runs; in m3l it also got a reminder first. Why: which pod gets cut depends on which pod Temporal hands the target call to, not on the seed. In m3l the cut pod swallowed two of SCM-046's model attempts (about 11 s each, the heartbeat timeout plus the call), so the case reached the inbox 26 s after it started, past the 20 s drill reminder. In m3k it lost one attempt and arrived at 15 s. A proposed fix is in [PROGRESS.md](../../PROGRESS.md), for the Developer.
-
-## What each scenario showed (run m3k; m3l matches)
+## What each scenario showed (run m3m; m3n matches)
 
 | # | Scenario | Proof |
 |---|---|---|
@@ -31,13 +25,13 @@ Every check passed in both runs, and every other case in all 13 scenarios ended 
 | 6 | model-rate-limited | Gaps of 1 s then 2 s between attempts in history; at most 10 calls open at once (2 pods x 5 slots); every case got a model label |
 | 7 | model-outage | 5 min outage: 10 of 10 cases to a person as `model_unavailable`, label Maybe, 3 tries each; cases started after the outage got model answers |
 | 8 | bad-model-output | Both cases Maybe, `parse_ok` false |
-| 9 | guard-rejects | Both cases `guard_blocked`, Maybe, sent to a person; the blocked values found 0 times in 10 KB of worker logs and 307 KB of saved traces |
-| 10 | no-reviewer | Reminder at 20.1 s, escalation to the lead at 40.1 s, not reviewed at 60.0 to 60.1 s |
+| 9 | guard-rejects | Both cases `guard_blocked`, Maybe, sent to a person; the blocked values found 0 times in 10 KB of worker logs and 305 KB of saved traces |
+| 10 | no-reviewer | Reminder at 20.3 s, escalation to the lead at 40.3 to 40.4 s, not reviewed at 60.3 to 60.4 s |
 | 11 | deploy-mid-wait | Cases started before the deploy ran only on `v1`; cases after, only on the new build |
 | 12 | burst-20 | Alert silent at 20 open workflows, fires at 21; cap held at 10 |
-| 13 | network-partition-worker | The cut pod's call went to attempt 2 on the other pod after a heartbeat timeout; Temporal saw the pod poll again 5.5 s after the heal; it finished 4 calls after |
+| 13 | network-partition-worker | The cut pod's call timed out on its heartbeat; the cut pod swallowed attempt 2 too (a one-way cut), and attempt 3 finished on the other pod; Temporal saw the cut pod poll again 2.8 s after the heal |
 
-Traces: the JSON of every faulted case is saved beside each report (`sim-runs/<run>/traces/`). The Jaeger links in the reports work only while that Jaeger pod lives. A search of both runs' reports and traces for every text field of the 200 synthetic cases found nothing.
+Traces: the JSON of every faulted case is saved beside each report (`sim-runs/<run>/traces/`). The Jaeger links in the reports work only while that Jaeger pod lives. A search of both runs' reports and traces for note text, "PMH", "Label:" and insurance IDs found nothing.
 
 ## Attempts at the gate
 
@@ -48,7 +42,8 @@ Traces: the JSON of every faulted case is saved beside each report (`sim-runs/<r
 | m3e | void | The laptop slept for 7 hours (lid closed) | None possible in code: keep the lid open |
 | m3g, m3h | 13/13 and 13/13, 6 cases differ (reminder count) | The simulated clinicians queried each workflow in turn; slow queries held up answers | Answers run concurrently; hospitalist taken from the inbox row |
 | m3i, m3j | 13/13 and 12/13, 2 differences | A one-way cut lets the pod still receive tasks, so it can swallow several attempts; Postgres down 64 s outlasts the 60 s window | Partition retry bound names the cut pod; postgres-down clinicians never answer |
-| m3k, m3l | 13/13 and 13/13, 1 case differs | See above | Proposed, not built |
+| m3k, m3l | 13/13 and 13/13, 1 case differs | In the partition scenario, Temporal (not the seed) picks the cut pod, so a case can lose 1 or 2 attempts and miss the 20 s reminder | The Developer's pick: partition-scenario clinicians never answer |
+| m3m, m3n | 13/13 and 13/13, **empty diff** | | |
 
 ## Traps
 
