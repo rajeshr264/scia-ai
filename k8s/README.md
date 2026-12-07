@@ -10,7 +10,9 @@ Three objects are made by the commands below and are never kept in this folder:
 
 - **Secret `scia-secrets`:** the API key and the token secret.
 - **ConfigMap `scia-config`:** made from `config/rules.yaml` and `config/models.yaml`, so git keeps one copy of each.
-- **ConfigMap `scia-run-state`:** the kill switch. If it were in git, a routine `kubectl apply` could turn a stopped SCIA back on.
+- **Secret `scia-database`:** the Postgres URL, which holds the password (P02).
+
+The kill switch was ConfigMap `scia-run-state` until P02. It is now a row in Postgres, which starts at `stop`; see [The kill switch](#the-kill-switch).
 
 ## 1. Cluster and image
 
@@ -51,7 +53,15 @@ To swap one Secret for the other, `kubectl delete secret scia-secrets -n scia` f
 ```sh
 kubectl create configmap scia-config -n scia \
   --from-file=config/rules.yaml --from-file=config/models.yaml
-kubectl create configmap scia-run-state -n scia --from-literal=run_state=stop
+```
+
+**The database URL** (P02), after the [supporting services](#supporting-services-postgres-temporal-the-collector-and-jaeger) are up. It reads the Postgres password from its Secret and never prints it:
+
+```sh
+PGPW=$(kubectl get secret scia-postgres -n scia-infra -o jsonpath='{.data.POSTGRES_PASSWORD}' | base64 -d)
+kubectl create secret generic scia-database -n scia --from-env-file=<(printf 'SCIA_DATABASE_URL=%s\n' \
+  "postgresql://scia:${PGPW}@postgres.scia-infra.svc.cluster.local:5432/scia")
+unset PGPW
 ```
 
 ## 3. Volumes and the patient database
@@ -75,12 +85,15 @@ Then open http://localhost:8000.
 
 ## The kill switch
 
+Since P02 the kill switch is one row in Postgres, read on every tool call by every pod:
+
 ```sh
-kubectl patch configmap scia-run-state -n scia --type merge -p '{"data":{"run_state":"run"}}'
-kubectl patch configmap scia-run-state -n scia --type merge -p '{"data":{"run_state":"stop"}}'
+kubectl exec -n scia deploy/scia-web -- /app/.venv/bin/python scripts/kill_switch.py run
+kubectl exec -n scia deploy/scia-web -- /app/.venv/bin/python scripts/kill_switch.py stop
+kubectl exec -n scia deploy/scia-web -- /app/.venv/bin/python scripts/kill_switch.py show
 ```
 
-The pod sees the change after the kubelet's sync delay. Anything but `run` stops every model call and tool call.
+A new database starts at `stop`. Anything but `run`, or a database that can't be reached, stops every tool call. Before P02 it was a ConfigMap, and a change took 42 to 81 s to reach the pod ([E6 devlog](../docs/devlog/2026-12-05-container-e6-timing.md)).
 
 ## Changing the config
 

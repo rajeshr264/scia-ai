@@ -12,6 +12,8 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
+from scia.store.db import INTEGRITY_ERRORS, Target, connect, init_postgres, is_postgres
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS steps (
     step_id       TEXT PRIMARY KEY,
@@ -71,8 +73,13 @@ def new_step_id() -> str:
     return uuid.uuid4().hex
 
 
-def init_transcript_db(db_path: Path) -> None:
+def init_transcript_db(db_path: Target) -> None:
     """Create the file and table if missing. Never deletes old steps."""
+    # P02: a Postgres URL creates every SCIA table there and stops here.
+    if is_postgres(db_path):
+        init_postgres(str(db_path))
+        return
+    db_path = Path(db_path)
     # 2a. Make the parent folder if it is missing.
     db_path.parent.mkdir(parents=True, exist_ok=True)
     # 2b. Open, run SCHEMA, commit, close (try/finally).
@@ -101,7 +108,7 @@ def _time_text(moment: datetime) -> str:
     return moment.astimezone(UTC).strftime(TIME_FORMAT)
 
 
-def write_step(db_path: Path, step: Step) -> None:
+def write_step(db_path: Target, step: Step) -> None:
     """Check the step, insert one row, commit. Raise TypeError or ValueError if it breaks a rule."""
     # 5a. Rule 1: step.kind is in KINDS.
     if step.kind not in KINDS:
@@ -127,8 +134,7 @@ def write_step(db_path: Path, step: Step) -> None:
     # 5f. Open the database. Inside try/finally:
     #     Rule 3, second half: for a non-question, SELECT the parent WHERE step_id = ?
     #     AND request_id = ?; no row means ValueError.
-    conn = sqlite3.connect(db_path)
-    try:
+    with connect(db_path) as conn:
         if step.kind != "question":
             parent = conn.execute(
                 "SELECT 1 FROM steps WHERE step_id = ? AND request_id = ?",
@@ -161,21 +167,19 @@ def write_step(db_path: Path, step: Step) -> None:
                     "output": output_json,
                 },
             )
-        except sqlite3.IntegrityError as error:
+        except INTEGRITY_ERRORS as error:
             raise ValueError(f"could not store step {step.step_id}: {error}") from error
-        # 5h. Commit; close in finally.
+        # 5h. Commit; connect() closes on the way out.
         conn.commit()
-    finally:
-        conn.close()
 
-def _from_row(row: sqlite3.Row) -> Step:
+def _from_row(row: dict[str, object]) -> Step:
     """Turn one stored row back into a Step."""
     # 6a. Times: datetime.strptime(text, TIME_FORMAT).replace(tzinfo=UTC).
-    started_at = datetime.strptime(row["started_at"], TIME_FORMAT).replace(tzinfo=UTC)
-    ended_at = datetime.strptime(row["ended_at"], TIME_FORMAT).replace(tzinfo=UTC)
+    started_at = datetime.strptime(str(row["started_at"]), TIME_FORMAT).replace(tzinfo=UTC)
+    ended_at = datetime.strptime(str(row["ended_at"]), TIME_FORMAT).replace(tzinfo=UTC)
     # 6b. input and output: json.loads, or None when the column is NULL.
-    input_value = json.loads(row["input"]) if row["input"] is not None else None
-    output_value = json.loads(row["output"]) if row["output"] is not None else None
+    input_value = json.loads(str(row["input"])) if row["input"] is not None else None
+    output_value = json.loads(str(row["output"])) if row["output"] is not None else None
     # 6c. Return Step(...) with every field.
     return Step(
               step_id=row["step_id"],
@@ -194,18 +198,16 @@ def _from_row(row: sqlite3.Row) -> Step:
               output=output_value,
           )
 
-def steps_for_request(db_path: Path, request_id: str) -> list[Step]:
+def steps_for_request(db_path: Target, request_id: str) -> list[Step]:
     """Every step for one request ID, by started_at, then by the order written."""
     # 7a. Open with row_factory = sqlite3.Row; SELECT * WHERE request_id = ?
     #     ORDER BY started_at, rowid; fetchall; close in finally.
-    conn = sqlite3.connect(db_path)
-    try:
-        conn.row_factory = sqlite3.Row
-        rows = conn.execute(
-            "SELECT * FROM steps WHERE request_id = ? ORDER BY started_at, rowid",
+    #     P02: Postgres has no rowid; its seq column is the order written.
+    with connect(db_path) as conn:
+        rows = conn.fetch_dicts(
+            "SELECT * FROM steps WHERE request_id = ?"
+            f" ORDER BY started_at, {conn.order_written}",
             (request_id,),
-        ).fetchall()
-    finally:
-        conn.close()
+        )
     # 7b. Return [_from_row(row) for row in rows].
     return [_from_row(row) for row in rows]

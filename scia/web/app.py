@@ -39,15 +39,18 @@ from scia.guard.rules import load_rules
 from scia.router.router import (
     api_key_env,
     configure_litellm,
+    fake_completion,
     init_router_db,
     is_openrouter,
     load_router_config,
 )
+from scia.store.db import StoreUnavailable, is_postgres, probe
 from scia.tools.tools import TOOLS
 from scia.transcript.store import init_transcript_db
 
 MAX_QUESTION_CHARS = 1000
 MODEL_ERROR = "The assistant could not reach the model. Please try again."
+STORE_ERROR = "SCIA could not reach its records, so nothing was looked up. Please try again."
 INDEX_HTML = Path(__file__).resolve().parent / "static" / "index.html"
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 logger = logging.getLogger(__name__)
@@ -58,6 +61,9 @@ CONFIG_DIR_VAR = "SCIA_CONFIG_DIR"    # folder for rules.yaml, models.yaml
 RUN_STATE_VAR = "SCIA_RUN_STATE"      # the kill-switch file itself
 PATIENT_DB_VAR = "SCIA_PATIENT_DB"    # the scia.db file itself
 SKILLS_DIR_VAR = "SCIA_SKILLS_DIR"    # the skills folder
+FAKE_MODEL_VAR = "SCIA_FAKE_MODEL"  # "on": LiteLLM mock replies, for drills (plan rule A4)
+DATABASE_URL_VAR = "SCIA_DATABASE_URL"  # P02: Postgres for every changing store; never logged
+LOG_TABLES = {"audit_db": "audit", "router_db": "calls", "transcript_db": "steps"}
 
 
 @dataclass(frozen=True)
@@ -65,13 +71,13 @@ class WebSettings:
     """Where every file lives. Tests point these into tmp_path."""
 
     patient_db: Path  # data/scia.db
-    audit_db: Path  # data/audit.db
-    router_db: Path  # data/router.db
-    transcript_db: Path  # data/transcript.db
+    audit_db: Path | str  # data/audit.db, or the Postgres URL (P02)
+    router_db: Path | str  # data/router.db, or the Postgres URL
+    transcript_db: Path | str  # data/transcript.db, or the Postgres URL
     rules_path: Path  # config/rules.yaml
     models_path: Path  # config/models.yaml
     skills_dir: Path  # skills/
-    run_state: Path  # config/run_state (guard amendment 1)
+    run_state: Path | str  # config/run_state (guard amendment 1), or the Postgres URL
 
 
 class LoginRequest(BaseModel):
@@ -155,6 +161,18 @@ def settings_from_env(root: Path, environ: Mapping[str, str]) -> WebSettings:
     skills_dir = path_from(SKILLS_DIR_VAR)
     if skills_dir is not None:
         settings = dataclasses.replace(settings, skills_dir=skills_dir)
+    # P02. SCIA_DATABASE_URL moves every changing store, and the kill switch, to Postgres.
+    #      It wins over SCIA_DATA_DIR and SCIA_RUN_STATE. The patient DB stays a read-only
+    #      SQLite file (D9).
+    database_url = environ.get(DATABASE_URL_VAR, "")
+    if database_url:
+        settings = dataclasses.replace(
+            settings,
+            audit_db=database_url,
+            router_db=database_url,
+            transcript_db=database_url,
+            run_state=database_url,
+        )
     # C1d. Return the settings.
     return settings
 
@@ -220,6 +238,9 @@ def create_app(
     #     app.state.config = build_agent_config(settings, secret)
     #     app.state.complete = complete
     app.state.config = build_agent_config(settings, secret)
+    # P02: SCIA_FAKE_MODEL=on swaps in the fake model for drills; a test's own fake wins.
+    if complete is litellm.completion:
+        complete = pick_complete(os.environ)
     app.state.complete = complete
     # Router amendment 1: OpenRouter is for the evaluation harness only (ADR-006).
     router_config = app.state.config.router
@@ -234,6 +255,11 @@ def create_app(
 
 
 # --- 2. Helpers -------------------------------------------------------------------------
+
+
+def pick_complete(environ: Mapping[str, str]) -> Callable[..., Any]:
+    """The fake model only when SCIA_FAKE_MODEL is exactly "on"; else the real LiteLLM."""
+    return fake_completion if environ.get(FAKE_MODEL_VAR) == "on" else litellm.completion
 
 
 def bearer_token(authorization: str | None) -> str | None:
@@ -334,6 +360,11 @@ def ready_check(config: AgentConfig, environ: Mapping[str, str]) -> str | None:
         ("transcript_db", config.transcript_db),
     )
     for name, path in log_dbs:  # each item is a (name, path) pair, unpacked in the for
+        # P02. Postgres: a read-only SELECT ... LIMIT 0 on the store's own table (rule 8).
+        if is_postgres(path):
+            if not probe(path, LOG_TABLES[name]):
+                return name
+            continue
         try:
             with closing(open_readonly(path)) as conn:
                 conn.execute("SELECT 1").fetchone()
@@ -348,7 +379,7 @@ def ready_check(config: AgentConfig, environ: Mapping[str, str]) -> str | None:
     return None
 
 
-def decisions_for(audit_db: Path, request_id: str) -> list[dict[str, object]]:
+def decisions_for(audit_db: Path | str, request_id: str) -> list[dict[str, object]]:
     """The guard's decisions for one request, for the side panel."""
     #      in the record; make it a list.
     return [
@@ -455,6 +486,10 @@ def post_ask(
     #      The exception text never reaches the page.
     try:
         result = ask(config, token, body.patient_id, body.question, complete=complete)
+    # P02: the store (Postgres) down is its own failure, a 503, not the model's.
+    except StoreUnavailable:
+        logger.error("The store could not be reached; the page gets a 503.")  # noqa: TRY400 - no traceback needed
+        raise HTTPException(status_code=503, detail=STORE_ERROR) from None
     except Exception:
         logger.exception("The model call failed; the page gets a 502.")
         raise HTTPException(status_code=502, detail=MODEL_ERROR) from None

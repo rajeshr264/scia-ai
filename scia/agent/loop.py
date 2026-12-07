@@ -77,8 +77,8 @@ class AgentConfig:
 
     guard: GuardConfig
     router: RouterConfig
-    router_db: Path
-    transcript_db: Path
+    router_db: Path | str  # P02: a SQLite file, or a postgresql:// URL
+    transcript_db: Path | str
     skills: Mapping[str, Skill]
     model: str | None = None              # router alias; None means the default
 

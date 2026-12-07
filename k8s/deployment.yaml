@@ -1,14 +1,18 @@
 # The SCIA web app. Spec: docs/specs/containerize-e3-kubernetes.md.
-# One copy only: the state volume holds SQLite files that must have one writer.
+# P02 (docs/specs/postgres-state.md): changing state and the kill switch live in Postgres,
+# so two copies run, and a rolling update keeps one serving. No writable volume but /tmp.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: scia-web
   namespace: scia
 spec:
-  replicas: 1
+  replicas: 2
   strategy:
-    type: Recreate
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: scia-web
@@ -33,7 +37,7 @@ spec:
           ports:
             - name: http
               containerPort: 8000
-          # The path variables come from the image. Only the two secrets are set here.
+          # The path variables come from the image. Only the secrets are set here.
           env:
             - name: ANTHROPIC_API_KEY
               valueFrom:
@@ -45,6 +49,13 @@ spec:
                 secretKeyRef:
                   name: scia-secrets
                   key: SCIA_TOKEN_SECRET
+            # P02: Postgres for the audit log, transcript, router log and kill switch.
+            # The URL holds the password, so it comes from a Secret made by the runbook.
+            - name: SCIA_DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: scia-database
+                  key: SCIA_DATABASE_URL
           securityContext:
             readOnlyRootFilesystem: true
             allowPrivilegeEscalation: false
@@ -86,12 +97,6 @@ spec:
             - name: config
               mountPath: /app/config
               readOnly: true
-            # Whole folder, no subPath: a subPath mount never sees ConfigMap updates.
-            - name: run-state
-              mountPath: /app/run
-              readOnly: true
-            - name: state
-              mountPath: /app/state
             - name: tmp
               mountPath: /tmp
       volumes:
@@ -102,12 +107,6 @@ spec:
         - name: config
           configMap:
             name: scia-config
-        - name: run-state
-          configMap:
-            name: scia-run-state
-        - name: state
-          persistentVolumeClaim:
-            claimName: scia-state
         - name: tmp
           emptyDir:
             sizeLimit: 64Mi

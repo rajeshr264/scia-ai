@@ -21,6 +21,8 @@ import litellm
 import litellm._logging
 import yaml
 
+from scia.store.db import Target, connect, init_postgres, is_postgres
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS calls (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -196,8 +198,13 @@ def cost_usd(model: ModelConfig, input_tokens: int, output_tokens: int) -> float
     output_cost = output_tokens * model.output_per_million / 1_000_000
     return (input_cost + output_cost) * (1 + model.fee_percent / 100)
 
-def init_router_db(db_path: Path) -> None:
+def init_router_db(db_path: Target) -> None:
     """Create the file and table if missing. Never deletes old rows."""
+    # P02: a Postgres URL creates every SCIA table there and stops here.
+    if is_postgres(db_path):
+        init_postgres(str(db_path))
+        return
+    db_path = Path(db_path)
     # 3a. Make the parent folder if it is missing.
     db_path.parent.mkdir(parents=True, exist_ok=True)
     # 3b. Open, run SCHEMA, commit, close.
@@ -208,11 +215,10 @@ def init_router_db(db_path: Path) -> None:
     finally:
         conn.close()
 
-def _write_row(db_path: Path, row: dict[str, object]) -> None:
+def _write_row(db_path: Target, row: dict[str, object]) -> None:
     """Insert one row into calls, commit and close."""
     # 4a. Open, INSERT with ? parameters (named after the columns), commit, close.
-    conn = sqlite3.connect(db_path)
-    try:
+    with connect(db_path) as conn:
         conn.execute(
             """
             INSERT INTO calls (
@@ -226,8 +232,6 @@ def _write_row(db_path: Path, row: dict[str, object]) -> None:
             row,
         )
         conn.commit()
-    finally:
-        conn.close()
 
 def _parse_reply(response: Any) -> tuple[str | None, tuple[ToolCall, ...], str, int, int]:
     """Pull text, tool calls, stop reason and token counts out of a LiteLLM response."""
@@ -339,17 +343,37 @@ def call_model(
     )
 
 
-def calls_for_request(db_path: Path, request_id: str) -> list[dict[str, object]]:
+def calls_for_request(db_path: Target, request_id: str) -> list[dict[str, object]]:
     """Every log row for one request ID, oldest first."""
     # 7a. SELECT * ... WHERE request_id = ? ORDER BY id.
-    conn = sqlite3.connect(db_path)
-    conn.row_factory = sqlite3.Row
-    try:
-        rows = conn.execute(
-            "SELECT * FROM calls WHERE request_id = ? ORDER BY id",
-            (request_id,),
-        ).fetchall()
-    finally:
-        conn.close()
-    # 7b. Turn each row into a dict keyed by column name; return the list.
-    return [dict(row) for row in rows]
+    with connect(db_path) as conn:
+        # 7b. Each row as a dict keyed by column name.
+        return conn.fetch_dicts(
+            "SELECT * FROM calls WHERE request_id = ? ORDER BY id", (request_id,)
+        )
+
+
+# --- The fake model for drills (plan rule A4, D13) --------------------------------------
+
+FAKE_ANSWER = "Fake model answer: no model was called (drill mode)."
+
+
+def fake_completion(**kwargs: Any) -> Any:
+    """A stand-in for litellm.completion built on LiteLLM's mock responses: nothing leaves
+    the machine and no key is used. First call: ask for the first patient tool offered.
+    Once a tool result is in the messages, or when no tool is offered: a fixed answer."""
+    messages = kwargs["messages"]
+    tool_names = [
+        t["function"]["name"] for t in kwargs.get("tools") or []
+        if t["function"]["name"] != "load_skill"
+    ]
+    asked_already = any(
+        (m.get("role") if isinstance(m, dict) else getattr(m, "role", None)) == "tool"
+        for m in messages
+    )
+    if tool_names and not asked_already:
+        call = {"id": "call_fake_1", "type": "function",
+                "function": {"name": tool_names[0], "arguments": "{}"}}
+        return litellm.completion(model=kwargs["model"], messages=messages,
+                                  mock_tool_calls=[call])
+    return litellm.completion(model=kwargs["model"], messages=messages, mock_response=FAKE_ANSWER)
