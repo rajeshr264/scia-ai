@@ -24,6 +24,14 @@ ALLOWED_FIELDS = (
     "output_tokens",
     "cost_usd",
     "error_type",
+    # P06 (docs/specs/triage-telemetry.md rule 7): IDs only, never patient text.
+    "case_id",
+    "workflow_id",
+    "trace_id",
+    "span_id",
+    "step",
+    "attempt",
+    "outcome",
 )
 PLAIN = (str, int, float, bool, type(None))
 ACCESS_LOGGER = "uvicorn.access"

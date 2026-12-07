@@ -41,6 +41,9 @@ spec:
               value: temporal.scia-infra.svc.cluster.local:7233
             - name: SCIA_FAKE_MODEL
               value: "on"
+            # P06: spans to the OpenTelemetry collector, which sends them to Jaeger.
+            - name: SCIA_OTLP_ENDPOINT
+              value: http://otel-collector.scia-infra.svc.cluster.local:4318
             # The codec key (32 random bytes, base64) and the database URL: Secrets made by
             # the runbook command in k8s/README.md, never in git.
             - name: SCIA_CODEC_KEY
@@ -102,6 +105,9 @@ spec:
               value: temporal.scia-infra.svc.cluster.local:7233
             - name: SCIA_FAKE_MODEL
               value: "on"
+            # P06: spans to the OpenTelemetry collector, which sends them to Jaeger.
+            - name: SCIA_OTLP_ENDPOINT
+              value: http://otel-collector.scia-infra.svc.cluster.local:4318
             # The codec key (32 random bytes, base64) and the database URL: Secrets made by
             # the runbook command in k8s/README.md, never in git.
             - name: SCIA_CODEC_KEY

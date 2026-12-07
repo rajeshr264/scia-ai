@@ -63,6 +63,8 @@ Picked by the Developer on 2026-12-04 ([decision log](../devlog/2026-12-04-tempo
 - **Built so far (P01):** the collector and Jaeger v2 run in laptop k3s; a test span went through to Jaeger ([cluster services](../specs/cluster-services.md)). Nothing in SCIA sends spans yet (P06).
 - **Not chosen now:** Loki for logs, unless time allows; a hosted tracing service.
 
+**Built 2026-12-07 (P06, [spec](../specs/triage-telemetry.md)), drafted by Claude for review:** the triage workers send spans through the collector to Jaeger with Temporal's `OpenTelemetryPlugin` and replay-safe tracer provider. Each Activity attempt is a span with step, attempt, outcome, error type, model, tokens and cost. The workflow adds `scia.step_failed` and `scia.case_closed`. For a case whose parse step failed three times in a drill (run r7), the one trace showed the failed step, all three attempts with their cost, and the close. Worker logs are JSON with case ID, workflow ID and trace ID.
+
 
 _Fill in after the decision._
 
