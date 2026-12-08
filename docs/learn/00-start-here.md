@@ -17,7 +17,7 @@ Technical words are defined the first time they appear, in bold, and again in th
 | 5 | [When things go wrong](05-when-things-go-wrong.md) | 15 min | What happened in each of the 13 failure drills, and what was measured? |
 | 6 | [Cost and value](06-cost-and-value.md) | 15 min | What does a case cost, and what could it be worth to a hospital? |
 | 7 | [How decisions were made](07-how-decisions-were-made.md) | 15 min | How were the big design choices made with measurements, and what would change them? |
-| 8 | [Interview questions](08-interview-questions.md) | 30 min | Practice: 40+ questions with model answers |
+| 8 | [Interview questions](08-interview-questions.md) | 30 min | Practice: 45 questions with model answers |
 | 9 | [Glossary](09-glossary.md) | as needed | What any term in these pages means |
 | 10 | [Limits and honesty](10-limits-and-honesty.md) | 10 min | What SCIA is not, and which gaps are still open |
 
