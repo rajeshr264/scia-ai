@@ -1,0 +1,147 @@
+# Bake-off B1, option (b): the plain worker on a Postgres job table (prototype only).
+# Same image, Secrets, limits and replica counts as option (a)'s workers in k8s/workers.yaml.
+#   kubectl apply -f prototypes/b1-durable-engine/k8s.yaml
+# Remove after the bake-off: kubectl delete -f prototypes/b1-durable-engine/k8s.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: b1-llm
+  namespace: scia
+  labels:
+    app.kubernetes.io/name: b1-llm
+    app.kubernetes.io/part-of: b1-prototype
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: b1-llm
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: b1-llm
+        app.kubernetes.io/part-of: b1-prototype
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 20
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: worker
+          image: scia-b1:dev
+          imagePullPolicy: Never
+          command: ["/app/.venv/bin/python", "-m", "b1jobs.worker", "llm"]
+          env:
+            - name: SCIA_FAULTS
+              value: "0"
+            - name: B1_BUILD
+              value: v1
+            - name: SCIA_FAKE_MODEL
+              value: "on"
+            # P06: spans to the OpenTelemetry collector, which sends them to Jaeger.
+            - name: SCIA_OTLP_ENDPOINT
+              value: http://otel-collector.scia-infra.svc.cluster.local:4318
+            # The codec key (32 random bytes, base64) and the database URL: Secrets made by
+            # the runbook command in k8s/README.md, never in git.
+            - name: SCIA_CODEC_KEY
+              valueFrom:
+                secretKeyRef: {name: scia-codec, key: SCIA_CODEC_KEY}
+            - name: SCIA_DATABASE_URL
+              valueFrom:
+                secretKeyRef: {name: scia-database, key: SCIA_DATABASE_URL}
+            # Model steps at once per pod, as option (a): 2 pods give 10.
+            - name: SCIA_LLM_MAX_CONCURRENT
+              value: "5"
+            - name: ANTHROPIC_API_KEY
+              valueFrom:
+                secretKeyRef: {name: scia-secrets, key: ANTHROPIC_API_KEY}
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests: {cpu: 100m, memory: 192Mi}
+            limits: {cpu: 500m, memory: 384Mi}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: tmp
+          emptyDir: {sizeLimit: 64Mi}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: b1-clinical
+  namespace: scia
+  labels:
+    app.kubernetes.io/name: b1-clinical
+    app.kubernetes.io/part-of: b1-prototype
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: b1-clinical
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: b1-clinical
+        app.kubernetes.io/part-of: b1-prototype
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 20
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: worker
+          image: scia-b1:dev
+          imagePullPolicy: Never
+          command: ["/app/.venv/bin/python", "-m", "b1jobs.worker", "clinical"]
+          env:
+            - name: SCIA_FAULTS
+              value: "0"
+            - name: B1_BUILD
+              value: v1
+            - name: SCIA_FAKE_MODEL
+              value: "on"
+            # P06: spans to the OpenTelemetry collector, which sends them to Jaeger.
+            - name: SCIA_OTLP_ENDPOINT
+              value: http://otel-collector.scia-infra.svc.cluster.local:4318
+            # The codec key (32 random bytes, base64) and the database URL: Secrets made by
+            # the runbook command in k8s/README.md, never in git.
+            - name: SCIA_CODEC_KEY
+              valueFrom:
+                secretKeyRef: {name: scia-codec, key: SCIA_CODEC_KEY}
+            - name: SCIA_DATABASE_URL
+              valueFrom:
+                secretKeyRef: {name: scia-database, key: SCIA_DATABASE_URL}
+            # Model steps at once per pod, as option (a): 2 pods give 10.
+            - name: SCIA_LLM_MAX_CONCURRENT
+              value: "5"
+            - name: ANTHROPIC_API_KEY
+              valueFrom:
+                secretKeyRef: {name: scia-secrets, key: ANTHROPIC_API_KEY}
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests: {cpu: 100m, memory: 192Mi}
+            limits: {cpu: 500m, memory: 384Mi}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: tmp
+          emptyDir: {sizeLimit: 64Mi}
