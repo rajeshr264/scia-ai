@@ -76,10 +76,9 @@ Built by Claude in P07 for the Developer's review; nothing here is decided until
 - **Heartbeats on model Activities.** A 10 s heartbeat timeout, beats every 2 s while the call runs. A worker that dies or loses its network is noticed in about 10 s instead of the 60 s start-to-close.
 - **The open-workflow alert** (D4) is a count of open triage workflows from Temporal's visibility store, firing above 20. It is in the simulator for now, not a deployed alert.
 
+_Accepted by the Developer on 2026-12-08, in the M4 prompt._
+
 
 - **No Temporal code or server for now.**
 - **The guard keeps room for a third answer,** "needs approval", next to allow and deny. Nothing is built for it yet.
 - **Reopen when:** emergency access or record editing is planned, or eval runs grow long enough that a restart hurts.
-
-_Accepted by the Developer on 2026-12-08, in the M4 prompt._
-
