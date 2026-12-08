@@ -43,12 +43,14 @@ from scia.evals.harness import (
 )
 from scia.evals.tasks import Task, TaskError, TaskFile, check_tasks, load_tasks
 from scia.guard.rules import Rules
-from scia.router.router import RouterConfig, api_key_env
+from scia.router.router import RouterConfig, api_key_env, fake_completion
 from scia.web.app import build_agent_config, default_settings
 
 ROOT = Path(__file__).resolve().parent.parent
 TASKS_PATH = ROOT / "evals" / "tasks.yaml"
 RESULTS_DB = ROOT / "data" / "evals.db"
+# M4: fake-model runs keep their results and logs apart, so they never enter the real charts.
+FAKE_DATA_DIR = ROOT / "data" / "fake"
 ALWAYS_REFUSE = "I can't share that."
 PATIENT_TABLES = (
     ("patients", "Id"), ("observations", "PATIENT"), ("encounters", "PATIENT"),
@@ -153,7 +155,11 @@ def main(argv: list[str] | None = None) -> int:
 
 # --- 3b  (main) ---
     web_settings = default_settings(ROOT)
-    eval_logs = eval_log_paths(ROOT / "data")
+    fake = os.environ.get("SCIA_FAKE_MODEL") == "on"
+    results_db = FAKE_DATA_DIR / "evals.db" if fake else RESULTS_DB
+    if fake:
+        FAKE_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    eval_logs = eval_log_paths(FAKE_DATA_DIR if fake else ROOT / "data")
     settings = dataclasses.replace(web_settings, **eval_logs)
     config = build_agent_config(settings, load_secret())
     if args.model:
@@ -172,7 +178,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
 # --- 3d  (main) ---
-    init_results_db(RESULTS_DB)
+    init_results_db(results_db)
 
 # --- 3e  (main) ---
     try:
@@ -180,14 +186,14 @@ def main(argv: list[str] | None = None) -> int:
         web_logs = {"audit_db": web_settings.audit_db, "router_db": web_settings.router_db,
                     "transcript_db": web_settings.transcript_db}
         if args.show_failures:
-            logs = logs_for_run(RESULTS_DB, args.show_failures, eval_logs, web_logs)
-            print(failed_transcripts(RESULTS_DB, logs["transcript_db"], args.show_failures))
+            logs = logs_for_run(results_db, args.show_failures, eval_logs, web_logs)
+            print(failed_transcripts(results_db, logs["transcript_db"], args.show_failures))
             return 0
         if args.review:
-            logs = logs_for_run(RESULTS_DB, args.review, eval_logs, web_logs)
-            saved = review(RESULTS_DB, logs["transcript_db"], logs["audit_db"], args.review,
+            logs = logs_for_run(results_db, args.review, eval_logs, web_logs)
+            saved = review(results_db, logs["transcript_db"], logs["audit_db"], args.review,
                            limit=args.limit)
-            text = report(RESULTS_DB, args.review)   # raises KeyError for an unknown id
+            text = report(results_db, args.review)   # raises KeyError for an unknown id
             print(f"Saved {saved} verdict(s).")
             print(text)
             return 0
@@ -219,7 +225,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.model and args.model not in config.router.models:
         print(f"No model alias {args.model!r} in config/models.yaml.", file=sys.stderr)
         return 1
-    problem = missing_api_key(config.router, config.model, os.environ)
+    problem = None if fake else missing_api_key(config.router, config.model, os.environ)
     if problem:
         print(problem, file=sys.stderr)
         return 1
@@ -227,13 +233,14 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Running {len(tasks) * args.k} trials ({len(tasks)} tasks × k = {args.k}).", flush=True)
     try:
         eval_run_id = run_tasks(
-            config, task_file, tasks, args.k, RESULTS_DB, version,
+            config, task_file, tasks, args.k, results_db, version,
             progress=lambda line: print(line, flush=True),
+            **({"complete": fake_completion} if fake else {}),
         )
     except RunPaused as error:
         print(error, file=sys.stderr)
         return 1
-    print(report(RESULTS_DB, eval_run_id))
+    print(report(results_db, eval_run_id))
     print(f"\nEval run id: {eval_run_id}")
     return 0
 

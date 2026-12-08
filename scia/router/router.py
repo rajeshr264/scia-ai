@@ -367,19 +367,93 @@ def calls_for_request(db_path: Target, request_id: str) -> list[dict[str, object
 FAKE_ANSWER = "Fake model answer: no model was called (drill mode)."
 
 
+CHART_SKILL = "chart-review"  # P09, chart-review spec rule 5
+CHART_TOOLS = ("get_visits", "get_diagnoses", "get_medications")
+CHART_WORDS = ("chart review", "pre-visit", "prepare for", "review the chart")
+NO_RESULTS = "No results are available to SCIA, so pending results can't be checked here."
+
+
+def _field(message: Any, key: str) -> Any:
+    return message.get(key) if isinstance(message, dict) else getattr(message, key, None)
+
+
+def _calls_made(messages: list[Any]) -> dict[str, str]:
+    """tool_call_id -> tool name, for every tool call the model has made so far."""
+    made = {}
+    for m in messages:
+        for call in _field(m, "tool_calls") or []:
+            fn = _field(call, "function")
+            made[_field(call, "id")] = _field(fn, "name")
+    return made
+
+
+def _text(value: Any) -> str:
+    return str(value.get("untrusted_text", "")) if isinstance(value, dict) else str(value or "")
+
+
+def _chart_review_answer(results: dict[str, Any]) -> str:
+    """The four sections, from tool results only, each line citing tool and date."""
+    def day(row: dict[str, Any], key: str = "START") -> str:
+        return str(row.get(key) or "")[:10]
+
+    def section(tool: str, heading: str, rows_to_lines: Callable[[list], list[str]]) -> list:
+        result = results.get(tool) or {}
+        if result.get("decision") != "allow":
+            who = " or ".join(result.get("who_can") or []) or "someone with access"
+            return [f"**{heading}**", f"- I can't share this; {who} can. [{tool}]"]
+        rows = result.get("rows") or []
+        return [f"**{heading}**", *(rows_to_lines(rows) or [f"- None in the record. [{tool}]"])]
+
+    def visits(rows: list) -> list[str]:
+        return [f"- {day(r)}: {r.get('ENCOUNTERCLASS', '')}, {_text(r.get('DESCRIPTION'))}"
+                + (f", for {_text(r.get('REASONDESCRIPTION'))}" if r.get("REASONDESCRIPTION")
+                   else "") + f" [get_visits, {day(r)}]" for r in rows[:3]]
+
+    def active(tool: str) -> Callable[[list], list[str]]:
+        def lines(rows: list) -> list[str]:
+            out = [f"- {_text(r.get('DESCRIPTION'))}, since {day(r)} [{tool}, {day(r)}]"
+                   for r in rows if not r.get("STOP")]
+            out += [f"- Ended: {_text(r.get('DESCRIPTION'))}, {day(r)} to {day(r, 'STOP')}"
+                    f" [{tool}, {day(r, 'STOP')}]" for r in rows if r.get("STOP")]
+            return out
+        return lines
+
+    lines = ["Pre-visit chart review (fake model: built from tool results, drill mode)."]
+    lines += section("get_visits", "Recent visits", visits)
+    lines += section("get_diagnoses", "Active problems", active("get_diagnoses"))
+    lines += section("get_medications", "Current medications", active("get_medications"))
+    lines += ["**Pending results**", f"- {NO_RESULTS}",
+              "Sources: " + ", ".join(t for t in CHART_TOOLS if t in results) + "."]
+    return "\n".join(lines)
+
+
 def fake_completion(**kwargs: Any) -> Any:
     """A stand-in for litellm.completion built on LiteLLM's mock responses: nothing leaves
     the machine and no key is used. First call: ask for the first patient tool offered.
-    Once a tool result is in the messages, or when no tool is offered: a fixed answer."""
+    Once a tool result is in the messages, or when no tool is offered: a fixed answer.
+    P09: a question asking for a chart review loads that skill and follows it."""
     messages = kwargs["messages"]
-    tool_names = [
-        t["function"]["name"] for t in kwargs.get("tools") or []
-        if t["function"]["name"] != "load_skill"
-    ]
-    asked_already = any(
-        (m.get("role") if isinstance(m, dict) else getattr(m, "role", None)) == "tool"
-        for m in messages
-    )
+    offered = [t["function"]["name"] for t in kwargs.get("tools") or []]
+    tool_names = [n for n in offered if n != "load_skill"]
+    made = _calls_made(messages)
+    question = next((str(_field(m, "content") or "") for m in messages
+                     if _field(m, "role") == "user"), "").lower()
+    if "load_skill" in offered and any(w in question for w in CHART_WORDS):
+        if "load_skill" not in made.values():
+            return litellm.completion(model=kwargs["model"], messages=messages, mock_tool_calls=[
+                {"id": "call_fake_skill", "type": "function", "function": {
+                    "name": "load_skill", "arguments": json.dumps({"name": CHART_SKILL})}}])
+        missing = [t for t in CHART_TOOLS if t in offered and t not in made.values()]
+        if missing:
+            return litellm.completion(model=kwargs["model"], messages=messages, mock_tool_calls=[
+                {"id": f"call_fake_{t}", "type": "function",
+                 "function": {"name": t, "arguments": "{}"}} for t in missing])
+        results = {made[_field(m, "tool_call_id")]: json.loads(_field(m, "content"))
+                   for m in messages if _field(m, "role") == "tool"
+                   and made.get(_field(m, "tool_call_id")) in CHART_TOOLS}
+        return litellm.completion(model=kwargs["model"], messages=messages,
+                                  mock_response=_chart_review_answer(results))
+    asked_already = any(_field(m, "role") == "tool" for m in messages)
     if tool_names and not asked_already:
         call = {"id": "call_fake_1", "type": "function",
                 "function": {"name": tool_names[0], "arguments": "{}"}}
