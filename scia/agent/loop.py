@@ -81,6 +81,7 @@ class AgentConfig:
     transcript_db: Path | str
     skills: Mapping[str, Skill]
     model: str | None = None              # router alias; None means the default
+    spend: Any = None                     # M4 T0: a spend ledger; None means no cap check
 
 
 @dataclass(frozen=True)
@@ -404,7 +405,7 @@ def ask(
         started_at = now()
         reply = call_model(
             config.router, config.router_db, who.request_id, messages, tools,
-            model=config.model, complete=complete,
+            model=config.model, complete=complete, spend=config.spend,
         )
         model_call_id = _write(
             config, who, "model_call", question_id,

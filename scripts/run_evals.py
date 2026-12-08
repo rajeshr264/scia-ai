@@ -44,6 +44,7 @@ from scia.evals.harness import (
 from scia.evals.tasks import Task, TaskError, TaskFile, check_tasks, load_tasks
 from scia.guard.rules import Rules
 from scia.router.router import RouterConfig, api_key_env, fake_completion
+from scia.router.spend import ledger_from_env
 from scia.web.app import build_agent_config, default_settings
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -164,6 +165,9 @@ def main(argv: list[str] | None = None) -> int:
     config = build_agent_config(settings, load_secret())
     if args.model:
         config = dataclasses.replace(config, model=args.model)
+    # M4 T0: the shared spend ledger (Postgres when SCIA_DATABASE_URL is set).
+    config = dataclasses.replace(config, spend=ledger_from_env(
+        os.environ, "eval-harness", ROOT / "data" / "spend.json"))
 
 # --- 3c  (main) ---
     guard_setting = os.environ.get(GUARD_ENV_VAR)

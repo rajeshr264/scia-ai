@@ -26,3 +26,14 @@ On the 200 synthetic cases in `data/eval/scm_cases.jsonl` (labels by constructio
 ## What would change it
 
 The B3 memo (`docs/decisions/memos/`) shows the screen costs accuracy in a group that matters, or saves too little to be worth its rules.
+
+## Update 2026-12-08: bake-off B3 measured (fake model only)
+
+Claude ran B3 on all 200 cases with the fake model ([memo](../decisions/memos/b3-rules-before-models.md), report `docs/devlog/b3-runs/b3-fake-2/`).
+- **Calls:** option A makes 164 model calls per 100 cases, option B 200.
+- **Worst-case cost per case:** $0.000876 for A, $0.001078 for B.
+- **Fairness:** option B was given the rules and the four structured fields in its prompt.
+- **Not yet measured:** accuracy, sensitivity and specificity. They need the paid run the Developer approved (up to $2.50, estimated at most $0.39). No real model key was available, so it waits under Blockers.
+
+The provisional default stays **Option A**. The status stays **Proposed**.
+

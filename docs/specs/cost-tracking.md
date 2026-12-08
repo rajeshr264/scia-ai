@@ -22,11 +22,31 @@
 5. **The report** reads router rows (request ID `<workflow ID>/<step>/<attempt>`) and `triage_cases`. It gives cost and calls per case, per step and for the run; the extra cost of retries (every row past one per step); and **unlogged attempts**: gaps in a step's attempt numbers, which a crash mid-call leaves (P04 devlog).
 6. **Totals add up.** The report checks and prints: per-case sum = run total; per-step sum = run total; run total = cost the workflows recorded + cost of attempts the workflows did not count (failed attempts, and attempts before the one that returned).
 
+### Amendment M4 T0 (2026-12-08, Draft): one ledger in Postgres for every caller
+
+Written by Claude under the M4 prompt, which asked for this ledger. The Developer reviews it in the P08 PR.
+
+| File | What changes |
+|---|---|
+| `scia/router/spend.py` | `PostgresSpendLedger(url, caller, real=True, cap_usd=5.0)`: `reserve`, `settle`, `release`, `total`, `rows`; table `spend`; `ledger_from_env(environ, role, default_file)`; `caller_name(role, environ)`. `SpendLedger` gets the same `reserve`, `settle` and `release` |
+| `scia/router/router.py` | `estimate_usd(model, messages, tools)`; `call_model` reserves before the call and settles or releases after it |
+| `scia/agent/loop.py` | `AgentConfig.spend`, passed to `call_model` |
+| `scia/web/app.py`, `scripts/run_evals.py`, `scia/triage/activities.py` | each builds its ledger with `ledger_from_env`, as `scia-web`, `eval-harness` or `scia-llm` |
+
+7. **One ledger, every caller.** With `SCIA_DATABASE_URL` set, the scia-llm pods, the web app and the eval harness all write to one `spend` table. Each row names its caller: `scia-llm/<pod>`, `scia-web/<pod>` (the pod name only inside Kubernetes) or `eval-harness`. Without the URL, real calls use the JSON file as before.
+8. **Reserve the worst case first.** Before a call, `call_model` works out the most it can cost: the input at one token per 2 characters of JSON, the output at `max_tokens`. It reserves that amount under one Postgres advisory lock.
+9. **The cap counts calls in flight.** A reservation is refused (`SpendCapReached`) when today's real spend, plus open reservations, plus this one would pass the cap. Callers spending at once can therefore never pass the cap together. After the reply, the row settles to the real cost. A call that fails releases its row at $0.
+10. **Fail closed, and never undercount.** A reservation needs Postgres: if Postgres is down, no call is made. If Postgres goes down after a reply, the row stays reserved at its worst case, which is never less than the real cost. A pod killed mid-call also leaves its row reserved, so that day's headroom shrinks by the worst case. That errs on the safe side.
+11. **Fake calls leave rows that never count.** With `SCIA_FAKE_MODEL=on` the ledger writes rows marked `real = false`, priced at the list price from the fake reply's tokens. They never count toward the cap. A fake eval run keeps its results and logs in `data/fake/`, apart from the real charts.
+
 ## Out of scope
 
-- Wiring the ledger into the evaluation harness and the web app (both keep working without it); a shared ledger for many pods (real runs are started from the laptop).
+- ~~Wiring the ledger into the evaluation harness and the web app; a shared ledger for many pods.~~ Done in amendment M4 T0.
+- Expiring reservations left by a killed pod (rule 10 keeps them counted for the day).
 - Model routing (ADR-016, Proposed).
 
 ## Check
 
 `uv run python scripts/cost_report.py --tag r6-` on the P04 crash run prints three checks marked `ok` and 5 unlogged attempts.
+
+Amendment M4 T0: `tests/test_spend_ledger.py::test_rule11_two_workers_and_the_harness_spending_at_once_stop_at_the_cap` passes against Postgres. A fake-model run then shows `spend` rows from both scia-llm pods, a scia-web pod and the eval harness, all marked not real.
