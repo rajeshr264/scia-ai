@@ -36,11 +36,22 @@ from scia.triage.model import facts_from_case
 from scia.triage.rules import rule_screen
 
 
+def workers_alive() -> int:
+    """How many b4 worker processes are running on this machine (0 after a clean kill)."""
+    out = subprocess.run(["pgrep", "-f", "m b4.worker"], check=False, capture_output=True,
+                         text=True)
+    return len(out.stdout.split())
+
+
 def start_worker(log: Path) -> subprocess.Popen:
+    if workers_alive():
+        raise SystemExit("a b4 worker is already running; stop it first")
     env = dict(os.environ, PYTHONPATH=f"{ROOT}:{HERE}", SCIA_FAKE_MODEL="on",
                SCIA_FAKE_MODEL_DELAY_S="2")
+    # Own process group, so a kill reaches every process the worker runs as.
     proc = subprocess.Popen([sys.executable, "-m", "b4.worker"], cwd=HERE, env=env,
-                            stdout=log.open("a"), stderr=subprocess.STDOUT)
+                            stdout=log.open("a"), stderr=subprocess.STDOUT,
+                            start_new_session=True)
     for _ in range(120):
         if "b4 worker started" in log.read_text():
             return proc
@@ -97,19 +108,22 @@ async def main(args: argparse.Namespace) -> int:
             hit = await model_running(client, wids)
             if hit:
                 await asyncio.sleep(0.5)  # well inside the 2 s fake call
-                os.kill(worker.pid, signal.SIGKILL)
-                kill = {"case_running_a_model_call": hit.removeprefix(prefix),
-                        "at_s": round(time.monotonic() - t0, 1), "signal": "SIGKILL"}
+                os.killpg(worker.pid, signal.SIGKILL)
                 worker.wait()
+                kill = {"case_running_a_model_call": hit.removeprefix(prefix),
+                        "at_s": round(time.monotonic() - t0, 1), "signal": "SIGKILL",
+                        "worker_processes_left": workers_alive()}
                 break
             await asyncio.sleep(0.2)
         worker = start_worker(log)
     results = {}
-    for wid in wids:
-        results[wid] = await client.get_workflow_handle(wid).result()
-    seconds = round(time.monotonic() - t0, 1)
-    worker.send_signal(signal.SIGTERM)
-    worker.wait(timeout=30)
+    try:
+        for wid in wids:
+            results[wid] = await client.get_workflow_handle(wid).result()
+    finally:  # never leave a worker polling the queue for the next run
+        seconds = round(time.monotonic() - t0, 1)
+        os.killpg(worker.pid, signal.SIGTERM)
+        worker.wait(timeout=30)
     per_case = {}
     with connect(os.environ["SCIA_DATABASE_URL"]) as conn:
         for wid in wids:

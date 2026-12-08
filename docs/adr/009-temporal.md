@@ -92,3 +92,11 @@ Claude built option (b), a careful plain worker on a Postgres job table, and ran
 
 The provisional default stays **Temporal**. This note is a proposal for the Developer's review, not a decision.
 
+### Update, 2026-12-08: bake-off B4 measured (fake model)
+
+The model calls can go through LiteLLM in `temporalio-openai-agents` 2.0.0 (GA), using `LitellmModel`, which the Agents SDK calls beta. So Claude built the triage steps on it ([memo](../decisions/memos/b4-agent-framework.md), run `b4c`).
+- **Durability:** a SIGKILL repeated only the calls that were cut off, with no duplicate effects.
+- **Router:** its calls bypass SCIA's router, so the spend cap is not checked before them, and cost is logged only through a callback SCIA adds.
+
+The provisional default for D7 stays **SCIA's own LiteLLM Activities**. This is a proposal for the Developer's review.
+

@@ -68,7 +68,7 @@ class CallLog(CustomLogger):
     async def async_log_success_event(self, kwargs, response_obj, start_time, end_time):
         try:
             info = activity.info()
-            rid = f"{info.workflow_id}/{info.activity_type}/{info.attempt}"
+            rid = f"{info.workflow_id}/{info.activity_type}-{info.activity_id}/{info.attempt}"
         except RuntimeError:
             rid = "unknown/no-activity-context/0"
         usage = response_obj.usage

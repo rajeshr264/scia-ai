@@ -19,7 +19,7 @@ with workflow.unsafe.imports_passed_through():
     from scia.triage.rules import parse_reply, rule_screen
 
 QUEUE = "b4-agents"
-MODEL = "litellm/anthropic/claude-haiku-5-5"
+MODEL = "anthropic/claude-haiku-5-5"  # LitellmProvider takes the LiteLLM name as is
 RETRY = RetryPolicy(initial_interval=timedelta(seconds=1),
                     maximum_interval=timedelta(seconds=30), maximum_attempts=20)
 

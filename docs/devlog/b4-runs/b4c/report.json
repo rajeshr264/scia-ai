@@ -1,0 +1,245 @@
+{
+ "cases": {
+  "SCM-004": {
+   "calls_logged_with_cost": 2,
+   "label": "Negative",
+   "logged_cost_usd": 2.2e-05,
+   "model_activity_attempts": [
+    2,
+    1
+   ],
+   "model_calls_seen_by_framework": 2,
+   "notices": [
+    "new"
+   ],
+   "record_rows": 1,
+   "repeated_keys": 0,
+   "request_ids": [
+    "invoke_model_activity-3/2",
+    "invoke_model_activity-4/1"
+   ],
+   "retries_after_failure": {
+    "invoke_model_activity": 1
+   }
+  },
+  "SCM-009": {
+   "calls_logged_with_cost": 2,
+   "label": "Negative",
+   "logged_cost_usd": 2.2e-05,
+   "model_activity_attempts": [
+    2,
+    1
+   ],
+   "model_calls_seen_by_framework": 2,
+   "notices": [
+    "new"
+   ],
+   "record_rows": 1,
+   "repeated_keys": 0,
+   "request_ids": [
+    "invoke_model_activity-3/2",
+    "invoke_model_activity-4/1"
+   ],
+   "retries_after_failure": {
+    "invoke_model_activity": 1
+   }
+  },
+  "SCM-010": {
+   "calls_logged_with_cost": 2,
+   "label": "Negative",
+   "logged_cost_usd": 2.2e-05,
+   "model_activity_attempts": [
+    2,
+    1
+   ],
+   "model_calls_seen_by_framework": 2,
+   "notices": [
+    "new"
+   ],
+   "record_rows": 1,
+   "repeated_keys": 0,
+   "request_ids": [
+    "invoke_model_activity-3/2",
+    "invoke_model_activity-4/1"
+   ],
+   "retries_after_failure": {
+    "invoke_model_activity": 1
+   }
+  },
+  "SCM-043": {
+   "calls_logged_with_cost": 2,
+   "label": "Affirmative",
+   "logged_cost_usd": 2.2e-05,
+   "model_activity_attempts": [
+    2,
+    1
+   ],
+   "model_calls_seen_by_framework": 2,
+   "notices": [
+    "new"
+   ],
+   "record_rows": 1,
+   "repeated_keys": 0,
+   "request_ids": [
+    "invoke_model_activity-3/2",
+    "invoke_model_activity-4/1"
+   ],
+   "retries_after_failure": {
+    "invoke_model_activity": 1
+   }
+  },
+  "SCM-123": {
+   "calls_logged_with_cost": 2,
+   "label": "Negative",
+   "logged_cost_usd": 2.2e-05,
+   "model_activity_attempts": [
+    2,
+    1
+   ],
+   "model_calls_seen_by_framework": 2,
+   "notices": [
+    "new"
+   ],
+   "record_rows": 1,
+   "repeated_keys": 0,
+   "request_ids": [
+    "invoke_model_activity-3/2",
+    "invoke_model_activity-4/1"
+   ],
+   "retries_after_failure": {
+    "invoke_model_activity": 1
+   }
+  },
+  "SCM-130": {
+   "calls_logged_with_cost": 2,
+   "label": "Negative",
+   "logged_cost_usd": 2.2e-05,
+   "model_activity_attempts": [
+    2,
+    1
+   ],
+   "model_calls_seen_by_framework": 2,
+   "notices": [
+    "new"
+   ],
+   "record_rows": 1,
+   "repeated_keys": 0,
+   "request_ids": [
+    "invoke_model_activity-3/2",
+    "invoke_model_activity-4/1"
+   ],
+   "retries_after_failure": {
+    "invoke_model_activity": 1
+   }
+  },
+  "SCM-131": {
+   "calls_logged_with_cost": 2,
+   "label": "Negative",
+   "logged_cost_usd": 2.2e-05,
+   "model_activity_attempts": [
+    2,
+    1
+   ],
+   "model_calls_seen_by_framework": 2,
+   "notices": [
+    "new"
+   ],
+   "record_rows": 1,
+   "repeated_keys": 0,
+   "request_ids": [
+    "invoke_model_activity-3/2",
+    "invoke_model_activity-4/1"
+   ],
+   "retries_after_failure": {
+    "invoke_model_activity": 1
+   }
+  },
+  "SCM-135": {
+   "calls_logged_with_cost": 2,
+   "label": "Negative",
+   "logged_cost_usd": 2.2e-05,
+   "model_activity_attempts": [
+    2,
+    1
+   ],
+   "model_calls_seen_by_framework": 2,
+   "notices": [
+    "new"
+   ],
+   "record_rows": 1,
+   "repeated_keys": 0,
+   "request_ids": [
+    "invoke_model_activity-3/2",
+    "invoke_model_activity-4/1"
+   ],
+   "retries_after_failure": {
+    "invoke_model_activity": 1
+   }
+  },
+  "SCM-150": {
+   "calls_logged_with_cost": 2,
+   "label": "Negative",
+   "logged_cost_usd": 2.2e-05,
+   "model_activity_attempts": [
+    2,
+    1
+   ],
+   "model_calls_seen_by_framework": 2,
+   "notices": [
+    "new"
+   ],
+   "record_rows": 1,
+   "repeated_keys": 0,
+   "request_ids": [
+    "invoke_model_activity-3/2",
+    "invoke_model_activity-4/1"
+   ],
+   "retries_after_failure": {
+    "invoke_model_activity": 1
+   }
+  },
+  "SCM-173": {
+   "calls_logged_with_cost": 2,
+   "label": "Negative",
+   "logged_cost_usd": 2.2e-05,
+   "model_activity_attempts": [
+    2,
+    1
+   ],
+   "model_calls_seen_by_framework": 2,
+   "notices": [
+    "new"
+   ],
+   "record_rows": 1,
+   "repeated_keys": 0,
+   "request_ids": [
+    "invoke_model_activity-3/2",
+    "invoke_model_activity-4/1"
+   ],
+   "retries_after_failure": {
+    "invoke_model_activity": 1
+   }
+  }
+ },
+ "run": {
+  "cases": 10,
+  "fake_delay_s": 2,
+  "fake_model": true,
+  "framework": "temporalio-openai-agents 2.0.0, openai-agents 0.24.0 with LitellmModel, litellm 1.110.2",
+  "kill": {
+   "at_s": 0.8,
+   "case_running_a_model_call": "SCM-173",
+   "signal": "SIGKILL",
+   "worker_processes_left": 0
+  },
+  "run_id": "b4c",
+  "seconds": 16.4,
+  "seed": 7
+ },
+ "totals": {
+  "calls_logged": 20,
+  "duplicate_effects": 0,
+  "extra_model_attempts": 10,
+  "record_rows": 10
+ }
+}
