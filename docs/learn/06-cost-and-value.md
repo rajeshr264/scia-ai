@@ -11,11 +11,13 @@ Prices: SCIA uses Claude Haiku through LiteLLM, and costs use LiteLLM's bundled 
 | One chat question (typical), real model | $0.0016 for 5 questions, so about $0.0003 each | [E6 timing devlog](../devlog/2026-12-05-container-e6-timing.md), 2026-12-05 |
 | One triage case, rule screen then model, worst case (every reply at the 1,024-token maximum) | $0.000876 | [B3 report b3-fake-2](../devlog/b3-runs/b3-fake-2/report.md) |
 | One triage case, model for every case, worst case | $0.001078 | same |
+| One triage case, rule screen then model, real model | about $0.00019 (3 runs: $0.000190 to $0.000194) | [B3 memo, paid runs](../decisions/memos/b3-rules-before-models.md) |
+| One triage case, model for every case, real model | about $0.00030 (3 runs: $0.000299 to $0.000308) | same |
 | 200 triage cases, rule screen then model, worst case | $0.175235 | same |
 | A crash that repeats one model call (drill 2) | $0.000011 extra | [Simulation run m3m](../devlog/sim-runs/m3m/report.md) |
 | A full eval run: access suite, 170 trials, real model | $0.045 | [Results](../results.md) |
 
-The triage numbers come from a **fake model** (a stand-in that returns canned answers and costs nothing), with tokens counted locally and priced at list price. They are a ceiling, not a bill: the paid run that would measure real triage cost is still blocked ([Limits](10-limits-and-honesty.md)).
+The triage numbers come from a **fake model** (a stand-in that returns canned answers and costs nothing), with tokens counted locally and priced at list price. They are a ceiling, not a bill. The paid runs on 2026-12-08 measured the real cost at about a quarter of that ceiling.
 
 Per model: SCIA uses one model, Haiku, for every step (decision D5), so there is one row per step, not per model. Choosing between models (bake-off B2) is deferred ([How decisions were made](07-how-decisions-were-made.md#b2-model-choice-not-run)).
 

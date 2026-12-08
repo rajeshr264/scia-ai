@@ -21,5 +21,5 @@ Each of these is known and not yet fixed.
 6. **Chart review can't report pending results.** The synthetic record has no lab or imaging results, so the chart review says so instead.
 7. **B4's LiteLLM path is beta and unmetered.** It runs through an adapter its own docs call beta, and its model calls bypass the spend ledger.
 8. **One node.** All results come from one laptop node; no multi-node test exists.
-9. **No paid runs yet in this round.** The paid B3 accuracy run, the chart-review paid run and the eval suites at agent version 5 wait for a real model key in the cluster. Until then, B3's accuracy is unknown and chart review is checked only on the fake model.
+9. **Small paid samples.** B3's accuracy comes from 3 runs of 200 synthetic cases, and the eval suites at agent version 5 ran once per task (k=1). Chart review passed 5 of 6 with the real model ([M5 paid runs](../devlog/2026-12-08-m5-paid-runs.md)).
 10. **No Hadoop story yet.** [Why SCIA exists](01-why-scia-exists.md) has a slot for the Developer's story.

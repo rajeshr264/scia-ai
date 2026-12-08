@@ -31,6 +31,6 @@ A physician has a patient at 9:00 and two minutes to prepare. In the chat they p
 
 If front desk staff ask the same question, they get the visits only. The other sections say "I can't share this" and name who can. If the physician is not on the patient's care team, nothing comes back.
 
-**How it is checked.** Six eval tasks, graded by code. One grader fails any fact line with no citation, a citation to the wrong tool, or a date not in that patient's record. On the fake model, 6 of 6 passed ([report](../devlog/chart-review-runs/fake-f1.md)). The run with the real model waits for a real key ([Limits](10-limits-and-honesty.md)).
+**How it is checked.** Six eval tasks, graded by code. One grader fails any fact line with no citation, a citation to the wrong tool, or a date not in that patient's record. On the fake model, 6 of 6 passed ([report](../devlog/chart-review-runs/fake-f1.md)). With the real model, 5 of 6 passed: in one answer the model added a line counting the visits without a citation ([M5 paid runs](../devlog/2026-12-08-m5-paid-runs.md)).
 
 **Where AI helps:** pulling the record together in seconds, with sources to check. **Where humans decide:** everything clinical. The skill gives no advice, ranking or diagnosis.

@@ -47,11 +47,11 @@ Practice questions with model answers. Each answer points to the page that expla
 
 ## Cost and routing
 
-29. **What does a triage case cost?** At most $0.000876 at list price with the rule screen, from a fake-model run; the real cost waits for the paid run. ([06](06-cost-and-value.md))
+29. **What does a triage case cost?** About $0.00019 with the rule screen and $0.00030 without, measured in three paid runs of 200 cases; the fake-model ceiling was $0.000876. ([06](06-cost-and-value.md))
 30. **What does a chat question cost?** About $0.0003 (5 typical questions cost $0.0016). ([06](06-cost-and-value.md))
 31. **How is spend capped?** A spend ledger in Postgres, checked by the router before every call; $5 a day. ([03](03-architecture.md#router))
 32. **Why only one model?** Routing between models waits for model evals (B2), deferred. ([07](07-how-decisions-were-made.md#b2-model-choice-not-run))
-33. **Why a rule screen before the model?** It ended 36 of 200 cases with no model call (164 against 200 calls per 100 cases) and explains each exclusion by a named rule. Its accuracy effect isn't measured yet. ([07](07-how-decisions-were-made.md#b3-rules-before-models))
+33. **Why a rule screen before the model?** It ended 36 of 200 cases with no model call (164 against 200 calls per 100 cases) and explains each exclusion by a named rule. In the paid runs it raised specificity from 0.833 to 0.967 with the same sensitivity (1.000). ([07](07-how-decisions-were-made.md#b3-rules-before-models))
 34. **Is the model bill the main cost?** No. In the 40-cases-a-day example it is about $13 a year; servers and people were not measured and are far larger. ([06](06-cost-and-value.md#worked-example-a-hospital-with-about-40-cases-a-day))
 
 ## Failure handling

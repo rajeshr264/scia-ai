@@ -24,7 +24,7 @@ Rules that keep a bake-off honest:
 [Memo](../decisions/memos/b3-rules-before-models.md). (a) a fixed rule screen first, then the model; (b) the model for every case.
 
 - **Measured** on all 200 synthetic cases with the fake model: the rule screen ended 36 cases with no model call, so (a) made 164 model calls per 100 cases against 200 for (b). Worst-case cost per case at list price: $0.000876 against $0.001078 ([report](../devlog/b3-runs/b3-fake-2/report.md)).
-- **Not measured yet.** Which option is more accurate. That needs the paid run, which waits for a real model key (see [Limits](10-limits-and-honesty.md)).
+- **Paid runs** (3 runs of all 200 cases, real model, $0.2979 in all; [memo](../decisions/memos/b3-rules-before-models.md)): both options flagged every case that needed a hospitalist (sensitivity 1.000). With the rule screen, specificity was 0.967 against 0.833: the model alone flagged about a third of the cases the rules end, even with the rules in its prompt. No group did measurably worse with the rule screen. The real parse step failed 2 to 11 times a run in (a) and 21 to 26 in (b); each failure became Maybe.
 - **Decision.** The Developer accepted (a) provisionally on 2026-12-08: rules first, pending the accuracy numbers. [ADR-020](../adr/020-rules-before-models.md) stays Proposed.
 - **What would change it.** The paid run shows (b) as good on the rule cases and clearly better elsewhere; a rule proves wrong for a whole group; or a much more expensive model makes the saved calls matter.
 
