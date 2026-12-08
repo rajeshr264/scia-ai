@@ -130,7 +130,7 @@ Three judgment calls in this table:
 1. Billing sees diagnoses, because claims carry diagnosis codes.
 2. Physicians do not see cost. This gives every role at least one blocked field, so every role can be tested as allowed and as blocked.
 3. Physicians and nurses see only assigned patients. This adds a second kind of block: right role, wrong patient.
-4. The hospitalist column was added in P07 (2026-12-06) for the triage inbox and awaits the Developer's review. A hospitalist reviews triage results for assigned cases only and sees no address or billing. The triage step's role guard maps the pre-op note to diagnoses, the medication list to medications, and the insurance member ID to billing.
+4. The hospitalist column was added in P07 (2026-12-06) for the triage inbox. The Developer accepted it on 2026-12-08, in the M4 prompt. A hospitalist reviews triage results for assigned cases only and sees no address or billing. The triage step's role guard maps the pre-op note to diagnoses, the medication list to medications, and the insurance member ID to billing.
 
 ## 5. How a chat works
 
