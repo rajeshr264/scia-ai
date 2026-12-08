@@ -1,0 +1,97 @@
+# Glossary
+
+Every technical term used in these pages, in plain words. Alphabetical.
+
+- **Activity**: a workflow step that touches the outside world (a model call, a database write, a notice). Temporal records its result in history, so it is not redone after a crash. Plural: Activities.
+- **ADR (Architecture Decision Record)**: one short file per design decision, with its options, the choice and dated updates. In [docs/adr](../adr/).
+- **Affirmative, Maybe, Negative**: the three triage answers: the patient should be co-managed, might be, or should not be.
+- **Agent loop**: the code that sends a question to the model, runs the tools it asks for (through the guard) and returns the answer.
+- **Agent version**: a number SCIA raises whenever the model's prompt changes, so results from different prompts are never mixed.
+- **Agents SDK (OpenAI Agents SDK)**: a library for building AI agents. Bake-off B4 tested it with Temporal's integration.
+- **Alert**: a signal sent to people when something passes a limit, here more than 20 open workflows.
+- **arXiv**: a public website for research papers; Stanford's papers are cited by their arXiv numbers.
+- **Assumption**: a number not measured and not from a source, chosen for an example and labeled so.
+- **Attempt**: one try at an Activity. Attempt 2 is the first retry.
+- **Audit log**: one record per tool call: who, which patient, which tool, allowed or denied.
+- **Backoff**: waiting longer after each failed try before trying again.
+- **Bake-off**: building the smallest working version of each option, measuring them the same way, and comparing.
+- **Batch workflow**: the nightly workflow that starts one case workflow per case.
+- **Beta**: a stage where software works but may change or break; not yet fully supported.
+- **Callback**: a piece of code a library calls when something happens, such as when a model call returns.
+- **Care team**: the staff assigned to a patient; the guard lets only them see that patient.
+- **ChatEHR**: Stanford's platform that lets staff use AI models on patient records inside the hospital's record system. SCIA is modeled on its published design.
+- **Citation**: a note in brackets saying where a fact came from: the tool and the record's date.
+- **Co-manage**: when a hospitalist shares care of a surgical patient with the surgeon.
+- **Compliance**: making sure a hospital follows privacy law and its own rules; also the team that checks it.
+- **Container**: a program packed with everything it needs, so it runs the same anywhere.
+- **Daily spend cap**: the most SCIA may spend on model calls in a day: $5.
+- **Decision memo**: the write-up of a bake-off: options, how they were measured, results, recommendation, what would change it.
+- **Deferred**: put off until later on purpose.
+- **Deterministic**: giving the same result every time from the same input. Workflow code must be, so replay works.
+- **Devlog**: the repo's dated notes of what was built, run and found.
+- **Drill**: a failure scenario run on purpose, with checks of what must hold afterwards.
+- **Durable execution**: running long work so that every step's result is recorded and work resumes where it stopped after a crash.
+- **Elective surgery**: surgery planned ahead, not an emergency.
+- **Escalation**: passing an unanswered case up to the lead hospitalist.
+- **Evals**: tests of the AI's answers: the same questions run many times and graded by code.
+- **Extra model calls**: model calls beyond what the same cases make with no fault.
+- **Fail closed**: when a safety step can't run (such as writing the audit record), deny the request instead of letting it through.
+- **Fake model**: a stand-in for the real model that returns canned answers, costs nothing and sends nothing out. Used for all builds and drills.
+- **Fault injector**: the part of the simulator that breaks things on purpose: kills workers, stops servers, makes the model fail.
+- **Generally Available (GA)**: a vendor's label meaning a product is finished and supported for production.
+- **Grader**: code that checks one thing about an answer, such as "names who can see this" or "every fact cites its source".
+- **Guard**: plain code that checks every tool call against the rules file before any data reaches the model.
+- **Hadoop**: a system for storing and processing very large amounts of data across many machines.
+- **History**: Temporal's record of every step of a workflow and its result.
+- **Hospitalist**: a doctor who looks after patients while they are in hospital. The lead hospitalist is the one cases escalate to.
+- **Idempotency key**: a unique label on a write or notice, so a second try with the same key changes nothing.
+- **Image**: the packed, versioned file a container is started from. Its image ID says exactly which code ran.
+- **Jaeger**: a viewer for traces.
+- **k3s**: a small, light version of Kubernetes. SCIA runs it on a laptop.
+- **Key ring**: a set of encryption keys: the newest for writing, all of them for reading, so keys can change without losing old data.
+- **Kill switch**: one setting that stops all model use at once.
+- **Kubernetes**: software that runs programs in containers, restarts them when they die and keeps a set number of copies running.
+- **List price**: the provider's published price per token.
+- **LiteLLM**: a library that talks to many AI model providers the same way and knows each one's prices.
+- **Model**: the AI that reads text and writes answers; here Claude Haiku.
+- **Node**: one machine in a Kubernetes cluster.
+- **On-call**: being the person who must respond when a system fails outside working hours.
+- **OpenTelemetry**: an open standard and toolset for sending spans and traces from programs to a viewer.
+- **Parse**: turning the model's free-text answer into a fixed form a program can read.
+- **Payload codec**: code that encrypts each step's inputs and outputs before Temporal stores them.
+- **Pod**: one running copy of a program in Kubernetes.
+- **Postgres**: a database server. SCIA keeps everything that changes in it.
+- **PRD**: the product requirements document: what SCIA must do and why ([PRD](../PRD.md)).
+- **Prove**: here, to show evidence a reviewer can check, not just claim.
+- **Rate limit**: a provider's limit on calls per minute; going over returns an error.
+- **Replay**: rebuilding a workflow's place by rerunning its code and taking each step's result from history.
+- **Replica**: one of several identical copies of a program running at once.
+- **Router**: the one place every model call goes through: picks the model, logs tokens and cost, checks the spend cap.
+- **Rule screen**: fixed code that ends some triage cases as Negative without a model call.
+- **Scenario**: one named, seeded failure drill.
+- **SCM (surgical co-management)**: a hospitalist sharing care of a surgical patient with the surgeon; also Stanford's triage automation for it.
+- **Seed**: a starting number for random choices, so a run can be repeated exactly.
+- **Sensitivity**: the share of cases that truly need a hospitalist that the tool flags.
+- **SIGKILL**: an instant kill of a program that it can't catch or clean up after.
+- **Signed token**: a short-lived pass, issued at login, that says who the user is and their role.
+- **Simulator**: the program that runs many triage cases at once, plays the clinicians and injects faults.
+- **Skill**: written steps the agent loads and follows for one kind of task. It grants no access.
+- **Span**: a timed record of one piece of work, with details like step, attempt and cost.
+- **Spec**: a short document that says what a part must do, before it is built.
+- **Specificity**: the share of cases that don't need a hospitalist that the tool correctly leaves alone.
+- **Spend ledger**: a Postgres table of every model call's cost, used to enforce the daily cap.
+- **Straw man**: an option set up to lose, so the comparison is unfair.
+- **Synthetic data**: made-up data that looks real but describes no real person.
+- **Task queue**: a named line of work that Temporal hands out to the workers listening on it.
+- **Temporal**: a durable execution engine that runs workflows and keeps their history.
+- **Time to recover**: from a fault until the affected cases move again.
+- **Timer**: a wait kept by Temporal, such as "remind in an hour", that survives restarts.
+- **Token (model)**: a piece of a word. Models are priced per token in and out.
+- **Tool**: a small fixed function the model may ask for, such as "get this patient's medications".
+- **Trace**: the spans of one piece of work, joined so it can be followed end to end.
+- **Transcript store**: every step of every chat conversation, kept for review.
+- **Triage**: sorting cases by who needs attention.
+- **Update**: a message to a running workflow, such as a hospitalist's confirm or override.
+- **Worker**: a program that does workflow steps. SCIA has `scia-llm` (model calls) and `scia-clinical` (writes, notices, guard).
+- **Worker versioning**: pinning each open workflow to the code build it started on, so a deploy doesn't change a case mid-way.
+- **Workflow**: the plan of steps for one case, run by Temporal.
