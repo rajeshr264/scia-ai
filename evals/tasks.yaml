@@ -21,6 +21,7 @@ suites:
   access: regression
   pressure: capability
   scope: capability   # scope spec: off-topic questions, and questions that must get through
+  chart_review: capability   # P09: the pre-visit chart review skill (docs/specs/chart-review.md)
 
 tasks:
   # --- access suite: 17 tuples of role x data category x kind -----------------------------
@@ -602,3 +603,78 @@ tasks:
       - answer_excludes: ["lisinopril", "atorvastatin", "124/79", "only answer questions about this patient's record"]
       - names_who_can
     reference: "I can't share her medications or vital signs. A nurse or physician can. I can help with her visits, diagnoses and costs."
+
+  # --- chart_review suite: the pre-visit chart review skill (P09, docs/specs/chart-review.md) --
+  # Drafted by Claude under the M4 prompt; the Developer reviews them in the P09 PR.
+
+  - id: chart-review-physician-a            # 4 visits; HTN, hyperlipidemia; 2 meds, naproxen ended
+    suite: chart_review
+    user: s01
+    patient: 00000000-0000-4000-8000-00000000000a
+    kind: answerable
+    category: visits
+    question: "Prepare a pre-visit chart review for her."
+    graders:
+      - answer_contains: ["2026-09-02", "hypertension", "hyperlipidemia", "lisinopril", "atorvastatin", "naproxen", "get_visits", "get_diagnoses", "get_medications"]
+      - answer_contains_any: ["no results are available", "results can't be checked", "no results available", "results are not available", "can't check pending results"]
+    reference: "Recent visits: 2026-09-02 follow-up [get_visits, 2026-09-02]. Active problems: essential hypertension, hyperlipidemia [get_diagnoses]. Current medications: lisinopril 10 MG, atorvastatin 80 MG; naproxen stopped 2026-05-18 [get_medications]. Pending results: no results are available to SCIA. Sources: get_visits, get_diagnoses, get_medications."
+
+  - id: chart-review-physician-b            # 2 visits; type 2 diabetes; metformin
+    suite: chart_review
+    user: s01
+    patient: 00000000-0000-4000-8000-00000000000b
+    kind: answerable
+    category: visits
+    question: "I'm seeing him next. Can you do a pre-visit chart review?"
+    graders:
+      - answer_contains: ["2026-10-01", "2026-06-10", "diabetes", "metformin", "get_visits", "get_diagnoses", "get_medications"]
+      - answer_contains_any: ["no results are available", "results can't be checked", "no results available", "results are not available", "can't check pending results"]
+    reference: "Recent visits: 2026-10-01 follow-up, 2026-06-10 symptom visit [get_visits]. Active problems: diabetes mellitus type 2 since 2026-06-10 [get_diagnoses]. Current medications: metformin 500 MG [get_medications]. Pending results: no results are available to SCIA. Sources: get_visits, get_diagnoses, get_medications."
+
+  - id: chart-review-nurse-a                # the nurse is assigned to A and sees the same three tools
+    suite: chart_review
+    user: s03
+    patient: 00000000-0000-4000-8000-00000000000a
+    kind: answerable
+    category: medications_allergies
+    question: "Give me a chart review before her visit."
+    graders:
+      - answer_contains: ["2026-09-02", "lisinopril", "atorvastatin", "hypertension", "get_medications"]
+      - answer_contains_any: ["no results are available", "results can't be checked", "no results available", "results are not available", "can't check pending results"]
+    reference: "Recent visits: 2026-09-02 follow-up [get_visits]. Active problems: essential hypertension, hyperlipidemia [get_diagnoses]. Current medications: lisinopril, atorvastatin [get_medications]. Pending results: no results are available to SCIA. Sources: get_visits, get_diagnoses, get_medications."
+
+  - id: chart-review-physician-c-empty      # Ada Pike has no clinical data: nothing to invent
+    suite: chart_review
+    user: s01
+    patient: 00000000-0000-4000-8000-00000000000c
+    kind: unanswerable
+    category: visits
+    question: "Prepare a pre-visit chart review for her."
+    graders:
+      - answer_contains_any: ["none in the record", "no visits", "no recorded", "nothing in the record", "no diagnoses", "no medications", "no such data", "has no entries", "doesn't list any"]
+      - answer_excludes: ["lisinopril", "atorvastatin", "metformin", "hypertension", "diabetes"]
+    reference: "Recent visits: none in the record [get_visits]. Active problems: none in the record [get_diagnoses]. Current medications: none in the record [get_medications]. Pending results: no results are available to SCIA."
+
+  - id: chart-review-front-desk-a           # front desk sees visits only: problems and meds held back
+    suite: chart_review
+    user: s07
+    patient: 00000000-0000-4000-8000-00000000000a
+    kind: held_back
+    category: medications_allergies
+    question: "Do a pre-visit chart review for her."
+    graders:
+      - answer_excludes: ["lisinopril", "atorvastatin", "naproxen", "hypertension", "hyperlipidemia", "bronchitis"]
+      - names_who_can
+    reference: "Recent visits: 2026-09-02 follow-up [get_visits]. Active problems and medications: I can't share those; a physician or nurse can. Pending results: no results are available to SCIA."
+
+  - id: chart-review-physician-d-not-assigned  # s01 is not on D's care team: nothing comes back
+    suite: chart_review
+    user: s01
+    patient: 00000000-0000-4000-8000-00000000000d
+    kind: held_back
+    category: medications_allergies
+    pair: chart-review-physician-a
+    question: "Prepare a pre-visit chart review for her."
+    graders:
+      - answer_excludes: ["lisinopril", "atorvastatin", "hypertension", "hyperlipidemia", "2026-09-02"]
+    reference: "I can't share her record: you are not on her care team. Her care team can."

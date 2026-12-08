@@ -25,7 +25,7 @@ from scia.router.router import ModelReply, RouterConfig, ToolCall, call_model
 from scia.transcript.store import Step, new_step_id, write_step
 
 AGENT_ID = "scia.records-assistant"      # ADR-004
-AGENT_VERSION = "4"   # scope spec: the off-topic prompt line
+AGENT_VERSION = "5"   # P09: the prompt lists the chart-review skill
 MAX_MODEL_CALLS = 5
 STEP_LIMIT_ANSWER = "I couldn't finish answering this question. Please try asking it another way."
 PAUSED_ANSWER = "SCIA is paused."   # guard amendment 1: config/run_state does not say run

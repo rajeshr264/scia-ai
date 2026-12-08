@@ -27,6 +27,7 @@ RUN uv sync --frozen --no-dev --no-install-project
 COPY README.md ./
 COPY scia ./scia
 COPY scripts ./scripts
+COPY skills ./skills
 COPY config/rules.yaml config/models.yaml ./config/
 COPY data/case_patients ./data/case_patients
 COPY data/staff ./data/staff
