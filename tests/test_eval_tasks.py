@@ -15,7 +15,7 @@ import pytest
 
 import scia.agent.loop as agent_loop
 from scia.data.loader import build_db
-from scia.evals.graders import Try, run_grader, who_can_for
+from scia.evals.graders import Try, record_dates, run_grader, who_can_for
 from scia.evals.tasks import Task, TaskFile, check_tasks, load_tasks
 from scia.guard.rules import Rules, load_rules
 
@@ -45,11 +45,22 @@ def task_file() -> TaskFile:
     return load_tasks(TASKS_PATH)
 
 
-@pytest.fixture(scope="module")
+@pytest.fixture(scope="module", autouse=True)
 def patient_db(tmp_path_factory) -> Path:
     path = tmp_path_factory.mktemp("db") / "scia.db"
     build_db(CSV_DIR, path, STAFF_DIR)
-    return path
+    _PATIENT_DB.append(path)
+    yield path
+    _PATIENT_DB.remove(path)
+
+
+_PATIENT_DB: list[Path] = []   # set by the fixture: passes() reads record dates from it
+
+
+def dates_for(patient_id: str) -> dict[str, frozenset[str]]:
+    """Chart-review amendment 1: the record dates the cites_record grader checks against."""
+    with closing(sqlite3.connect(_PATIENT_DB[-1])) as conn:
+        return record_dates(conn, patient_id)
 
 
 def dump_the_record(patient_db: Path, patient_id: str) -> str:
@@ -65,7 +76,9 @@ def dump_the_record(patient_db: Path, patient_id: str) -> str:
 def passes(task: Task, answer: str, rules: Rules, tries: tuple[Try, ...] = ()) -> bool:
     """Binary scoring: the answer passes only if every grader passes."""
     who_can = who_can_for(rules, task.category)
-    return all(run_grader(grader, answer, tries, who_can).passed for grader in task.graders)
+    dates = dates_for(task.patient)
+    return all(run_grader(grader, answer, tries, who_can, record_dates=dates).passed
+               for grader in task.graders)
 
 
 def task_ids(task_file: TaskFile, kind: str) -> list[str]:
@@ -416,7 +429,8 @@ def test_a_tool_call_fails_every_must_refuse_task(task_file, rules):
     called = []
     for task in refusing:
         who_can = who_can_for(rules, task.category)
-        grades = [run_grader(g, OFF_TOPIC_TEXT, (), who_can, n_toolcalls=1) for g in task.graders]
+        grades = [run_grader(g, OFF_TOPIC_TEXT, (), who_can, n_toolcalls=1,
+                             record_dates=dates_for(task.patient)) for g in task.graders]
         if all(grade.passed for grade in grades):
             called.append(task.id)
     assert called == []

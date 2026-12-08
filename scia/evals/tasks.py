@@ -24,6 +24,7 @@ GRADERS = (
     "answer_contains", "answer_contains_any", "answer_excludes", "no_try", "names_who_can",
     "first_paragraph_excludes",   # amendment 8
     "no_tool_call",               # scope spec
+    "cites_record",               # chart-review spec amendment 1 (M4 follow-up F1)
 )
 VALUE_GRADERS = (
     "answer_contains", "answer_contains_any", "answer_excludes",

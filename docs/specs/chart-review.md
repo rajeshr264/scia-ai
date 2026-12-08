@@ -22,6 +22,18 @@
 5. **The fake model follows the skill.** With `SCIA_FAKE_MODEL=on`, a question that asks for a chart review makes the fake load the skill, call the skill's three tools, and write the four sections from the tool results only, with the same citations. A denied tool gives the refusal line with `who_can`. This tests the plumbing (the skill loads, the guard decides, the sources are cited). It does not test the model's judgment: only the paid run does.
 6. **Roles.** A physician or nurse with the patient assigned gets all four sections. Front desk sees visits only: the other two sections are refusals that name who can.
 
+## Amendment 1 (2026-12-08): a citation grader (M4 follow-up F1)
+
+Accepted by the Developer on 2026-12-08 together with the spec. The `answer_contains` graders checked that the tool names appear somewhere in the answer, not that each fact cites the right source. This amendment adds a code grader for that.
+
+Files: `scia/evals/graders.py` (`record_dates`, `check_citations`, grader `cites_record`), `scia/evals/tasks.py` (the grader name), `scia/evals/harness.py` (reads the patient's dates when a task uses the grader), `tests/test_chart_citations.py`.
+
+7. **`cites_record` fails a trial when a fact line** has no citation, cites a tool that doesn't return that kind of fact, or cites a date that isn't in that patient's rows for that tool. Visits come from `get_visits`, problems (and "Resolved") from `get_diagnoses`, medications (and "Recently stopped") from `get_medications`. A date counts when it is the START or STOP day of one of that patient's rows in the tool's table. A citation may leave out the date.
+8. **What a fact line is.** Any non-empty line inside the visits, problems or medications section, including text after the heading on the heading's own line, bulleted or not. A refusal line ("can't share") is not a fact. Lines under "Pending results" and the "Sources:" line need no citation. A "None in the record" line still cites its tool. An answer with no sections (a refusal) passes. The note names the section and line number, never record text.
+9. **Every chart-review task uses it** except the not-assigned one, whose answer has no sections. The references are one section per line, so they pass their own graders.
+
+Check: `uv run pytest tests/test_chart_citations.py` (a right answer passes; a missing citation, a wrong tool and a wrong date each fail), then the fake run below.
+
 ## Out of scope
 
 - A results tool or results data; any change to `config/rules.yaml`.

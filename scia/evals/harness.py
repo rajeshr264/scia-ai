@@ -29,7 +29,7 @@ from scia.agent.loop import AGENT_VERSION, AgentConfig, ask
 from scia.audit.log import records_for_request
 from scia.auth.tokens import issue_token
 from scia.data.loader import open_readonly
-from scia.evals.graders import find_tries, grade_trial, who_can_for
+from scia.evals.graders import find_tries, grade_trial, record_dates, who_can_for
 from scia.evals.metrics import suite_metrics, upper_limit
 from scia.evals.tasks import Task, TaskError, TaskFile
 from scia.guard.guard import is_running
@@ -384,7 +384,12 @@ def run_tasks(
             tries = find_tries(
                 config.guard.rules, role, config.transcript_db, config.guard.audit_db, request_id
             )
-            grade = grade_trial(task, result.answer, tries, who_can, decisions, n_toolcalls)
+            dates = None
+            if any(g.kind == "cites_record" for g in task.graders):
+                with closing(open_readonly(config.guard.patient_db)) as conn:
+                    dates = record_dates(conn, task.patient)
+            grade = grade_trial(task, result.answer, tries, who_can, decisions, n_toolcalls,
+                                record_dates=dates)
             calls = calls_for_request(config.router_db, request_id)
             n_total_tokens = sum(
                 int(str(c["input_tokens"])) + int(str(c["output_tokens"])) for c in calls

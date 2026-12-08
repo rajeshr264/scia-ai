@@ -29,6 +29,7 @@ from b4.worker import connect_with, plugin
 from b4.workflow import QUEUE, AgentTriageWorkflow
 from temporalio.api.enums.v1 import EventType
 
+from scia.provenance import run_provenance
 from scia.sim.plan import pick_cases
 from scia.store.db import connect
 from scia.triage.activities import load_cases
@@ -148,7 +149,8 @@ async def main(args: argparse.Namespace) -> int:
     report = {"run": {"run_id": args.run_id, "seed": args.seed, "cases": len(cases),
                       "seconds": seconds, "kill": kill, "fake_model": True,
                       "fake_delay_s": 2, "framework": "temporalio-openai-agents 2.0.0, "
-                      "openai-agents 0.24.0 with LitellmModel, litellm 1.110.2"},
+                      "openai-agents 0.24.0 with LitellmModel, litellm 1.110.2",
+                      **run_provenance()},
               "cases": per_case,
               "totals": {"extra_model_attempts": sum(sum(a - 1 for a in v[
                   "model_activity_attempts"]) for v in per_case.values()),
