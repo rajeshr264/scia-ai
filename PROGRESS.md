@@ -1,4 +1,4 @@
-## Status: M5 done except the Developer's items: F3 paid runs (no key), the Hadoop story, the tutor check   (updated 2026-12-08T20:30Z)
+## Status: M5 merged (#25 to #28, 2026-12-08); open items need the Developer: F3 paid runs (no key), the Hadoop story, the tutor check   (updated 2026-12-08T18:30Z)
 ## Spend today: $0.00 of $5 (ledger total for real rows, 2026-12-08; every run used the fake model; no real key)
 
 Plan: [durable workflows](docs/plans/durable-workflows.md). Every phase and its PR (check state with `gh pr view`):
@@ -14,12 +14,12 @@ Plan: [durable workflows](docs/plans/durable-workflows.md). Every phase and its 
 | P06 OpenTelemetry | `phase-06-otel` | [#22](https://github.com/rajeshr264/scia-ai/pull/22) | merged | met |
 | P07 simulation | `phase-07-simulation` | [#23](https://github.com/rajeshr264/scia-ai/pull/23) | merged | met |
 | P08 bake-offs | `phase-08-bakeoffs` | [#24](https://github.com/rajeshr264/scia-ai/pull/24) | merged | met except the B3 paid run (blocked) |
-| P09 chart review | `phase-09-chart-review` | [#25](https://github.com/rajeshr264/scia-ai/pull/25) | draft, **ready to merge** | met on the fake model; paid run blocked. With Postgres at `a088941`: 1320 passed, 4 skipped; CI passes |
-| M4 follow-ups F1 to F3 | `m4-followups` (from `phase-09-chart-review`) | [#26](https://github.com/rajeshr264/scia-ai/pull/26) | draft | met except F3 (no key). With Postgres 1340 passed, 4 skipped; CI passes after the known-fail fix |
-| P10 learn docs | `phase-10-learn-docs` (from `m4-followups`) | [#27](https://github.com/rajeshr264/scia-ai/pull/27) | draft | met except the Hadoop story and the tutor check (Developer). 0 broken links; CI passes |
-| P11 final checks | `phase-11-final-checks` (from `phase-10-learn-docs`) | [#28](https://github.com/rajeshr264/scia-ai/pull/28) | draft | met: the four tasks with evidence in the [P11 devlog](docs/devlog/2026-12-08-p11-final-checks.md) |
+| P09 chart review | `phase-09-chart-review` | [#25](https://github.com/rajeshr264/scia-ai/pull/25) | merged 2026-12-08 | met on the fake model; paid run blocked. With Postgres at `a088941`: 1320 passed, 4 skipped; CI passes |
+| M4 follow-ups F1 to F3 | `m4-followups` (from `phase-09-chart-review`) | [#26](https://github.com/rajeshr264/scia-ai/pull/26) | merged 2026-12-08 | met except F3 (no key). With Postgres 1340 passed, 4 skipped; CI passes after the known-fail fix |
+| P10 learn docs | `phase-10-learn-docs` (from `m4-followups`) | [#27](https://github.com/rajeshr264/scia-ai/pull/27) | merged 2026-12-08 | met except the Hadoop story and the tutor check (Developer). 0 broken links; CI passes |
+| P11 final checks | `phase-11-final-checks` (from `phase-10-learn-docs`) | [#28](https://github.com/rajeshr264/scia-ai/pull/28) | merged 2026-12-08 | met: the four tasks with evidence in the [P11 devlog](docs/devlog/2026-12-08-p11-final-checks.md) |
 
-Merge order: #25, #26, #27, #28.
+All merged into `main` on 2026-12-08, in order; CI on `main` passes after #28.
 
 ## Done
 - [x] CI fix: `run_evals.py --known-fail` passes record dates to `cites_record` (#26, merged forward into #27). CI on #26 and #27 passes.
@@ -38,7 +38,6 @@ Merge order: #25, #26, #27, #28.
 ## Next
 - [ ] F3 paid runs, when a real key is in the cluster (see Blockers).
 - [ ] After the Developer writes the Hadoop story and runs the tutor check, record the results in #27.
-- [ ] Merge #25, #26, #27, #28 in order (the Developer).
 
 ## Blockers
 - 2026-12-08 P10: **the Hadoop story** in `docs/learn/01-why-scia-exists.md` is a marked slot. The repo has no account of the Developer's story, and the docs don't invent one. Needs the Developer to write it (or give the facts).
@@ -49,7 +48,6 @@ Merge order: #25, #26, #27, #28.
 - 2026-12-08 P09 paid run (approved up to $1.00): **not run**, for the same reason. Estimate: about $0.03. Command, on `phase-09-chart-review`: `uv run python scripts/run_evals.py --suite chart_review --k 1`.
 
 ## Awaiting Developer decision
-- **#25 ready to merge** (full suite with Postgres at `a088941`: 1320 passed, 4 skipped). Then #26, then #27.
 - Chart-review spec amendment 1 (the `cites_record` grader), #26.
 - ADR-009 status line: the Developer marked it Decided (M5 prompt); the edit to the file is left to the Developer. ADR-020 stays Proposed until B3's paid run.
 - The Hadoop story for `docs/learn/01-why-scia-exists.md`, and a sourced figure for Assumption A4 in `06` if wanted (#27).
@@ -61,9 +59,7 @@ Merge order: #25, #26, #27, #28.
 
 **Usage at stop:** 5-hour window 85% (resets Tue 12:40); 7-day window 58% (resets Fri 19:00). After the stop at 80%, the Developer raised the limit to 95%; `budget_check.py --limit 95` returned exit 0 after every task since.
 
-**Task in progress:** none. M5's work that needs no Developer input is done.
-- Current branch: `phase-11-final-checks` (holds this file). Clean and pushed.
-- Branch chain: `phase-09-chart-review` (#25) → `m4-followups` (#26) → `phase-10-learn-docs` (#27) → `phase-11-final-checks` (#28). Merge in that order.
+**Task in progress:** none. #25 to #28 are merged into `main`. New work branches from `main`.
 - When the real key is in `scia/scia-secrets`: F3 (see Blockers). Then update the B3 memo, the chart-review spec and the spend line here from the ledger.
 
 **Files changed this session:**
