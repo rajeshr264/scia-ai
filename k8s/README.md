@@ -6,11 +6,12 @@ Today this targets k3s inside Colima on the laptop: one node, arm64. It uses syn
 
 ## Never in git
 
-Three objects are made by the commands below and are never kept in this folder:
+Four objects are made by the commands below and are never kept in this folder:
 
 - **Secret `scia-secrets`:** the API key and the token secret.
 - **ConfigMap `scia-config`:** made from `config/rules.yaml` and `config/models.yaml`, so git keeps one copy of each.
 - **Secret `scia-database`:** the Postgres URL, which holds the password (P02).
+- **Secret `scia-codec`:** the payload codec key (P04), made in [Triage workers](#triage-workers-p04).
 
 The kill switch was ConfigMap `scia-run-state` until P02. It is now a row in Postgres, which starts at `stop`; see [The kill switch](#the-kill-switch).
 
