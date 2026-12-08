@@ -27,7 +27,7 @@ Bake-off B4 of the [durable workflows plan](../../plans/durable-workflows.md) (P
 | Model calls go through LiteLLM | yes, through SCIA's router | yes, through `LitellmModel` (beta adapter) |
 | Cost visible per call | yes: the router log, every call, with its request ID | **only through code we add**: a LiteLLM callback writes a row per call that returned. The SDK's own usage has tokens, not cost |
 | Spend cap checked before each call (shared ledger, T0) | yes | no: the calls bypass SCIA's router |
-| Calls cut off by a kill, logged | the router releases the hold; the try shows in history | not logged: the callback fires only on success |
+| Calls cut off by a kill | the ledger row stays reserved at its worst-case cost, so the cap still counts it; the try shows in Temporal history | not in any SCIA log: the callback fires only on success; the try shows in Temporal history |
 | Cases closed, duplicate effects, after the SIGKILL | P07 scenario 01 (run m3m): 10 of 10, 0 duplicates | 10 of 10, 0 duplicates |
 | Model calls repeated after the SIGKILL | 5 (scenario 01: one of two pods killed) | 10 (one worker, all 10 triage calls were running) |
 | Completed calls repeated | 0 | 0 |
