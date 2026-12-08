@@ -80,3 +80,6 @@ Built by Claude in P07 for the Developer's review; nothing here is decided until
 - **No Temporal code or server for now.**
 - **The guard keeps room for a third answer,** "needs approval", next to allow and deny. Nothing is built for it yet.
 - **Reopen when:** emergency access or record editing is planned, or eval runs grow long enough that a restart hurts.
+
+_Accepted by the Developer on 2026-12-08, in the M4 prompt._
+

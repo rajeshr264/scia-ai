@@ -33,6 +33,8 @@ Built by Claude for the Developer's review. Spec: [simulation](../specs/simulati
 - **Repeatability came from events.** Clinicians answer on inbox events and faults arm on Activity events, so the same seed gives the same end states even though timings differ.
 - **Not built:** the random chaos mode of option C. Every drill so far is a named scenario.
 
+_Accepted by the Developer on 2026-12-08, in the M4 prompt._
+
 ## What follows from it
 
 - The gate for P07: every scenario runs from one command with a seed and gives the same result twice.
