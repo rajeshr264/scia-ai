@@ -9,11 +9,11 @@
  "run": {
   "already_started": 0,
   "command": "uv run prototypes/b1-durable-engine/simulate_b1.py --all --seed 7 --run-id b1a",
-  "finished_at": "2026-12-08T16:24:07.032482Z",
+  "finished_at": "2026-12-08T16:25:09.700579Z",
   "option": "b1 (b): plain worker, job table",
   "run_id": "b1a",
   "seed": 7,
-  "started": 68,
+  "started": 74,
   "started_at": "2026-12-08T16:13:10.533657Z"
  },
  "scenarios": [
@@ -2335,6 +2335,232 @@
    "web": {},
    "what": "Every model call fails for 300 s; cases started then go to a person; later ones recover.",
    "workflow_prefix": "sim-b1a-07-"
+  },
+  {
+   "cases": {
+    "SCM-030": {
+     "attempts": {
+      "check_output": 1,
+      "llm_parse": 1,
+      "llm_triage": 1,
+      "load_case": 1,
+      "notify": 1,
+      "record_close": 1,
+      "write_result": 1
+     },
+     "builds": [
+      "v1"
+     ],
+     "escalation_level": 0,
+     "final_label": "Maybe",
+     "model_label": "Maybe",
+     "notifies": {
+      "new": 1
+     },
+     "profile": "confirm",
+     "review_status": "reviewed",
+     "stop_reason": null,
+     "writes": 1
+    },
+    "SCM-068": {
+     "attempts": {
+      "check_output": 1,
+      "llm_parse": 1,
+      "llm_triage": 1,
+      "load_case": 1,
+      "notify": 1,
+      "record_close": 1,
+      "write_result": 1
+     },
+     "builds": [
+      "v1"
+     ],
+     "escalation_level": 0,
+     "final_label": "Maybe",
+     "model_label": "Maybe",
+     "notifies": {
+      "new": 1
+     },
+     "profile": "confirm",
+     "review_status": "reviewed",
+     "stop_reason": null,
+     "writes": 1
+    },
+    "SCM-094": {
+     "attempts": {
+      "check_output": 1,
+      "llm_parse": 1,
+      "llm_triage": 1,
+      "load_case": 1,
+      "notify": 1,
+      "record_close": 1,
+      "write_result": 1
+     },
+     "builds": [
+      "v1"
+     ],
+     "escalation_level": 0,
+     "final_label": "Negative",
+     "model_label": "Negative",
+     "notifies": {
+      "new": 1
+     },
+     "profile": "confirm",
+     "review_status": "reviewed",
+     "stop_reason": null,
+     "writes": 1
+    },
+    "SCM-147": {
+     "attempts": {
+      "check_output": 1,
+      "llm_parse": 1,
+      "llm_triage": 1,
+      "load_case": 1,
+      "notify": 1,
+      "record_close": 1,
+      "write_result": 1
+     },
+     "builds": [
+      "v1"
+     ],
+     "escalation_level": 1,
+     "final_label": "Negative",
+     "model_label": "Negative",
+     "notifies": {
+      "escalation": 1,
+      "new": 1,
+      "reminder": 1
+     },
+     "profile": "never",
+     "review_status": "not_reviewed",
+     "stop_reason": null,
+     "writes": 1
+    },
+    "SCM-149": {
+     "attempts": {
+      "check_output": 1,
+      "llm_parse": 1,
+      "llm_triage": 1,
+      "load_case": 1,
+      "notify": 1,
+      "record_close": 1,
+      "write_result": 1
+     },
+     "builds": [
+      "v1"
+     ],
+     "escalation_level": 0,
+     "final_label": "Maybe",
+     "model_label": "Negative",
+     "notifies": {
+      "new": 1
+     },
+     "profile": "override",
+     "review_status": "reviewed",
+     "stop_reason": null,
+     "writes": 1
+    },
+    "SCM-172": {
+     "attempts": {
+      "check_output": 1,
+      "llm_parse": 1,
+      "llm_triage": 1,
+      "load_case": 1,
+      "notify": 1,
+      "record_close": 1,
+      "write_result": 1
+     },
+     "builds": [
+      "v1"
+     ],
+     "escalation_level": 0,
+     "final_label": "Maybe",
+     "model_label": "Maybe",
+     "notifies": {
+      "new": 1,
+      "reminder": 1
+     },
+     "profile": "late",
+     "review_status": "reviewed",
+     "stop_reason": null,
+     "writes": 1
+    }
+   },
+   "checks": [
+    {
+     "detail": "6 of 6 cases closed (triage_cases rows); lost 0",
+     "name": "all_closed",
+     "passed": true
+    },
+    {
+     "detail": "1 record row per case, 1 first notice per model case; repeated keys absorbed: 0; wrong: none",
+     "name": "no_duplicate_effects",
+     "passed": true
+    },
+    {
+     "detail": "(label, parse_ok) for the bad-output cases: {'SCM-030': ('Maybe', False), 'SCM-172': ('Maybe', False)}",
+     "name": "bad_output_cases_maybe",
+     "passed": true
+    },
+    {
+     "detail": "wall clock ran 0.0 s ahead of the monotonic clock (limit 5 s; more means the laptop slept and the run is void)",
+     "name": "host_stayed_awake",
+     "passed": true
+    }
+   ],
+   "closed": 6,
+   "cost_checks": [
+    [
+     "per-case sum = run total",
+     true
+    ],
+    [
+     "per-step sum = run total",
+     true
+    ],
+    [
+     "run total = recorded by workflows + attempts they did not count",
+     true
+    ]
+   ],
+   "estimated_cost_usd": 0.0,
+   "extra_cost_usd": 0.0,
+   "extra_model_calls": 0,
+   "fault": {},
+   "max_concurrent_model_calls": 6,
+   "name": "bad-model-output",
+   "notes": [],
+   "number": 8,
+   "open_counts": [],
+   "passed": true,
+   "run_cost_usd": 0.000132,
+   "seconds": 63,
+   "started": 6,
+   "started_at": "2026-12-08T16:24:07.044694Z",
+   "targets": [
+    "SCM-030",
+    "SCM-172"
+   ],
+   "time_to_recover_s": null,
+   "traces": {
+    "SCM-030": {
+     "file": "/Users/rajeshr/GitHub/scia-ai-public/docs/devlog/sim-runs/b1a/traces/08-bad-model-output/SCM-030.json",
+     "trace_ids": [
+      "ca14a80b489e73957d800a85e68946b1",
+      "cbbe60159f6ec73e61fd759bd3a6ad02"
+     ]
+    },
+    "SCM-172": {
+     "file": "/Users/rajeshr/GitHub/scia-ai-public/docs/devlog/sim-runs/b1a/traces/08-bad-model-output/SCM-172.json",
+     "trace_ids": [
+      "a8143d909b5a52cbeac6bc8b6a77c4be",
+      "fa7a1a2265ee83d564ff0998e552f70a"
+     ]
+    }
+   },
+   "web": {},
+   "what": "The parse step's reply is not JSON for two seeded cases.",
+   "workflow_prefix": "sim-b1a-08-"
   }
  ]
 }

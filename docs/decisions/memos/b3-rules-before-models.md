@@ -60,7 +60,7 @@ The cost saving alone is too small to decide on. The decision should wait for th
 ## Cost to undo if we pick wrong
 
 Low.
-- **From (a) to (b):** remove a 12-line function (`rule_screen`) and its one branch in the workflow, and add the rules and fields to the triage prompt. That is a prompt change, so the triage evals must be rerun.
+- **From (a) to (b):** remove the short `rule_screen` function in `scia/triage/rules.py` and its one branch in the workflow, and add the rules and fields to the triage prompt. That is a prompt change, so the triage evals must be rerun.
 - **From (b) to (a):** the reverse.
 
 Cases already closed keep their route in `triage_cases`, so earlier runs stay readable either way.
