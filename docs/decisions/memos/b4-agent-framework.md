@@ -7,16 +7,16 @@ Bake-off B4 of the [durable workflows plan](../../plans/durable-workflows.md) (P
 ## Options
 
 - **(a) SCIA's own Activities.** What runs today. Each model call is a Temporal Activity that calls SCIA's router. The router checks the spend cap before the call, picks the model, logs the call and its cost, and settles the spend ledger.
-- **(b) The OpenAI Agents SDK with Temporal's integration**, `temporalio-openai-agents` 2.0.0. Its own docs label it "Release stage: Generally Available".
+- **(b) The OpenAI Agents SDK with Temporal's integration**, `temporalio-openai-agents` 2.0.0. Its PyPI page says "Release stage: Generally Available" ([pypi.org/project/temporalio-openai-agents](https://pypi.org/project/temporalio-openai-agents/), version 2.0.0, accessed 2026-12-08).
   - The plugin runs each agent's model call as a Temporal Activity.
-  - **Gate question: can its model calls go through LiteLLM?** Yes, per the Agents SDK's docs, through `LitellmProvider` / `LitellmModel` (extra `openai-agents[litellm]`). The same docs call that adapter "best-effort, beta".
+  - **Gate question: can its model calls go through LiteLLM?** Yes, per the Agents SDK's docs, through `LitellmProvider` / `LitellmModel` (extra `openai-agents[litellm]`). The same docs call that adapter "best-effort, beta": "LiteLLM support is included on a best-effort, beta basis" ([Agents SDK Models page, LiteLLM section](https://openai.github.io/openai-agents-python/models/#litellm), accessed 2026-12-08).
   - So B4 went past the gate and built the triage steps on it ([prototype](../../../prototypes/b4-agent-framework/README.md)).
 
 ## How we measured (setup, sample size, seed, cost spent)
 
 - **Setup:** laptop k3s, the same Temporal server, Postgres and payload codec as SCIA. One B4 worker on the laptop, fake model with a 2 s delay per call.
 - **Run:** `b4c`, 2026-12-08, 10 model cases picked with seed 7 ([report](../../devlog/b4-runs/b4c/report.json)). The worker's process group got SIGKILL 0.8 s into the run, while model calls were running, then the worker restarted. After the kill, no worker process was left.
-- **Versions:** temporalio-openai-agents 2.0.0, openai-agents 0.24.0, litellm 1.110.2.
+- **Versions:** temporalio-openai-agents 2.0.0, openai-agents 0.24.0, litellm 1.110.2, now pinned in the prototype's [`requirements.txt`](../../../prototypes/b4-agent-framework/requirements.txt). No commit or image ID was recorded for run b4c; run reports record both from now on.
 - **Lines of code:** one rule for both options ([`prototypes/loc.py`](../../../prototypes/loc.py)).
 - **Cost spent:** $0.
 

@@ -1,0 +1,5 @@
+# B4 prototype only: the versions run b4c used (2026-12-08). Not part of SCIA's pyproject.
+# SCIA's own pins (temporalio, litellm) come from the repo's uv.lock.
+temporalio-openai-agents==2.0.0
+openai-agents[litellm]==0.24.0
+litellm==1.110.2

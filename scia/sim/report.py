@@ -4,6 +4,8 @@ detail. Written from report.json only, so the table can be rebuilt without the c
 from pathlib import Path
 from typing import Any
 
+from scia.provenance import provenance_line
+
 JAEGER_UI = "http://localhost:16686/trace/"
 
 
@@ -38,6 +40,8 @@ def render(report: dict[str, Any], base: Path) -> str:
          f"{head['started']} started, {head['already_started']} deduplicated by ID reuse."),
         "",
         f"Command: `{head['command']}`",
+        "",
+        provenance_line(head),
         "",
         ("| # | Scenario | Result | Checks | Time to recover | Extra model calls | "
          "Extra cost | Estimated cut-off cost | Max calls at once | "

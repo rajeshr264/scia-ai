@@ -1,12 +1,15 @@
-## Status: M4 (P08, P09) done; gate met except the two paid runs (blocked: no real model key)   (updated 2026-12-08T16:40Z)
+## Status: M5 / M4 follow-ups F1, F2 done (#26); F3 blocked; P10 next   (updated 2026-12-08T18:30Z)
 ## Spend today: $0.00 of $5 (ledger total for real rows, 2026-12-08; every run used the fake model)
 
-Plan: [durable workflows](docs/plans/durable-workflows.md). M1 to M3 are merged into `main` (#16 to #23). M4 = P08 and P09: both built, both PRs open as drafts. **M5 not started**: it waits for the Developer's prompt.
+Plan: [durable workflows](docs/plans/durable-workflows.md). M1 to M3 merged (#16 to #23); P08 merged (#24). M5 started 2026-12-08.
 
 | Phase | Branch | PR | Gate |
 |---|---|---|---|
-| P08 bake-offs (T0, B1, B3, B4) | `phase-08-bakeoffs` (from `main`) | [#24](https://github.com/rajeshr264/scia-ai/pull/24) (draft) | **Met, except the B3 paid run (blocked).** Three memos in the Part E format; numbers from committed reports; full suite with Postgres 1315 passed, 4 skipped; 0 broken links |
-| P09 chart review | `phase-09-chart-review` (from `main`; worktree `../scia-p09`) | [#25](https://github.com/rajeshr264/scia-ai/pull/25) (draft) | **Met on the fake model (6 of 6); paid run blocked.** Full suite 1302 passed, 15 skipped (no Postgres); `--known-fail` all good |
+| P08 bake-offs | `phase-08-bakeoffs` | [#24](https://github.com/rajeshr264/scia-ai/pull/24) merged | Met except the B3 paid run (blocked) |
+| P09 chart review | `phase-09-chart-review` | [#25](https://github.com/rajeshr264/scia-ai/pull/25) (draft) | **#25 ready to merge.** At `a088941`, with Postgres: 1320 passed, 4 skipped |
+| M4 follow-ups F1 to F3 | `m4-followups` (from `phase-09-chart-review`, #25 unmerged) | [#26](https://github.com/rajeshr264/scia-ai/pull/26) (draft) | F1 tests pass, B1 and B4 memo changes in; with Postgres 1340 passed, 4 skipped; 0 broken links. F3 blocked (no key) |
+| P10 learn docs | `phase-10-learn-docs` (from `m4-followups`) | not opened | not started |
+| P11 final checks | `phase-11-final-checks` | not opened | not started |
 
 ## Done
 - [x] T0: one spend ledger in Postgres, shared by `scia-llm`, `scia-web` and the eval harness. The proof test stops 3 callers at once at the cap ($0.019780 of $0.02). The fake run shows rows from each caller (#24).
@@ -17,14 +20,20 @@ Plan: [durable workflows](docs/plans/durable-workflows.md). M1 to M3 are merged 
 - [x] The Developer's acceptances recorded: hospitalist column (PRD judgment call 4), simulation spec, and the 2026-12-07 notes in ADR-005, ADR-009 and ADR-019. They are marked accepted on 2026-12-08; no ADR's status changed (#24).
 
 ## Next
+- [ ] P10: docs/learn files in the order 00, 01, 03, 04, 07, 10, 05, 06, 08, 09, 02; tutor skill; tutor-check.md; README.
+- [ ] P11: the four final checks.
 - [ ] When a real model key is in the environment: the B3 paid run, then the P09 paid run (commands under Blockers).
 - [ ] M5: not started; waits for the Developer's prompt.
 
 ## Blockers
+- 2026-12-08 M5 F3 paid runs (B3 k=3 up to $2.50; P09 up to $1.00; all suites at agent version 5, k=1, up to $0.50): **not run.** `scia/scia-secrets` `ANTHROPIC_API_KEY` is still a 14-character placeholder and the shell has no key. Needs the Developer to put the real key in the Secret (or the shell). Then, on `m4-followups` with the Postgres port-forward in a restart loop and `SCIA_DATABASE_URL` set: `run_b3.py --real` with 3 new run IDs; `run_evals.py --suite chart_review --k 1`; then each suite at k=1. Estimate each first.
 - 2026-12-08 P08 B3 paid run (approved up to $2.50): **not run.** The cluster's `ANTHROPIC_API_KEY` Secret is a 14-character placeholder, and the shell has no key. Estimate from the fake run at LiteLLM's bundled Haiku price: at most $0.3909 for all 200 cases and both options, so no sample is needed. Command, on `phase-08-bakeoffs` with a port-forward to Postgres and `SCIA_DATABASE_URL` set so the ledger counts it: `uv run prototypes/b3-rules-before-models/run_b3.py --run-id <new> --real`. Afterwards, add accuracy, sensitivity and specificity per tag to the B3 memo from that run's report.
 - 2026-12-08 P09 paid run (approved up to $1.00): **not run**, for the same reason. Estimate: about $0.03. Command, on `phase-09-chart-review`: `uv run python scripts/run_evals.py --suite chart_review --k 1`.
 
 ## Awaiting Developer decision
+- **#25 ready to merge** (full suite with Postgres at `a088941`: 1320 passed, 4 skipped).
+- Recorded in #26 as decided on 2026-12-08: memos B1, B4, B3 (provisionally), cost-tracking rules 7 to 11, the chart-review spec; ADR-009 Decided by the Developer (status line edit left to the Developer); ADR-020 stays Proposed; no codec key rotation (a gap).
+- Chart-review spec amendment 1 (the `cites_record` grader), #26.
 - Memo [B1](docs/decisions/memos/b1-durable-engine.md) (provisional default: Temporal).
 - Memo [B3](docs/decisions/memos/b3-rules-before-models.md) (provisional default: rule screen, then the model; accuracy waits for the paid run).
 - Memo [B4](docs/decisions/memos/b4-agent-framework.md) (provisional default: SCIA's own LiteLLM Activities, D7 as written).

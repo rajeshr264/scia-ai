@@ -32,6 +32,7 @@ import litellm
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+from scia.provenance import provenance_line, run_provenance
 from scia.router.router import call_model, init_router_db, load_router_config
 from scia.router.spend import ledger_from_env
 from scia.triage import rules
@@ -201,7 +202,8 @@ def render(report: dict[str, Any]) -> str:
     lines = [f"# B3 run {r['run_id']}", "",
              f"- Command: `{r['command']}`", (f"- Model: {r['model']} ({r['mode']}); seed "
              f"{r['seed']}; cases {r['cases']}; started {r['started_at']}; "
-             f"{r['seconds']} s"), f"- Real spend in this run: ${r['real_spend_usd']:.4f}", "",
+             f"{r['seconds']} s"), f"- Real spend in this run: ${r['real_spend_usd']:.4f}",
+             f"- {provenance_line(r)}", "",
              "| Metric | (a) rule screen, then model | (b) model for every case |",
              "|---|---|---|"]
     a, b = report["options"]["a"], report["options"]["b"]
@@ -277,7 +279,7 @@ def main(argv: list[str]) -> int:
                       "seconds": round(time.monotonic() - t0),
                       "real_spend_usd": round(real_spend, 6),
                       "command": "uv run prototypes/b3-rules-before-models/run_b3.py "
-                                 + " ".join(argv)},
+                                 + " ".join(argv), **run_provenance()},
               "options": summarize(cases, results, args.real),
               "cases": {c["case_id"]: {"tag": c["tag"], "gold": c["label"],
                                        "a": results["a"][c["case_id"]]["label"],

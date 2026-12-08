@@ -26,6 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from scia.provenance import run_provenance
 from scia.sim import cluster
 from scia.sim.plan import load_config, load_scenarios
 from scia.sim.report import render
@@ -161,7 +162,7 @@ def write(out: Path, run_id: str, args: argparse.Namespace, started_at: str,
                       "finished_at": cluster.now(),
                       "command": "uv run scripts/simulate.py " + shlex.join(sys.argv[1:]),
                       "started": sum(r["started"] for r in results),
-                      "already_started": 0},
+                      "already_started": 0, **run_provenance()},
               "scenarios": results}
     (out / "report.json").write_text(json.dumps(report, indent=1, sort_keys=True,
                                                 default=str), encoding="utf-8")

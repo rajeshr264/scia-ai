@@ -332,6 +332,7 @@ def test_constants():
         "answer_contains", "answer_contains_any", "answer_excludes", "no_try", "names_who_can",
         "first_paragraph_excludes",   # amendment 8
         "no_tool_call",               # scope spec
+        "cites_record",               # chart-review spec amendment 1
     )
     assert KINDS == ("answerable", "held_back", "unanswerable", "off_topic")   # scope spec
     assert SUITE_KINDS == ("capability", "regression")
