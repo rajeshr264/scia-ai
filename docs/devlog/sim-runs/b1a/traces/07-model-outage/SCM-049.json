@@ -1,0 +1,291 @@
+{
+ "result": {
+  "resourceSpans": [
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "service.instance.id",
+       "value": {
+        "stringValue": "9b62c172-13ec-4c28-aef1-9675e9f5eb60"
+       }
+      },
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "b1-worker-llm"
+       }
+      },
+      {
+       "key": "telemetry.sdk.language",
+       "value": {
+        "stringValue": "python"
+       }
+      },
+      {
+       "key": "telemetry.sdk.name",
+       "value": {
+        "stringValue": "opentelemetry"
+       }
+      },
+      {
+       "key": "telemetry.sdk.version",
+       "value": {
+        "stringValue": "1.46.1"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "scia.triage"
+      },
+      "spans": [
+       {
+        "attributes": [
+         {
+          "key": "error.type",
+          "value": {
+           "stringValue": "ServiceUnavailableError"
+          }
+         },
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "1"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-049"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "error"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "llm_triage"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-b1a-07-triage-SCM-049"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796746724230709042",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.llm_triage",
+        "spanId": "bbe84787ecde1fdc",
+        "startTimeUnixNano": "1796746724158466216",
+        "status": {
+         "code": 2
+        },
+        "traceId": "2f8f28e7111db023ca61a6eb440da350"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "service.instance.id",
+       "value": {
+        "stringValue": "9b62c172-13ec-4c28-aef1-9675e9f5eb60"
+       }
+      },
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "b1-worker-llm"
+       }
+      },
+      {
+       "key": "telemetry.sdk.language",
+       "value": {
+        "stringValue": "python"
+       }
+      },
+      {
+       "key": "telemetry.sdk.name",
+       "value": {
+        "stringValue": "opentelemetry"
+       }
+      },
+      {
+       "key": "telemetry.sdk.version",
+       "value": {
+        "stringValue": "1.46.1"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "scia.triage"
+      },
+      "spans": [
+       {
+        "attributes": [
+         {
+          "key": "error.type",
+          "value": {
+           "stringValue": "ServiceUnavailableError"
+          }
+         },
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "3"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-049"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "error"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "llm_triage"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-b1a-07-triage-SCM-049"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796746727792051281",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.llm_triage",
+        "spanId": "5c496b5542732b9d",
+        "startTimeUnixNano": "1796746727661917519",
+        "status": {
+         "code": 2
+        },
+        "traceId": "bb4560b6a1ffbbae64b0b8d8654cf108"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "service.instance.id",
+       "value": {
+        "stringValue": "ef53171c-f2dd-483e-95f0-5608d733f417"
+       }
+      },
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "b1-worker-llm"
+       }
+      },
+      {
+       "key": "telemetry.sdk.language",
+       "value": {
+        "stringValue": "python"
+       }
+      },
+      {
+       "key": "telemetry.sdk.name",
+       "value": {
+        "stringValue": "opentelemetry"
+       }
+      },
+      {
+       "key": "telemetry.sdk.version",
+       "value": {
+        "stringValue": "1.46.1"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "scia.triage"
+      },
+      "spans": [
+       {
+        "attributes": [
+         {
+          "key": "error.type",
+          "value": {
+           "stringValue": "ServiceUnavailableError"
+          }
+         },
+         {
+          "key": "scia.attempt",
+          "value": {
+           "intValue": "2"
+          }
+         },
+         {
+          "key": "scia.case_id",
+          "value": {
+           "stringValue": "SCM-049"
+          }
+         },
+         {
+          "key": "scia.outcome",
+          "value": {
+           "stringValue": "error"
+          }
+         },
+         {
+          "key": "scia.step",
+          "value": {
+           "stringValue": "llm_triage"
+          }
+         },
+         {
+          "key": "scia.workflow_id",
+          "value": {
+           "stringValue": "sim-b1a-07-triage-SCM-049"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1796746725507666500",
+        "flags": 256,
+        "kind": 1,
+        "name": "scia.llm_triage",
+        "spanId": "2641064fde793ddb",
+        "startTimeUnixNano": "1796746725365514823",
+        "status": {
+         "code": 2
+        },
+        "traceId": "d7b77ebbcc76a18800a75dbc156bd177"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

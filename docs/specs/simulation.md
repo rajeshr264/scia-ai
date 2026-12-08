@@ -1,6 +1,7 @@
 # Spec: simulation and fault injection (P07)
 
 - **Status:** Draft, written by Claude under the [durable workflows plan](../plans/durable-workflows.md) (P07), which says to build without waiting. Defaults picked by the Developer in the M3 prompt are marked "(default)". The Developer reviews it in the phase PR.
+- **Approved** by the Developer on 2026-12-08, in the M4 prompt.
 - **Serves:** [PRD](../PRD.md) R21 (simulation) and R22 (survive crashes, no duplicates, every failure explainable); [ADR-019](../adr/019-simulation-and-faults.md).
 
 ## Files

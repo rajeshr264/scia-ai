@@ -44,6 +44,7 @@ from scia.router.router import (
     is_openrouter,
     load_router_config,
 )
+from scia.router.spend import ledger_from_env
 from scia.store.db import StoreUnavailable, is_postgres, probe
 from scia.tools.tools import TOOLS
 from scia.transcript.store import init_transcript_db
@@ -243,6 +244,12 @@ def create_app(
     # P02: SCIA_FAKE_MODEL=on swaps in the fake model for drills; a test's own fake wins.
     if complete is litellm.completion:
         complete = pick_complete(os.environ)
+        # M4 T0: the shared spend ledger, only for the real or fake model picked from the
+        # environment, never for a test's own fake.
+        data_dir = (settings.router_db.parent if isinstance(settings.router_db, Path)
+                    else REPO_ROOT / "data")
+        app.state.config = dataclasses.replace(app.state.config, spend=ledger_from_env(
+            os.environ, "scia-web", data_dir / "spend.json"))
     app.state.complete = complete
     # Router amendment 1: OpenRouter is for the evaluation harness only (ADR-006).
     router_config = app.state.config.router

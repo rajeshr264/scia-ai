@@ -1,5 +1,6 @@
 .obsidian/
 data/*.db
+data/fake/
 __pycache__/
 .sessions/
 .claude/settings.local.json

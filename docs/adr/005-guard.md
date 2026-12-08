@@ -138,6 +138,8 @@ Drafted by Claude in P07 from the Developer's default in the M3 prompt ("step 4 
 - **The guard on model output.** Before a triage result reaches the inbox, code checks each quote the model gave against the case's fields. A quote found only in a field the hospitalist may not see (in the drill, the insurance member ID, which is billing) blocks the whole output: the case gets Maybe, no reasons, no quotes, and goes to a person with stop reason `guard_blocked`. Spans and logs carry only the count. The rules stay data in `rules.yaml`; the map from case field to category is code in `scia/triage/rules.py`.
 - **A side effect on the chat:** the chat's "who can see this" lists now include hospitalist (for example, medications: hospitalist, nurse, physician). The eval graders accept any listed role, so a grade can only get easier, never harder; the evals were not rerun (a rerun is a real-model run, the Developer's call).
 
+_Accepted by the Developer on 2026-12-08, in the M4 prompt._
+
 ## What follows from it
 
 - **A test proves tools run only through the guard.** The agent loop never imports `scia.tools`, and every tool-call step must match an audit record.

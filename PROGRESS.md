@@ -1,58 +1,70 @@
-## Status: M3 (P07) done; gate met; PR #23 open as a draft   (updated 2026-12-07T18:15Z)
-## Spend today: $0.00 of $5 (every run used the fake model)
+## Status: M4 (P08, P09) done; gate met except the two paid runs (blocked: no real model key)   (updated 2026-12-08T16:40Z)
+## Spend today: $0.00 of $5 (ledger total for real rows, 2026-12-08; every run used the fake model)
 
-Plan: [durable workflows](docs/plans/durable-workflows.md). M1 (P01 to P03) and M2 (P04 to P06) are **merged into `main`** (#16 to #22, merged by the Developer 2026-12-07 03:38 to 03:46 UTC). M3 = P07: **done**, gate met, PR open as a draft. M4 not started.
+Plan: [durable workflows](docs/plans/durable-workflows.md). M1 to M3 are merged into `main` (#16 to #23). M4 = P08 and P09: both built, both PRs open as drafts. **M5 not started**: it waits for the Developer's prompt.
 
 | Phase | Branch | PR | Gate |
 |---|---|---|---|
-| P01 to P06, PRD 13 | merged | #16 to #22 | Passed (see M2 notes in git history of this file) |
-| P07 | `phase-07-simulation` (from `phase-06-otel`, now in `main`) | [#23](https://github.com/rajeshr264/scia-ai/pull/23) (draft) | **Passed.** One command runs one or all 13 scenarios; run report under `docs/devlog/`; full suite 1297 passed, 15 skipped; `--all --seed 7` twice (m3m, m3n): 13/13 in both, `sim_compare.py` diff empty |
+| P08 bake-offs (T0, B1, B3, B4) | `phase-08-bakeoffs` (from `main`) | [#24](https://github.com/rajeshr264/scia-ai/pull/24) (draft) | **Met, except the B3 paid run (blocked).** Three memos in the Part E format; numbers from committed reports; full suite with Postgres 1315 passed, 4 skipped; 0 broken links |
+| P09 chart review | `phase-09-chart-review` (from `main`; worktree `../scia-p09`) | [#25](https://github.com/rajeshr264/scia-ai/pull/25) (draft) | **Met on the fake model (6 of 6); paid run blocked.** Full suite 1302 passed, 15 skipped (no Postgres); `--known-fail` all good |
 
 ## Done
-- [x] T0a: hospitalist inbox panel (`/api/inbox`, `/api/inbox/review`, page section), five synthetic hospitalist logins, `hospitalist` role in `config/rules.yaml`, role guard on triage output (#23).
-- [x] T0b: worker versioning live in k3s (`SCIA_BUILD_ID=v1`, deployment `scia-triage`, pinned); steps in `k8s/README.md` (#23).
-- [x] T0c: heartbeats on model Activities (every 2 s, timeout 10 s); `SCIA_FAKE_MODEL_DELAY_S` (#23).
-- [x] T0d: failure messages encoded; history search with a control (#23).
-- [x] T1 to T4: load generator (batch, stream, burst), seeded clinicians (confirm, override, late, never; `--human`), fault injector with 13 named scenario files, run report with checks, time to recover, extra calls, extra and estimated cost, trace links and saved trace JSON (#23).
-- [x] Spec [simulation](docs/specs/simulation.md) (Draft); runbook sections in [k8s/README.md](k8s/README.md); dated notes in ADR-005, ADR-009, ADR-019; [P07 devlog](docs/devlog/2026-12-07-p07-simulation.md); README Status row.
+- [x] T0: one spend ledger in Postgres, shared by `scia-llm`, `scia-web` and the eval harness. The proof test stops 3 callers at once at the cap ($0.019780 of $0.02). The fake run shows rows from each caller (#24).
+- [x] B1: option (b), a Postgres job table, in `prototypes/b1-durable-engine/`. Run `b1a`: 11 of 12 scenarios passed, plus 1 N/A. [Memo](docs/decisions/memos/b1-durable-engine.md); ADR-009 dated note (#24).
+- [x] B3: fake run `b3-fake-2` on all 200 cases. [Memo](docs/decisions/memos/b3-rules-before-models.md); ADR-020 dated note, still Proposed (#24).
+- [x] B4: triage steps on `temporalio-openai-agents` 2.0.0 with LiteLLM, run `b4c` with a SIGKILL. [Memo](docs/decisions/memos/b4-agent-framework.md); ADR-009 dated note (#24).
+- [x] P09: `skills/chart-review/SKILL.md`, a fake model that follows it, eval suite `chart_review` (6 tasks, 6 of 6 on the fake model), spec `docs/specs/chart-review.md` (on `phase-09-chart-review`) Draft, agent version 5 (#25).
+- [x] The Developer's acceptances recorded: hospitalist column (PRD judgment call 4), simulation spec, and the 2026-12-07 notes in ADR-005, ADR-009 and ADR-019. They are marked accepted on 2026-12-08; no ADR's status changed (#24).
 
 ## Next
-- [ ] M4: not started; waits for the Developer's prompt.
+- [ ] When a real model key is in the environment: the B3 paid run, then the P09 paid run (commands under Blockers).
+- [ ] M5: not started; waits for the Developer's prompt.
 
 ## Blockers
-- 2026-12-07 P07 gate: **closed.** After 5 pairs (causes and fixes in the [devlog](docs/devlog/2026-12-07-p07-simulation.md)), the Developer picked the fix for the last difference: the partition scenario's clinicians never answer. Pair m3m and m3n then gave an empty diff.
-- 2026-12-07: the earlier blocker (PRs #16 to #18 unmerged) is **closed**: all of #16 to #22 are merged.
+- 2026-12-08 P08 B3 paid run (approved up to $2.50): **not run.** The cluster's `ANTHROPIC_API_KEY` Secret is a 14-character placeholder, and the shell has no key. Estimate from the fake run at LiteLLM's bundled Haiku price: at most $0.3909 for all 200 cases and both options, so no sample is needed. Command, on `phase-08-bakeoffs` with a port-forward to Postgres and `SCIA_DATABASE_URL` set so the ledger counts it: `uv run prototypes/b3-rules-before-models/run_b3.py --run-id <new> --real`. Afterwards, add accuracy, sensitivity and specificity per tag to the B3 memo from that run's report.
+- 2026-12-08 P09 paid run (approved up to $1.00): **not run**, for the same reason. Estimate: about $0.03. Command, on `phase-09-chart-review`: `uv run python scripts/run_evals.py --suite chart_review --k 1`.
 
 ## Awaiting Developer decision
-- Hospitalist role: the PRD section 4 column and `config/rules.yaml` (assigned patients; demographics, vitals, medications and allergies, diagnoses, visits; no address, billing or SSN). PRD judgment call 4.
-- The chat's "who can see" lists now include hospitalist. Graders accept any listed role, so no grade got harder; a paid eval rerun (`docs/upkeep.md`) is the Developer's call. The free `run_evals.py --known-fail` check passed.
-- Spec [simulation](docs/specs/simulation.md) (Draft), and the dated notes in ADR-005, ADR-009, ADR-019 (Proposed, not decided).
-- Carried over: whether the spend ledger is wired into the eval harness and web app and moved to Postgres; ADR-016 routing and ADR-020 stay Proposed.
+- Memo [B1](docs/decisions/memos/b1-durable-engine.md) (provisional default: Temporal).
+- Memo [B3](docs/decisions/memos/b3-rules-before-models.md) (provisional default: rule screen, then the model; accuracy waits for the paid run).
+- Memo [B4](docs/decisions/memos/b4-agent-framework.md) (provisional default: SCIA's own LiteLLM Activities, D7 as written).
+- Dated notes of 2026-12-08 in ADR-009 (B1, B4) and ADR-020 (B3), all Proposed.
+- Spec amendment M4 T0 in [cost tracking](docs/specs/cost-tracking.md) (Draft), rules 7 to 11.
+- Spec `docs/specs/chart-review.md` (Draft, on `phase-09-chart-review`, #25) and its 6 eval tasks.
+- P09 changes the prompt for every question: the skills list and the `load_skill` tool now appear, so agent version 4 becomes 5. [docs/upkeep.md](docs/upkeep.md) asks for a paid rerun of the suites when the prompt changes. That rerun is the Developer's call.
+- Whether to rotate the dev cluster's codec key (see Traps).
 
 ## Handoff (plan Part F)
 
-**Usage at stop:** 5-hour window 21% (resets Mon 12:50); 7-day window 35% (resets Fri 19:00). Real model spend $0.
+**Usage at stop:** 5-hour window 45% (resets Tue 12:40); 7-day window 52% (resets Fri 19:00). `budget_check.py` exit 0 after every task. Real model spend $0.
 
-**Task in progress:** none. Branch `phase-07-simulation`, clean, pushed, at the commit that adds this file. All tests pass (1297 passed, 15 skipped); Ruff clean; 0 broken links. Gate met.
+**Task in progress:** none. Both branches are clean and pushed.
+- `phase-08-bakeoffs` holds this file.
+- `phase-09-chart-review` is checked out in the worktree `/Users/rajeshr/GitHub/scia-p09`. Remove it with `git worktree remove ../scia-p09` when it is no longer needed. Its `data/scia.db` is a copy and is gitignored.
+- **Merge note:** both branches change `scripts/run_evals.py` (fake mode). P08 also adds the ledger lines. Merge P08 first, then P09's change to that file is a no-op except `.gitignore`.
 
 **Cluster state (laptop k3s in Colima):**
-- `scia-infra`: postgres-0, temporal, otel-collector, jaeger (in memory; the trace links in the m3m and m3n reports die when the Jaeger pod restarts; the JSON copies in `docs/devlog/sim-runs/*/traces/` stay).
-- `scia`: scia-web 2, scia-clinical 1, scia-llm 2, image `scia:dev` from `phase-07-simulation`. No NetworkPolicy; no `scia-clinical-next`.
-- **Live env vs git: match.** scia-clinical `SCIA_BUILD_ID=v1`, `SCIA_FAULTS=0`; scia-llm `SCIA_FAULTS=0`; no `SCIA_FAKE_MODEL_DELAY_S`. scia-web has `SCIA_TEMPORAL_ADDRESS` and `SCIA_CODEC_KEY` as in `k8s/deployment.yaml`.
-- Temporal: worker deployment `scia-triage`, current build `v1`; drained build versions from the deploy drills (`<run>-v2`) remain registered; harmless.
-- Postgres: kill switch (`run_state`) is `stop` since M1 (web chat only). Tables `sim_faults` and `sim_events` hold every drill's rows; 1908 `sim-*` triage cases from trial and gate runs. Run IDs are refused if used before, so pick new ones.
-- Secrets unchanged: `scia-codec`, `scia-database`, `scia-secrets` (dummy model key), `scia-postgres`.
+- `scia`: scia-web 2, scia-llm 2, scia-clinical 1, image `scia:dev` built from `phase-08-bakeoffs` (T0). Env matches git: `SCIA_FAULTS=0`, `SCIA_BUILD_ID=v1`, `SCIA_FAKE_MODEL=on`.
+- The B1 deployments (`b1-llm`, `b1-clinical`) are deleted. The image `scia-b1:dev` and the tables `b1_cases`, `b1_jobs`, `b1_attempts` and `b1_workers` remain in Postgres. They are harmless; drop them if wanted.
+- The `spend` table holds today's fake rows. Seven are `reserved`, left by pods killed in the B1 drills. They are fake, so they never count toward the cap.
+- Temporal: task queue `b4-agents` has no worker. The `b4-*` workflows are closed.
+- Port-forwards for Postgres (55432) and Temporal (7233) ran in self-restarting shell loops during the session. They were stopped at the end.
 
-**Choices made this session that are not in an ADR** (all in PR #23 and the spec): partition = NetworkPolicy plus a DROP in the pod's netns; recovery proven from Temporal's poller list; extra cost = money past one paid call per step, cut-off calls estimated outside the total; the open-workflow alert lives in the simulator, not deployed; a guard-blocked output keeps nothing of the model's reply; scenarios 3, 5 and 13 use clinicians that never answer (13 picked by the Developer).
+**Choices made this session not yet in an ADR** (all are in the PRs, memos or devlog):
+- Fake ledger rows are priced at list price with `real=false`.
+- A SIGKILLed call's ledger row stays `reserved` until the day ends (safe but conservative). An expiry for open reservations is not built.
+- Fake eval runs write to `data/fake/`.
+- B3 option (b) gets the rules and fields in its prompt, to be fair.
+- B1 option (b) reuses SCIA's step code through `ActivityEnvironment`, so only the engine differs.
+- B4 logs cost through a LiteLLM callback with request ID `<workflow>/<activity type>-<activity id>/<attempt>`.
+- The chart review is a skill, not a new tool, so no grant changed. It says results can't be checked, because the record has no results.
 
 **Traps found:**
-- **The laptop sleeping mid-run** freezes the VM; on wake every timer fires at once, and the run looks fine from inside. The Mac's Energy settings now keep it awake when the display is off (set by the Developer); the simulator checks `host_stayed_awake` and fails a scenario the host slept through. A closed lid still sleeps. Check `pmset -g log` when end states differ.
-- A NetworkPolicy does not cut an open connection on k3s; the drill also drops packets in the pod's netns. The cut is one-way, so the pod can still receive (and swallow) tasks.
-- Workflow review timers count from the case's start: any delay before the inbox eats the 20/40/60 s drill window.
-- A one-at-a-time clinician loop that queries each workflow lets one slow query delay every answer.
-- Time-skipping test servers skip past heartbeat timeouts; test heartbeats with `ActivityEnvironment`.
-- `temporal worker deployment describe -o json`: current build at `routingConfig.currentVersionBuildID`.
-- Jaeger v3 returns whole traces; filter spans by `scia.case_id`.
-- `run_evals.py --known-fail` needs `SCIA_TOKEN_SECRET`; generate a throwaway one into that command's environment.
-- In zsh, a command line held in a variable is not split; a failed run can echo its contents. Use a script file (the session used one in the scratchpad) for queries that carry the Postgres password.
-- Do not trust an earlier "merged" or "not merged" note: check `gh pr view`.
+- **Codec key printed in part.** A `sed` redaction broke on a base64 key that contains `/`. The error printed part of the dev cluster's codec key into this session's tool output; it is in no file or commit. Redact with Python `str.replace`, never `sed`. The Developer may want to rotate the dev codec key.
+- **Postgres restarts kill port-forwards.** The postgres-down drill restarts the pod, and a `kubectl port-forward` dies with it. Later runs then fail with `StoreUnavailable`. Run the port-forward in a restart loop.
+- **Stray workers.** A B4 worker from an earlier run kept polling the same queue and served part of a later run's calls (runs `b4a` and `b4b` were thrown away). Start test workers in their own process group, kill the group, and check `pgrep -f "m b4.worker"` is empty before a run. `run_b4.py` now does all three.
+- **Agents SDK model names.** With `LitellmProvider`, pass LiteLLM's name (`anthropic/claude-haiku-5-5`). The `litellm/` prefix is only for the default provider, and with it every call fails as a non-retryable 400.
+- **LiteLLM's mock usage is fixed at 10 in and 20 out.** Token counts from a fake run need `litellm.token_counter` (B3 does this).
+- **`SCIA_DATABASE_URL` in pytest's environment** breaks two settings tests. Run pytest with only `SCIA_TEST_DATABASE_URL` set.
+- **Ruff `--fix` on the whole tree** reorders imports in `tests/test_triage_telemetry.py`, which is already like that on `main`. Leave it out of phase diffs.
+- From M3, still true: the laptop must not sleep mid-run; run IDs can't be reused; check PR state with `gh pr view`, not notes.
