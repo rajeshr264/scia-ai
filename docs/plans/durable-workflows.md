@@ -235,14 +235,14 @@ Create `docs/learn/`:
 | File | Content |
 |---|---|
 | `00-start-here.md` | Reading order, time per page, what you can answer after each |
-| `01-why-scia-exists.md` | The compliance blocker: why hospitals refuse to let AI near patient data, told through the Developer's Hadoop story (data that never moved because no one could prove it was safe); what evidence SCIA produces |
+| `01-why-scia-exists.md` | The compliance blocker: why hospitals refuse to let AI near patient data, told through the Developer's Hadoop story (data that never moved because no one could prove it was safe); then one sourced example, *Airbnb v. Tillman* (D. Kan., 2 Dec. 2026: giving an AI agent folder access to confidential files broke a protective order's AI clause), linked to the ruling or a report of it, stating that SCIA controls only its own agent's reads (added by the Developer, 2026-12-08); what evidence SCIA produces |
 | `02-a-day-in-the-hospital.md` | The two use cases as a story: the night before surgery (SCM triage) and a clinician preparing for a visit (chart review); who does what, where AI helps, where humans decide |
 | `03-architecture.md` | One diagram, then each layer: web app, guard, audit, transcript, router, Temporal workflows and workers, Postgres, tracing. For each: what it does, why it exists, what breaks without it |
 | `04-durable-workflows-explained.md` | What durable execution is, replay, why workflow code must be deterministic, Activities, retries, timers, human waits, idempotency keys, worker versioning. Explained with the triage case, no code |
 | `05-when-things-go-wrong.md` | Each P07 scenario: what happened, what the trace showed, how the system recovered, measured results |
 | `06-cost-and-value.md` | Measured cost per case, per run, per model (from P05, P08); value side using only sourced numbers (Stanford's reported results and savings estimate) and clearly labeled assumptions; a worked example for a hospital doing about 40 cases a day, with every assumption listed |
 | `07-how-decisions-were-made.md` | The bake-offs: how to compare prototypes with metrics and pick a path for production; each memo summarized; what would change each decision |
-| `08-interview-questions.md` | At least 40 questions with model answers, grouped: why (value, compliance), what (features), architecture, durability, observability, cost and routing, failure handling, limits and honest gaps |
+| `08-interview-questions.md` | At least 40 questions with model answers, grouped: why (value, compliance), what (features), architecture, durability, observability, cost and routing, failure handling, limits and honest gaps; one question on *Airbnb v. Tillman* (added by the Developer, 2026-12-08) |
 | `09-glossary.md` | Every term used in the docs |
 | `10-limits-and-honesty.md` | What SCIA is not: not Stanford's system, synthetic data, generated labels, simulated clinicians, measured on a laptop |
 

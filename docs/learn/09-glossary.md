@@ -5,6 +5,7 @@ Every technical term used in these pages, in plain words. Alphabetical.
 - **Activity**: a workflow step that touches the outside world (a model call, a database write, a notice). Temporal records its result in history, so it is not redone after a crash. Plural: Activities.
 - **ADR (Architecture Decision Record)**: one short file per design decision, with its options, the choice and dated updates. In [docs/adr](../adr/).
 - **Affirmative, Maybe, Negative**: the three triage answers: the patient should be co-managed, might be, or should not be.
+- **AI agent**: an AI program that acts on its own: it reads files, calls tools and runs steps, not only answers in a chat.
 - **Agent loop**: the code that sends a question to the model, runs the tools it asks for (through the guard) and returns the answer.
 - **Agent version**: a number SCIA raises whenever the model's prompt changes, so results from different prompts are never mixed.
 - **Agents SDK (OpenAI Agents SDK)**: a library for building AI agents. Bake-off B4 tested it with Temporal's integration.
@@ -62,6 +63,7 @@ Every technical term used in these pages, in plain words. Alphabetical.
 - **Pod**: one running copy of a program in Kubernetes.
 - **Postgres**: a database server. SCIA keeps everything that changes in it.
 - **PRD**: the product requirements document: what SCIA must do and why ([PRD](../PRD.md)).
+- **Protective order**: a court order that limits who may see a lawsuit's confidential documents and how they may be used.
 - **Prove**: here, to show evidence a reviewer can check, not just claim.
 - **Rate limit**: a provider's limit on calls per minute; going over returns an error.
 - **Replay**: rebuilding a workflow's place by rerunning its code and taking each step's result from history.

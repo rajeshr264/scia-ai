@@ -15,6 +15,16 @@ If there is no evidence for each answer, the answer is no. The data stays where 
 
 > **[To be written by the Developer.]** The Developer's Hadoop story: data that never moved because no one could prove it was safe. This slot is left for the Developer: the repo holds no account of it, and this page does not invent one.
 
+## A court case: an AI agent reading a folder counts
+
+On 2 December 2026, in *Airbnb, Inc. v. Tillman* (U.S. District Court for the District of Kansas, No. 2:25-cv-02702), a magistrate judge ruled on a **protective order**: a court order that limits who may see a lawsuit's confidential documents and how they may be used. This order had an AI clause. Before submitting confidential material to an AI tool, a party had to certify safeguards for deletion, access and security.
+
+The defendant kept the other side's confidential files in a folder on his own computer and gave an **AI agent** (an AI program that acts on its own, here OpenAI's Codex, reading files and running steps) access to that folder. He argued that nothing was uploaded, because the files never left his laptop. The court disagreed: letting the agent access and review the files was submitting them to an AI tool, and it broke the order's AI clause. It barred him from using AI-enabled programs on that confidential material and ordered him to move the files out of any folder an AI can reach. (Report: [ComplexDiscovery, 5 December 2026](https://complexdiscovery.com/kansas-court-says-an-ai-agents-folder-access-was-submission-under-a-protective-order/). The order is a magistrate judge's, so either party could object to the district judge.)
+
+**Why it matters here.** The court looked at what the agent could read, not where the files sat. That is the question a hospital's compliance team asks, and the evidence SCIA produces answers it for one agent: what it may read, and a record of every read.
+
+**What SCIA does not control.** SCIA controls only its own agent's reads. Its guard sits between SCIA's agent and SCIA's data. It can't see or stop any other AI tool a staff member points at a file, a folder or a screen, such as a desktop agent on their own computer. Those need the hospital's own policies and device controls.
+
 ## What SCIA produces as evidence
 
 SCIA is a demo that turns each of those questions into something a reviewer can check. Each item links to where it is explained.
