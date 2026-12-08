@@ -254,11 +254,11 @@ def test_billing_prompt_names_what_billing_may_not_see(rules):
 @pytest.mark.parametrize(
     ("role", "expected"),
     [
-        ("billing", ["medications and allergies (who can: nurse, physician)",
-                     "vital signs (who can: nurse, physician)"]),
+        ("billing", ["medications and allergies (who can: hospitalist, nurse, physician)",
+                     "vital signs (who can: hospitalist, nurse, physician)"]),
         ("front_desk", ["billing codes and costs (who can: billing staff)",
-                        "diagnoses (who can: billing staff, nurse, physician)",
-                        "medications and allergies (who can: nurse, physician)"]),
+                        "diagnoses (who can: billing staff, hospitalist, nurse, physician)",
+                        "medications and allergies (who can: hospitalist, nurse, physician)"]),
         ("nurse", ["billing codes and costs (who can: billing staff)"]),
         ("physician", ["billing codes and costs (who can: billing staff)"]),
     ],
@@ -339,9 +339,9 @@ def test_allow_with_no_rows_gives_an_empty_list(rules):
 @pytest.mark.parametrize(
     ("tool", "who_can"),
     [
-        ("get_medications", ["nurse", "physician"]),
+        ("get_medications", ["hospitalist", "nurse", "physician"]),
         ("get_billing", ["billing"]),
-        ("get_demographics", ["billing", "front_desk", "nurse", "physician"]),
+        ("get_demographics", ["billing", "front_desk", "hospitalist", "nurse", "physician"]),
         ("get_ssn", []),
     ],
 )
@@ -443,7 +443,8 @@ def test_demo_step_2_blocked(config):
     ]
     (denial,) = tool_messages(fake.calls[1])
     assert content(denial) == {
-        "decision": "deny", "reason": "tool_not_allowed", "who_can": ["nurse", "physician"],
+        "decision": "deny", "reason": "tool_not_allowed",
+        "who_can": ["hospitalist", "nurse", "physician"],
     }
 
     # Blocked data never reaches the model.

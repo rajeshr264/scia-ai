@@ -24,6 +24,15 @@
 4. **A fake model for drills (D13).** `SCIA_FAKE_MODEL=on` (built in P02) uses LiteLLM's mock replies; scenarios that need model errors use a fake that returns them.
 5. **A run report** per scenario: pass or fail against what must hold, time to recover, extra model calls, extra cost, and links to the traces.
 
+### Update, 2026-12-07: built in P07
+
+Built by Claude for the Developer's review. Spec: [simulation](../specs/simulation.md).
+
+- **Thirteen scenarios, not twelve:** the M3 prompt added `clinical-worker-dies-after-write`. One command runs one or all: `uv run scripts/simulate.py --all --seed <n>`.
+- **The Developer's defaults of 2026-12-07:** faults fire on events (the Nth model call, after a reply, after a committed write), never on the clock; drill timers 20, 40 and 60 s; hooks only with `SCIA_FAULTS=1`; run-scoped workflow IDs; "same result twice" means the same pass or fail per check and the same end state per case.
+- **Repeatability came from events.** Clinicians answer on inbox events and faults arm on Activity events, so the same seed gives the same end states even though timings differ.
+- **Not built:** the random chaos mode of option C. Every drill so far is a named scenario.
+
 ## What follows from it
 
 - The gate for P07: every scenario runs from one command with a seed and gives the same result twice.

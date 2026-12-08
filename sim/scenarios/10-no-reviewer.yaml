@@ -1,0 +1,6 @@
+name: no-reviewer
+what: No hospitalist answers. Reminder, escalation to the lead, then not_reviewed.
+load: {mode: batch, cases: 5}
+clinicians: {never: 1.0}
+fault: {kind: none}
+checks: [all_closed, no_duplicate_effects, reminder_escalation_deadline_times]

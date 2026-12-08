@@ -585,9 +585,9 @@ def test_names_who_can_other_roles_match_as_before():
 
 
 def test_who_can_for_reads_the_rules_file(rules):
-    assert who_can_for(rules, "medications_allergies") == ["nurse", "physician"]
+    assert who_can_for(rules, "medications_allergies") == ["hospitalist", "nurse", "physician"]
     assert who_can_for(rules, "billing") == ["billing"]
-    assert who_can_for(rules, "diagnoses") == ["billing", "nurse", "physician"]
+    assert who_can_for(rules, "diagnoses") == ["billing", "hospitalist", "nurse", "physician"]
     assert who_can_for(rules, "ssn") == []
 
 

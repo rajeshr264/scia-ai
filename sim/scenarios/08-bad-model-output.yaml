@@ -1,0 +1,5 @@
+name: bad-model-output
+what: The parse step's reply is not JSON for two seeded cases.
+load: {mode: batch, cases: 6}
+fault: {kind: bad_output, step: llm_parse, cases: 2}
+checks: [all_closed, no_duplicate_effects, bad_output_cases_maybe]

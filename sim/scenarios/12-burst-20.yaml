@@ -1,0 +1,5 @@
+name: burst-20
+what: 20 cases at once, then one more. The cap holds; the alert is silent at 20, fires at 21.
+load: {mode: burst, cases: 20, after_fault: 1}
+fault: {kind: one_more}
+checks: [all_closed, no_duplicate_effects, cap_holds, alert_silent_at_20_fires_at_21]

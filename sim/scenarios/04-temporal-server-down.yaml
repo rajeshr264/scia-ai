@@ -1,0 +1,6 @@
+name: temporal-server-down
+what: Stop Temporal for 120 s with 20 cases waiting on their timers.
+load: {mode: burst, cases: 20}
+clinicians: {confirm: 0.3, never: 0.7}
+fault: {kind: temporal_down, seconds: 120}
+checks: [all_closed, no_duplicate_effects, every_timer_fired_after_restart]

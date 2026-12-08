@@ -19,6 +19,7 @@ class CostReport:
     uncounted_cost: float  # attempts the workflows did not count
     retry_cost: float  # every row past the first one per (case, step)
     unlogged_attempts: int  # gaps in a step's attempt numbers
+    estimated_cost: float = 0.0  # P07: what the unlogged attempts likely cost (labeled)
     checks: list[tuple[str, bool]] = field(default_factory=list)
 
 
@@ -29,13 +30,15 @@ def _split(request_id: str) -> tuple[str, str, int]:
 
 def cost_report(calls: list[dict[str, Any]], cases: list[dict[str, Any]]) -> CostReport:
     per_case: dict[str, dict[str, float]] = {
-        c["workflow_id"]: {"cost": 0.0, "calls": 0, "retry_cost": 0.0} for c in cases}
+        c["workflow_id"]: {"cost": 0.0, "calls": 0, "retry_cost": 0.0, "estimated_cost": 0.0}
+        for c in cases}
     per_step: dict[str, dict[str, float]] = defaultdict(lambda: {"cost": 0.0, "calls": 0})
     attempts: dict[tuple[str, str], dict[int, float]] = defaultdict(dict)
     for row in calls:
         wid, step, attempt = _split(row["request_id"])
         cost = float(row["cost_usd"])
-        case = per_case.setdefault(wid, {"cost": 0.0, "calls": 0, "retry_cost": 0.0})
+        case = per_case.setdefault(wid, {"cost": 0.0, "calls": 0, "retry_cost": 0.0,
+                                         "estimated_cost": 0.0})
         case["cost"] += cost
         case["calls"] += 1
         per_step[step]["cost"] += cost
@@ -43,12 +46,21 @@ def cost_report(calls: list[dict[str, Any]], cases: list[dict[str, Any]]) -> Cos
         attempts[(wid, step)][attempt] = cost
 
     failed = {c["workflow_id"]: c.get("failed_step") for c in cases}
-    retry_cost = uncounted = 0.0
+    retry_cost = uncounted = estimated = 0.0
     unlogged = 0
     for (wid, step), by_attempt in attempts.items():
         last = max(by_attempt)
-        unlogged += last - len(by_attempt)  # attempt numbers that never wrote a row
-        extra = sum(cost for n, cost in by_attempt.items() if n != min(by_attempt))
+        gaps = last - len(by_attempt)
+        unlogged += gaps  # attempt numbers that never wrote a row
+        # P07: a cut-off call may still be billed. Estimate it at what the same step's logged
+        # paid attempts cost; the report labels it estimated, never adds it to the total.
+        paid = [by_attempt[n] for n in sorted(by_attempt) if by_attempt[n] > 0]
+        guess = gaps * (sum(paid) / len(paid) if paid else 0.0)
+        estimated += guess
+        per_case[wid]["estimated_cost"] = per_case[wid].get("estimated_cost", 0.0) + guess
+        # Money spent past one paid call for this step. A refused call (a 429, an outage)
+        # costs nothing, so retries after one are not extra cost (P07 fix).
+        extra = sum(paid) - (paid[0] if paid else 0.0)
         retry_cost += extra
         per_case[wid]["retry_cost"] += extra
         # The workflow counted only the attempt that returned: the last, unless the step failed.
@@ -58,7 +70,7 @@ def cost_report(calls: list[dict[str, Any]], cases: list[dict[str, Any]]) -> Cos
     total = sum(c["cost"] for c in per_case.values())
     workflow_cost = sum(float(c["cost_usd"]) for c in cases)
     report = CostReport(dict(per_case), dict(per_step), total, len(calls), workflow_cost,
-                        uncounted, retry_cost, unlogged)
+                        uncounted, retry_cost, unlogged, estimated)
     run_total = sum(float(r["cost_usd"]) for r in calls)
     report.checks = [
         ("per-case sum = run total", abs(total - run_total) < TOLERANCE),
@@ -77,6 +89,8 @@ def format_report(r: CostReport, top: int = 5) -> str:
         (f"recorded by the workflows: ${r.workflow_cost:.6f}; "
         f"attempts they did not count: ${r.uncounted_cost:.6f}"),
         f"extra cost of retries: ${r.retry_cost:.6f}; unlogged attempts: {r.unlogged_attempts}",
+        (f"estimated cost of the unlogged attempts: ${r.estimated_cost:.6f} (estimated: "
+         "a call cut off by a crash leaves no row; not in the run total)"),
         "per step:",
         *(f"  {step:<12} {s['calls']:>4} calls  ${s['cost']:.6f}"
           for step, s in sorted(r.per_step.items())),

@@ -37,6 +37,14 @@ spec:
           imagePullPolicy: Never
           command: ["/app/.venv/bin/python", "-m", "scia.triage.worker", "scia-clinical"]
           env:
+            # P07 T0b: worker versioning. Each case is pinned to the build it started on.
+            # A new build gets a new ID and its own Deployment; see k8s/README.md,
+            # "Deploying new workflow code".
+            - name: SCIA_BUILD_ID
+              value: "v1"
+            # P07: fault hooks for drills. "0" here; the simulator turns them on (rule 3).
+            - name: SCIA_FAULTS
+              value: "0"
             - name: SCIA_TEMPORAL_ADDRESS
               value: temporal.scia-infra.svc.cluster.local:7233
             - name: SCIA_FAKE_MODEL
@@ -101,6 +109,8 @@ spec:
           imagePullPolicy: Never
           command: ["/app/.venv/bin/python", "-m", "scia.triage.worker", "scia-llm"]
           env:
+            - name: SCIA_FAULTS
+              value: "0"
             - name: SCIA_TEMPORAL_ADDRESS
               value: temporal.scia-infra.svc.cluster.local:7233
             - name: SCIA_FAKE_MODEL

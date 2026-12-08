@@ -1,0 +1,5 @@
+name: model-rate-limited
+what: The fake model answers 429 to the first two tries of every triage call.
+load: {mode: burst, cases: 20}
+fault: {kind: rate_limit, step: llm_triage, attempts: [1, 2]}
+checks: [all_closed, no_duplicate_effects, backoff_between_attempts, cap_holds, all_labels_from_model]

@@ -47,6 +47,8 @@ from scia.router.router import (
 from scia.store.db import StoreUnavailable, is_postgres, probe
 from scia.tools.tools import TOOLS
 from scia.transcript.store import init_transcript_db
+from scia.triage.model import HOSPITALIST_ROLE, TRIAGE_STAFF
+from scia.web import inbox
 
 MAX_QUESTION_CHARS = 1000
 MODEL_ERROR = "The assistant could not reach the model. Please try again."
@@ -251,6 +253,9 @@ def create_app(
         )
     # 3e. app.include_router(router), then return app.
     app.include_router(router)
+    # P07 (P04 T3): the hospitalist inbox. Tests swap app.state.send_review for a fake.
+    app.state.send_review = inbox.sender_from_env()
+    app.include_router(inbox.router)
     return app
 
 
@@ -290,7 +295,10 @@ def list_staff(patient_db: Path) -> list[dict[str, str]]:
         # 6b. SELECT Id, NAME, ROLE FROM staff ORDER BY Id.
         rows = conn.execute("SELECT Id, NAME, ROLE FROM staff ORDER BY Id").fetchall()
     # 6c. Return one dict per row with the keys id, name, role.
-    return [{"id": staff_id, "name": name, "role": role} for staff_id, name, role in rows]
+    # P07: then the synthetic triage hospitalists, who are not in the patient DB.
+    return [{"id": staff_id, "name": name, "role": role} for staff_id, name, role in rows] + [
+        {"id": staff_id, "name": name, "role": HOSPITALIST_ROLE}
+        for staff_id, name in TRIAGE_STAFF.items()]
 
 
 def find_staff(patient_db: Path, staff_id: str) -> dict[str, str] | None:
@@ -303,6 +311,8 @@ def find_staff(patient_db: Path, staff_id: str) -> dict[str, str] | None:
         ).fetchone()
     # 7b. fetchone(): None means unknown. Otherwise return the dict.
     if row is None:
+        if staff_id in TRIAGE_STAFF:  # P07: a synthetic triage hospitalist
+            return {"id": staff_id, "name": TRIAGE_STAFF[staff_id], "role": HOSPITALIST_ROLE}
         return None
     found_id, name, role = row
     return {"id": found_id, "name": name, "role": role}

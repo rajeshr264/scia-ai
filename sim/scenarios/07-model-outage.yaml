@@ -1,0 +1,6 @@
+name: model-outage
+what: Every model call fails for 300 s; cases started then go to a person; later ones recover.
+load: {mode: stream, cases: 10, after_fault: 2}
+fault: {kind: outage, seconds: 300}
+checks: [all_closed, no_duplicate_effects, outage_cases_model_unavailable, retried_with_backoff,
+         recovered_after_outage]

@@ -53,7 +53,8 @@ class Rig:
         return sqlite3.connect(self.router_log).execute("SELECT COUNT(*) FROM calls").fetchone()[0]
 
 
-async def _rig(tmp_path: Path, converter=None, spend=None) -> AsyncIterator[Rig]:
+async def _rig(tmp_path: Path, converter=None, spend=None, rules=None, faults=None,
+               llm_override=None) -> AsyncIterator[Rig]:
     try:
         kwargs = {"data_converter": converter} if converter else {}
         env = await WorkflowEnvironment.start_time_skipping(**kwargs)
@@ -66,12 +67,13 @@ async def _rig(tmp_path: Path, converter=None, spend=None) -> AsyncIterator[Rig]
         router_config=load_router_config(ROOT / "config" / "models.yaml"),
         router_log=router_log,
         complete_triage=fake_triage_completion, complete_parse=fake_parse_completion,
-        spend=spend,
+        spend=spend, rules=rules, faults=faults,
     )
     pool = ThreadPoolExecutor(8)
     clinical = Worker(env.client, task_queue=CLINICAL_QUEUE, workflows=WORKFLOWS,
                       activities=acts.clinical(), activity_executor=pool)
-    llm = Worker(env.client, task_queue=LLM_QUEUE, activities=acts.llm(),
+    llm_acts = llm_override(acts) if llm_override else acts.llm()
+    llm = Worker(env.client, task_queue=LLM_QUEUE, activities=llm_acts,
                  activity_executor=pool)
     async with clinical, llm:
         yield Rig(env, env.client, store, router_log)

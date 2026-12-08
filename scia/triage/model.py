@@ -12,6 +12,12 @@ REASON_IDS = frozenset([f"A{n}" for n in range(1, 11)] + [f"M{n}" for n in range
 HOSPITALISTS = {"Orthopedics": "hosp-ortho-1", "Neurosurgery": "hosp-neuro-1",
                 "Otolaryngology": "hosp-ent-1"}
 LEAD_HOSPITALIST = "lead-hosp-1"
+HOSPITALIST_ROLE = "hospitalist"  # P07: the role in config/rules.yaml
+# P07: names for the web login list. Synthetic, like the IDs.
+TRIAGE_STAFF = {"hosp-ortho-1": "Hospitalist, Orthopedics (synthetic)",
+                "hosp-neuro-1": "Hospitalist, Neurosurgery (synthetic)",
+                "hosp-ent-1": "Hospitalist, Otolaryngology (synthetic)",
+                "lead-hosp-1": "Lead hospitalist (synthetic)"}
 
 
 @dataclass
@@ -22,6 +28,7 @@ class CaseSettings:
     cost_limit_usd: float = 0.05  # P05: past this, no more model calls; a person decides
     search_attributes: bool = False  # on in k3s, where they are registered
     fail_step: str | None = None  # drills only: the model step that fails on every attempt
+    llm_heartbeat_s: float = 10.0  # P07 T0c: a dead model worker is noticed this fast
 
 
 @dataclass
@@ -119,6 +126,7 @@ class CheckedResult:
     reasons: list[str]
     quotes: list[str]
     quotes_dropped: int
+    guard_blocked: int = 0  # P07: quotes from a field the hospitalist role may not see
 
 
 @dataclass
@@ -158,4 +166,5 @@ class CaseOutcome:
     seconds_to_review: float | None
     failed_step: str | None
     failed_attempts: int
-    stop_reason: str | None = None  # P05: cost_limit
+    stop_reason: str | None = None  # cost_limit | spend_cap | model_unavailable | guard_blocked
+    parse_ok: bool | None = None  # P07: False when the parse step's reply was unusable

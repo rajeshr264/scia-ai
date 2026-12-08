@@ -68,6 +68,14 @@ This ADR said to bring Temporal in for the first job that must wait for a person
 - **The guard's third answer** ("needs approval") is still not built. Triage's wait is for a review of a model result, not for access; the guard still answers allow or deny.
 - Side effects and history are in [ADR-017](017-idempotency-and-payload-codec.md).
 
+### Update, 2026-12-07: worker versioning and heartbeats in use (P07)
+
+Built by Claude in P07 for the Developer's review; nothing here is decided until he reviews it. Spec: [simulation](../specs/simulation.md), rules 8 and 14.
+
+- **Worker versioning, pinned.** The workflow workers run with a build ID (`v1` in git) under the Worker Deployment `scia-triage`. A case stays on the build it started on. New code runs as a second Deployment with a new build ID, made current with `temporal worker deployment set-current-version`. The drill `deploy-mid-wait` showed old cases finishing on the old build and new ones on the new build ([runbook](../../k8s/README.md)).
+- **Heartbeats on model Activities.** A 10 s heartbeat timeout, beats every 2 s while the call runs. A worker that dies or loses its network is noticed in about 10 s instead of the 60 s start-to-close.
+- **The open-workflow alert** (D4) is a count of open triage workflows from Temporal's visibility store, firing above 20. It is in the simulator for now, not a deployed alert.
+
 
 - **No Temporal code or server for now.**
 - **The guard keeps room for a third answer,** "needs approval", next to allow and deny. Nothing is built for it yet.

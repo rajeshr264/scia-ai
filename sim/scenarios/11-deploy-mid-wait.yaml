@@ -1,0 +1,6 @@
+name: deploy-mid-wait
+what: Deploy a new build of the workflow code while cases wait; then start new cases.
+load: {mode: batch, cases: 5, after_fault: 5}
+clinicians: {late: 0.5, never: 0.5}
+fault: {kind: deploy}
+checks: [all_closed, no_duplicate_effects, old_cases_on_old_build_new_on_new]
