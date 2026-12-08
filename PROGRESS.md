@@ -13,7 +13,7 @@ Plan: [durable workflows](docs/plans/durable-workflows.md). M1 to M3 are merged 
 - [x] B1: option (b), a Postgres job table, in `prototypes/b1-durable-engine/`. Run `b1a`: 11 of 12 scenarios passed, plus 1 N/A. [Memo](docs/decisions/memos/b1-durable-engine.md); ADR-009 dated note (#24).
 - [x] B3: fake run `b3-fake-2` on all 200 cases. [Memo](docs/decisions/memos/b3-rules-before-models.md); ADR-020 dated note, still Proposed (#24).
 - [x] B4: triage steps on `temporalio-openai-agents` 2.0.0 with LiteLLM, run `b4c` with a SIGKILL. [Memo](docs/decisions/memos/b4-agent-framework.md); ADR-009 dated note (#24).
-- [x] P09: `skills/chart-review/SKILL.md`, a fake model that follows it, eval suite `chart_review` (6 tasks, 6 of 6 on the fake model), spec [chart review](docs/specs/chart-review.md) Draft, agent version 5 (#25).
+- [x] P09: `skills/chart-review/SKILL.md`, a fake model that follows it, eval suite `chart_review` (6 tasks, 6 of 6 on the fake model), spec `docs/specs/chart-review.md` (on `phase-09-chart-review`) Draft, agent version 5 (#25).
 - [x] The Developer's acceptances recorded: hospitalist column (PRD judgment call 4), simulation spec, and the 2026-12-07 notes in ADR-005, ADR-009 and ADR-019. They are marked accepted on 2026-12-08; no ADR's status changed (#24).
 
 ## Next
@@ -30,7 +30,7 @@ Plan: [durable workflows](docs/plans/durable-workflows.md). M1 to M3 are merged 
 - Memo [B4](docs/decisions/memos/b4-agent-framework.md) (provisional default: SCIA's own LiteLLM Activities, D7 as written).
 - Dated notes of 2026-12-08 in ADR-009 (B1, B4) and ADR-020 (B3), all Proposed.
 - Spec amendment M4 T0 in [cost tracking](docs/specs/cost-tracking.md) (Draft), rules 7 to 11.
-- Spec [chart review](docs/specs/chart-review.md) (Draft) and its 6 eval tasks.
+- Spec `docs/specs/chart-review.md` (Draft, on `phase-09-chart-review`, #25) and its 6 eval tasks.
 - P09 changes the prompt for every question: the skills list and the `load_skill` tool now appear, so agent version 4 becomes 5. [docs/upkeep.md](docs/upkeep.md) asks for a paid rerun of the suites when the prompt changes. That rerun is the Developer's call.
 - Whether to rotate the dev cluster's codec key (see Traps).
 
