@@ -82,3 +82,13 @@ _Accepted by the Developer on 2026-12-08, in the M4 prompt._
 - **No Temporal code or server for now.**
 - **The guard keeps room for a third answer,** "needs approval", next to allow and deny. Nothing is built for it yet.
 - **Reopen when:** emergency access or record editing is planned, or eval runs grow long enough that a restart hurts.
+
+### Update, 2026-12-08: bake-off B1 measured (fake model)
+
+Claude built option (b), a careful plain worker on a Postgres job table, and ran the P07 scenarios against it with seed 7 ([memo](../decisions/memos/b1-durable-engine.md), run `b1a`).
+- **Safety:** both options lost no case and made no duplicate write or notify.
+- **Pinning:** option (b) failed the deploy-while-waiting scenario, because it has no version pinning.
+- **Code:** option (b) needs 475 lines of its own engine and worker code; Temporal needs 317.
+
+The provisional default stays **Temporal**. This note is a proposal for the Developer's review, not a decision.
+
