@@ -24,7 +24,12 @@ from scia.router.router import (
     init_router_db,
     load_router_config,
 )
-from scia.router.spend import SpendCapReached, SpendLedger
+from scia.router.spend import (
+    PostgresSpendLedger,
+    SpendCapReached,
+    SpendLedger,
+    ledger_from_env,
+)
 from scia.sim.faults import Faults
 from scia.store.db import Target
 from scia.triage import rules, store
@@ -87,7 +92,8 @@ def load_cases(path: Path) -> dict[str, dict[str, Any]]:
 class TriageActivities:
     def __init__(self, store: Target, cases_path: Path, router_config: RouterConfig,
                  router_log: Target, complete_triage: Callable[..., Any],
-                 complete_parse: Callable[..., Any], spend: SpendLedger | None = None,
+                 complete_parse: Callable[..., Any],
+                 spend: SpendLedger | PostgresSpendLedger | None = None,
                  rules: Rules | None = None, faults: Faults | None = None) -> None:
         self.store = store
         self.cases = load_cases(cases_path)
@@ -95,7 +101,7 @@ class TriageActivities:
         self.router_log = router_log
         self.complete_triage = complete_triage
         self.complete_parse = complete_parse
-        self.spend = spend  # P05: the daily cap; None with the fake model
+        self.spend = spend  # P05, M4 T0: the daily cap; fake rows are marked not real
         self.rules = rules  # P07: the hospitalist role guard on model output
         self.faults = faults or Faults(None, enabled=False)  # P07: drills only
         init_router_db(router_log)
@@ -118,8 +124,7 @@ class TriageActivities:
             router_log=url or data_dir / "router.db",
             complete_triage=fake_triage_completion if fake else litellm.completion,
             complete_parse=fake_parse_completion if fake else litellm.completion,
-            spend=None if fake else SpendLedger(Path(environ.get(
-                "SCIA_SPEND_FILE", data_dir / "spend.json"))),
+            spend=ledger_from_env(environ, "scia-llm", data_dir / "spend.json"),
             rules=load_rules(config_dir / "rules.yaml"),
             faults=Faults.from_env(target_store, environ),
         )

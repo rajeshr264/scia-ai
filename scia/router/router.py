@@ -21,7 +21,7 @@ import litellm
 import litellm._logging
 import yaml
 
-from scia.router.spend import SpendLedger
+from scia.router.spend import PostgresSpendLedger, SpendLedger
 from scia.store.db import Target, connect, init_postgres, is_postgres
 
 SCHEMA = """
@@ -255,6 +255,17 @@ def _parse_reply(response: Any) -> tuple[str | None, tuple[ToolCall, ...], str, 
     return message.content, tool_calls, choice.finish_reason, input_tokens, output_tokens
 
 
+CHARS_PER_TOKEN_FLOOR = 2  # no tokenizer packs fewer than 2 characters per token in practice
+
+
+def estimate_usd(chosen: ModelConfig, messages: list[dict[str, Any]],
+                 tools: list[dict[str, Any]] | None = None) -> float:
+    """The most one call can cost, before it is sent (cost spec rule 8): the input at one
+    token per 2 characters of JSON, and the output at max_tokens."""
+    chars = len(json.dumps(messages, default=str)) + len(json.dumps(tools or [], default=str))
+    return cost_usd(chosen, -(-chars // CHARS_PER_TOKEN_FLOOR), chosen.max_tokens)
+
+
 def call_model(
     config: RouterConfig,
     db_path: Path,
@@ -264,7 +275,7 @@ def call_model(
     model: str | None = None,
     complete: Callable[..., Any] = litellm.completion,
     clock: Callable[[], float] = time.perf_counter,
-    spend: SpendLedger | None = None,
+    spend: SpendLedger | PostgresSpendLedger | None = None,
 ) -> ModelReply:
     """Pick the model, call it, write one log row, return the reply. With a spend ledger
     (P05, cost-tracking spec rule 3): refuse when today is at the cap, add the cost after."""
@@ -276,8 +287,11 @@ def call_model(
         raise ValueError(f"Unknown model alias {alias!r}")
     chosen = config.models[alias]
     day = SpendLedger.today()
-    if spend is not None:
-        spend.check(day)  # raises SpendCapReached before anything is sent
+    provider = "openrouter" if is_openrouter(chosen) else chosen.litellm_name.split("/")[0]
+    hold = None
+    if spend is not None:  # raises SpendCapReached before anything is sent (rules 3 and 8)
+        hold = spend.reserve(day, provider, estimate_usd(chosen, messages, tools),
+                             request_id=request_id, model=chosen.litellm_name)
 
     # 6b. Note the start time as ISO UTC text ending in Z, and start = clock().
     started_at = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -321,6 +335,8 @@ def call_model(
             "status": "error",
             "error_type": type(error).__name__,
         })
+        if spend is not None:
+            spend.release(hold)
         raise
 
     # 6f. seconds = clock() - start; parse the reply; work out the cost.
@@ -328,8 +344,7 @@ def call_model(
     text, tool_calls, stop_reason, input_tokens, output_tokens = _parse_reply(response)
     cost = cost_usd(chosen, input_tokens, output_tokens)
     if spend is not None:
-        spend.add(day, "openrouter" if is_openrouter(chosen)
-                  else chosen.litellm_name.split("/")[0], cost)
+        spend.settle(hold, cost)
 
     # 6g. Write the ok row, then return the ModelReply.
     _write_row(db_path, row | {
