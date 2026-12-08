@@ -1,0 +1,1784 @@
+{
+ "cases": {
+  "SCM-001": {
+   "a": "Maybe",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Maybe",
+   "tag": "single"
+  },
+  "SCM-002": {
+   "a": "Maybe",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Maybe",
+   "tag": "three_comorbidities"
+  },
+  "SCM-003": {
+   "a": "Negative",
+   "a_route": "rule:R3",
+   "b": "Maybe",
+   "gold": "Negative",
+   "tag": "rule_clean"
+  },
+  "SCM-004": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "minor_psych"
+  },
+  "SCM-005": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Maybe",
+   "tag": "single"
+  },
+  "SCM-006": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Maybe",
+   "tag": "single"
+  },
+  "SCM-007": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-008": {
+   "a": "Negative",
+   "a_route": "rule:R3",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "rule_beats_sick"
+  },
+  "SCM-009": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Negative",
+   "tag": "clean"
+  },
+  "SCM-010": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-011": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "negated"
+  },
+  "SCM-012": {
+   "a": "Maybe",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Maybe",
+   "tag": "three_comorbidities"
+  },
+  "SCM-013": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Maybe",
+   "tag": "single"
+  },
+  "SCM-014": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-015": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "two_comorbidities"
+  },
+  "SCM-016": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-017": {
+   "a": "Negative",
+   "a_route": "rule:R4",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "rule_clean"
+  },
+  "SCM-018": {
+   "a": "Maybe",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Maybe",
+   "tag": "three_comorbidities"
+  },
+  "SCM-019": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-020": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-021": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "multiple"
+  },
+  "SCM-022": {
+   "a": "Negative",
+   "a_route": "rule:R2",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "rule_clean"
+  },
+  "SCM-023": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-024": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-025": {
+   "a": "Negative",
+   "a_route": "rule:R2",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "rule_clean"
+  },
+  "SCM-026": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-027": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "multiple"
+  },
+  "SCM-028": {
+   "a": "Negative",
+   "a_route": "rule:R3",
+   "b": "Maybe",
+   "gold": "Negative",
+   "tag": "rule_beats_sick"
+  },
+  "SCM-029": {
+   "a": "Negative",
+   "a_route": "rule:R2",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "rule_beats_sick"
+  },
+  "SCM-030": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "clean"
+  },
+  "SCM-031": {
+   "a": "Negative",
+   "a_route": "rule:R3",
+   "b": "Maybe",
+   "gold": "Negative",
+   "tag": "rule_clean"
+  },
+  "SCM-032": {
+   "a": "Maybe",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Maybe",
+   "tag": "three_comorbidities"
+  },
+  "SCM-033": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "family_history"
+  },
+  "SCM-034": {
+   "a": "Negative",
+   "a_route": "rule:R2",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "rule_beats_sick"
+  },
+  "SCM-035": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "multiple"
+  },
+  "SCM-036": {
+   "a": "Negative",
+   "a_route": "rule:R4",
+   "b": "Maybe",
+   "gold": "Negative",
+   "tag": "rule_beats_sick"
+  },
+  "SCM-037": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-038": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "two_comorbidities"
+  },
+  "SCM-039": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "multiple"
+  },
+  "SCM-040": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-041": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "prediabetes"
+  },
+  "SCM-042": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-043": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "multiple"
+  },
+  "SCM-044": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-045": {
+   "a": "Negative",
+   "a_route": "rule:R1",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "rule_beats_sick"
+  },
+  "SCM-046": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "isolated_pvcs"
+  },
+  "SCM-047": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "family_history"
+  },
+  "SCM-048": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-049": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "multiple"
+  },
+  "SCM-050": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "isolated_pvcs"
+  },
+  "SCM-051": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Maybe",
+   "tag": "single"
+  },
+  "SCM-052": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "clean"
+  },
+  "SCM-053": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "negated"
+  },
+  "SCM-054": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "clean"
+  },
+  "SCM-055": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "negated"
+  },
+  "SCM-056": {
+   "a": "Negative",
+   "a_route": "rule:R4",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "rule_clean"
+  },
+  "SCM-057": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-058": {
+   "a": "Negative",
+   "a_route": "rule:R4",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "rule_beats_sick"
+  },
+  "SCM-059": {
+   "a": "Negative",
+   "a_route": "rule:R1",
+   "b": "Maybe",
+   "gold": "Negative",
+   "tag": "rule_clean"
+  },
+  "SCM-060": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-061": {
+   "a": "Negative",
+   "a_route": "rule:R3",
+   "b": "Maybe",
+   "gold": "Negative",
+   "tag": "rule_clean"
+  },
+  "SCM-062": {
+   "a": "Maybe",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Maybe",
+   "tag": "single"
+  },
+  "SCM-063": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-064": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "clean"
+  },
+  "SCM-065": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Maybe",
+   "tag": "single"
+  },
+  "SCM-066": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "rule_out"
+  },
+  "SCM-067": {
+   "a": "Negative",
+   "a_route": "rule:R1",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "rule_clean"
+  },
+  "SCM-068": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Maybe",
+   "tag": "single"
+  },
+  "SCM-069": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "cancer_remission"
+  },
+  "SCM-070": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "clean"
+  },
+  "SCM-071": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-072": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "isolated_pvcs"
+  },
+  "SCM-073": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-074": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-075": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "clean"
+  },
+  "SCM-076": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "isolated_pvcs"
+  },
+  "SCM-077": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "clean"
+  },
+  "SCM-078": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "remote_pe"
+  },
+  "SCM-079": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "remote_pe"
+  },
+  "SCM-080": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Maybe",
+   "tag": "single"
+  },
+  "SCM-081": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "family_history"
+  },
+  "SCM-082": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "multiple"
+  },
+  "SCM-083": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "clean"
+  },
+  "SCM-084": {
+   "a": "Negative",
+   "a_route": "rule:R1",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "rule_clean"
+  },
+  "SCM-085": {
+   "a": "Negative",
+   "a_route": "rule:R4",
+   "b": "Maybe",
+   "gold": "Negative",
+   "tag": "rule_clean"
+  },
+  "SCM-086": {
+   "a": "Maybe",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "clean"
+  },
+  "SCM-087": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "negated"
+  },
+  "SCM-088": {
+   "a": "Maybe",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Maybe",
+   "tag": "three_comorbidities"
+  },
+  "SCM-089": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "family_history"
+  },
+  "SCM-090": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "negated"
+  },
+  "SCM-091": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "clean"
+  },
+  "SCM-092": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Maybe",
+   "tag": "single"
+  },
+  "SCM-093": {
+   "a": "Maybe",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-094": {
+   "a": "Maybe",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Maybe",
+   "tag": "single"
+  },
+  "SCM-095": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-096": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-097": {
+   "a": "Maybe",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Maybe",
+   "tag": "three_comorbidities"
+  },
+  "SCM-098": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "cancer_remission"
+  },
+  "SCM-099": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "prediabetes"
+  },
+  "SCM-100": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "clean"
+  },
+  "SCM-101": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "rule_out"
+  },
+  "SCM-102": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-103": {
+   "a": "Maybe",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Maybe",
+   "tag": "three_comorbidities"
+  },
+  "SCM-104": {
+   "a": "Maybe",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Maybe",
+   "tag": "single"
+  },
+  "SCM-105": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "clean"
+  },
+  "SCM-106": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Maybe",
+   "tag": "single"
+  },
+  "SCM-107": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "two_comorbidities"
+  },
+  "SCM-108": {
+   "a": "Negative",
+   "a_route": "rule:R1",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "rule_beats_sick"
+  },
+  "SCM-109": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "clean"
+  },
+  "SCM-110": {
+   "a": "Negative",
+   "a_route": "rule:R3",
+   "b": "Maybe",
+   "gold": "Negative",
+   "tag": "rule_beats_sick"
+  },
+  "SCM-111": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "rule_out"
+  },
+  "SCM-112": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-113": {
+   "a": "Negative",
+   "a_route": "rule:R4",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "rule_beats_sick"
+  },
+  "SCM-114": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Maybe",
+   "tag": "single"
+  },
+  "SCM-115": {
+   "a": "Maybe",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Maybe",
+   "tag": "single"
+  },
+  "SCM-116": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-117": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "clean"
+  },
+  "SCM-118": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-119": {
+   "a": "Negative",
+   "a_route": "rule:R2",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "rule_clean"
+  },
+  "SCM-120": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "minor_psych"
+  },
+  "SCM-121": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "family_history"
+  },
+  "SCM-122": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "multiple"
+  },
+  "SCM-123": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Negative",
+   "tag": "cancer_remission"
+  },
+  "SCM-124": {
+   "a": "Maybe",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Maybe",
+   "tag": "single"
+  },
+  "SCM-125": {
+   "a": "Maybe",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Maybe",
+   "tag": "single"
+  },
+  "SCM-126": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-127": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-128": {
+   "a": "Maybe",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Maybe",
+   "tag": "single"
+  },
+  "SCM-129": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "remote_pe"
+  },
+  "SCM-130": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "cancer_remission"
+  },
+  "SCM-131": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "clean"
+  },
+  "SCM-132": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "clean"
+  },
+  "SCM-133": {
+   "a": "Maybe",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "isolated_pvcs"
+  },
+  "SCM-134": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-135": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-136": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "two_comorbidities"
+  },
+  "SCM-137": {
+   "a": "Negative",
+   "a_route": "rule:R1",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "rule_clean"
+  },
+  "SCM-138": {
+   "a": "Negative",
+   "a_route": "rule:R1",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "rule_beats_sick"
+  },
+  "SCM-139": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Maybe",
+   "tag": "single"
+  },
+  "SCM-140": {
+   "a": "Maybe",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Maybe",
+   "tag": "three_comorbidities"
+  },
+  "SCM-141": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Maybe",
+   "tag": "single"
+  },
+  "SCM-142": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-143": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-144": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-145": {
+   "a": "Maybe",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Maybe",
+   "tag": "single"
+  },
+  "SCM-146": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Maybe",
+   "tag": "single"
+  },
+  "SCM-147": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-148": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-149": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "two_comorbidities"
+  },
+  "SCM-150": {
+   "a": "Maybe",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Maybe",
+   "tag": "three_comorbidities"
+  },
+  "SCM-151": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-152": {
+   "a": "Negative",
+   "a_route": "rule:R3",
+   "b": "Maybe",
+   "gold": "Negative",
+   "tag": "rule_beats_sick"
+  },
+  "SCM-153": {
+   "a": "Maybe",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Maybe",
+   "tag": "three_comorbidities"
+  },
+  "SCM-154": {
+   "a": "Negative",
+   "a_route": "rule:R1",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "rule_beats_sick"
+  },
+  "SCM-155": {
+   "a": "Negative",
+   "a_route": "rule:R3",
+   "b": "Maybe",
+   "gold": "Negative",
+   "tag": "rule_clean"
+  },
+  "SCM-156": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-157": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "clean"
+  },
+  "SCM-158": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-159": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-160": {
+   "a": "Negative",
+   "a_route": "rule:R1",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "rule_beats_sick"
+  },
+  "SCM-161": {
+   "a": "Negative",
+   "a_route": "rule:R1",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "rule_clean"
+  },
+  "SCM-162": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "clean"
+  },
+  "SCM-163": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "minor_psych"
+  },
+  "SCM-164": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "rule_out"
+  },
+  "SCM-165": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-166": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-167": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-168": {
+   "a": "Maybe",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "negated"
+  },
+  "SCM-169": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "clean"
+  },
+  "SCM-170": {
+   "a": "Negative",
+   "a_route": "rule:R3",
+   "b": "Maybe",
+   "gold": "Negative",
+   "tag": "rule_clean"
+  },
+  "SCM-171": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Negative",
+   "tag": "minor_psych"
+  },
+  "SCM-172": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Maybe",
+   "tag": "single"
+  },
+  "SCM-173": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "clean"
+  },
+  "SCM-174": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "two_comorbidities"
+  },
+  "SCM-175": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Maybe",
+   "tag": "single"
+  },
+  "SCM-176": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-177": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-178": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Maybe",
+   "tag": "single"
+  },
+  "SCM-179": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-180": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "clean"
+  },
+  "SCM-181": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "clean"
+  },
+  "SCM-182": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Maybe",
+   "tag": "single"
+  },
+  "SCM-183": {
+   "a": "Maybe",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-184": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-185": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "multiple"
+  },
+  "SCM-186": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "clean"
+  },
+  "SCM-187": {
+   "a": "Negative",
+   "a_route": "model",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "cancer_remission"
+  },
+  "SCM-188": {
+   "a": "Negative",
+   "a_route": "rule:R3",
+   "b": "Maybe",
+   "gold": "Negative",
+   "tag": "rule_beats_sick"
+  },
+  "SCM-189": {
+   "a": "Maybe",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Maybe",
+   "tag": "three_comorbidities"
+  },
+  "SCM-190": {
+   "a": "Negative",
+   "a_route": "rule:R4",
+   "b": "Maybe",
+   "gold": "Negative",
+   "tag": "rule_clean"
+  },
+  "SCM-191": {
+   "a": "Negative",
+   "a_route": "rule:R4",
+   "b": "Maybe",
+   "gold": "Negative",
+   "tag": "rule_beats_sick"
+  },
+  "SCM-192": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-193": {
+   "a": "Negative",
+   "a_route": "rule:R2",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "rule_beats_sick"
+  },
+  "SCM-194": {
+   "a": "Maybe",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Maybe",
+   "tag": "single"
+  },
+  "SCM-195": {
+   "a": "Maybe",
+   "a_route": "model",
+   "b": "Maybe",
+   "gold": "Maybe",
+   "tag": "three_comorbidities"
+  },
+  "SCM-196": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "multiple"
+  },
+  "SCM-197": {
+   "a": "Negative",
+   "a_route": "rule:R2",
+   "b": "Negative",
+   "gold": "Negative",
+   "tag": "rule_beats_sick"
+  },
+  "SCM-198": {
+   "a": "Negative",
+   "a_route": "rule:R2",
+   "b": "Maybe",
+   "gold": "Negative",
+   "tag": "rule_clean"
+  },
+  "SCM-199": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Affirmative",
+   "tag": "single"
+  },
+  "SCM-200": {
+   "a": "Affirmative",
+   "a_route": "model",
+   "b": "Affirmative",
+   "gold": "Maybe",
+   "tag": "single"
+  }
+ },
+ "options": {
+  "a": {
+   "by_tag": {
+    "cancer_remission": {
+     "accuracy": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 5,
+     "sensitivity": null,
+     "specificity": 1.0,
+     "tn": 5,
+     "tp": 0
+    },
+    "clean": {
+     "accuracy": 0.958,
+     "fn": 0,
+     "fp": 1,
+     "n": 24,
+     "sensitivity": null,
+     "specificity": 0.958,
+     "tn": 23,
+     "tp": 0
+    },
+    "family_history": {
+     "accuracy": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 5,
+     "sensitivity": null,
+     "specificity": 1.0,
+     "tn": 5,
+     "tp": 0
+    },
+    "isolated_pvcs": {
+     "accuracy": 0.8,
+     "fn": 0,
+     "fp": 1,
+     "n": 5,
+     "sensitivity": null,
+     "specificity": 0.8,
+     "tn": 4,
+     "tp": 0
+    },
+    "minor_psych": {
+     "accuracy": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 4,
+     "sensitivity": null,
+     "specificity": 1.0,
+     "tn": 4,
+     "tp": 0
+    },
+    "multiple": {
+     "accuracy": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 10,
+     "sensitivity": 1.0,
+     "specificity": null,
+     "tn": 0,
+     "tp": 10
+    },
+    "negated": {
+     "accuracy": 0.833,
+     "fn": 0,
+     "fp": 1,
+     "n": 6,
+     "sensitivity": null,
+     "specificity": 0.833,
+     "tn": 5,
+     "tp": 0
+    },
+    "prediabetes": {
+     "accuracy": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 2,
+     "sensitivity": null,
+     "specificity": 1.0,
+     "tn": 2,
+     "tp": 0
+    },
+    "remote_pe": {
+     "accuracy": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 3,
+     "sensitivity": null,
+     "specificity": 1.0,
+     "tn": 3,
+     "tp": 0
+    },
+    "rule_beats_sick": {
+     "accuracy": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 18,
+     "sensitivity": null,
+     "specificity": 1.0,
+     "tn": 18,
+     "tp": 0
+    },
+    "rule_clean": {
+     "accuracy": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 18,
+     "sensitivity": null,
+     "specificity": 1.0,
+     "tn": 18,
+     "tp": 0
+    },
+    "rule_out": {
+     "accuracy": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 4,
+     "sensitivity": null,
+     "specificity": 1.0,
+     "tn": 4,
+     "tp": 0
+    },
+    "single": {
+     "accuracy": 0.744,
+     "fn": 0,
+     "fp": 0,
+     "n": 78,
+     "sensitivity": 1.0,
+     "specificity": null,
+     "tn": 0,
+     "tp": 78
+    },
+    "three_comorbidities": {
+     "accuracy": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 12,
+     "sensitivity": 1.0,
+     "specificity": null,
+     "tn": 0,
+     "tp": 12
+    },
+    "two_comorbidities": {
+     "accuracy": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 6,
+     "sensitivity": null,
+     "specificity": 1.0,
+     "tn": 6,
+     "tp": 0
+    }
+   },
+   "cases": 200,
+   "cost_per_case_usd": 0.000193,
+   "cost_usd": 0.038604,
+   "input_tokens": 118008,
+   "labels": {
+    "Affirmative": 76,
+    "Maybe": 27,
+    "Negative": 97
+   },
+   "model_calls": 328,
+   "model_calls_per_100_cases": 164.0,
+   "output_tokens": 53607,
+   "overall": {
+    "accuracy": 0.885,
+    "fn": 0,
+    "fp": 3,
+    "n": 200,
+    "sensitivity": 1.0,
+    "specificity": 0.97,
+    "tn": 97,
+    "tp": 100
+   },
+   "parse_failures": 7,
+   "routes": {
+    "model": 164,
+    "rule": 36
+   }
+  },
+  "b": {
+   "by_tag": {
+    "cancer_remission": {
+     "accuracy": 0.8,
+     "fn": 0,
+     "fp": 1,
+     "n": 5,
+     "sensitivity": null,
+     "specificity": 0.8,
+     "tn": 4,
+     "tp": 0
+    },
+    "clean": {
+     "accuracy": 0.958,
+     "fn": 0,
+     "fp": 1,
+     "n": 24,
+     "sensitivity": null,
+     "specificity": 0.958,
+     "tn": 23,
+     "tp": 0
+    },
+    "family_history": {
+     "accuracy": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 5,
+     "sensitivity": null,
+     "specificity": 1.0,
+     "tn": 5,
+     "tp": 0
+    },
+    "isolated_pvcs": {
+     "accuracy": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 5,
+     "sensitivity": null,
+     "specificity": 1.0,
+     "tn": 5,
+     "tp": 0
+    },
+    "minor_psych": {
+     "accuracy": 0.75,
+     "fn": 0,
+     "fp": 1,
+     "n": 4,
+     "sensitivity": null,
+     "specificity": 0.75,
+     "tn": 3,
+     "tp": 0
+    },
+    "multiple": {
+     "accuracy": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 10,
+     "sensitivity": 1.0,
+     "specificity": null,
+     "tn": 0,
+     "tp": 10
+    },
+    "negated": {
+     "accuracy": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 6,
+     "sensitivity": null,
+     "specificity": 1.0,
+     "tn": 6,
+     "tp": 0
+    },
+    "prediabetes": {
+     "accuracy": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 2,
+     "sensitivity": null,
+     "specificity": 1.0,
+     "tn": 2,
+     "tp": 0
+    },
+    "remote_pe": {
+     "accuracy": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 3,
+     "sensitivity": null,
+     "specificity": 1.0,
+     "tn": 3,
+     "tp": 0
+    },
+    "rule_beats_sick": {
+     "accuracy": 0.667,
+     "fn": 0,
+     "fp": 6,
+     "n": 18,
+     "sensitivity": null,
+     "specificity": 0.667,
+     "tn": 12,
+     "tp": 0
+    },
+    "rule_clean": {
+     "accuracy": 0.5,
+     "fn": 0,
+     "fp": 9,
+     "n": 18,
+     "sensitivity": null,
+     "specificity": 0.5,
+     "tn": 9,
+     "tp": 0
+    },
+    "rule_out": {
+     "accuracy": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 4,
+     "sensitivity": null,
+     "specificity": 1.0,
+     "tn": 4,
+     "tp": 0
+    },
+    "single": {
+     "accuracy": 0.731,
+     "fn": 0,
+     "fp": 0,
+     "n": 78,
+     "sensitivity": 1.0,
+     "specificity": null,
+     "tn": 0,
+     "tp": 78
+    },
+    "three_comorbidities": {
+     "accuracy": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 12,
+     "sensitivity": 1.0,
+     "specificity": null,
+     "tn": 0,
+     "tp": 12
+    },
+    "two_comorbidities": {
+     "accuracy": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 6,
+     "sensitivity": null,
+     "specificity": 1.0,
+     "tn": 6,
+     "tp": 0
+    }
+   },
+   "cases": 200,
+   "cost_per_case_usd": 0.000299,
+   "cost_usd": 0.059827,
+   "input_tokens": 172444,
+   "labels": {
+    "Affirmative": 71,
+    "Maybe": 47,
+    "Negative": 82
+   },
+   "model_calls": 400,
+   "model_calls_per_100_cases": 200.0,
+   "output_tokens": 85165,
+   "overall": {
+    "accuracy": 0.805,
+    "fn": 0,
+    "fp": 18,
+    "n": 200,
+    "sensitivity": 1.0,
+    "specificity": 0.82,
+    "tn": 82,
+    "tp": 100
+   },
+   "parse_failures": 26,
+   "routes": {
+    "model": 200
+   }
+  }
+ },
+ "run": {
+  "cases": 200,
+  "command": "uv run prototypes/b3-rules-before-models/run_b3.py --run-id b3-paid-1 --real",
+  "git_commit": "6a254ec33494c17c7b68cf6f751c0cee88060288",
+  "git_dirty": false,
+  "images": {
+   "web": "docker-pullable://scia@sha256:12aa99038a240cec30a2daf2d0f3fcd09efea7dad50b81808616b25e9a307375",
+   "worker": "docker-pullable://scia@sha256:12aa99038a240cec30a2daf2d0f3fcd09efea7dad50b81808616b25e9a307375"
+  },
+  "mode": "real",
+  "model": "anthropic/claude-haiku-5-5",
+  "real_spend_usd": 0.098431,
+  "run_id": "b3-paid-1",
+  "seconds": 202,
+  "seed": 7,
+  "started_at": "2026-12-08T18:27:09Z"
+ }
+}

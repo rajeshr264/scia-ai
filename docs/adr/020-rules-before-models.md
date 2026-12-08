@@ -37,3 +37,13 @@ Claude ran B3 on all 200 cases with the fake model ([memo](../decisions/memos/b3
 
 The provisional default stays **Option A**. The status stays **Proposed**.
 
+## Update 2026-12-08: B3 paid runs
+
+The Developer accepted option A provisionally on 2026-12-08. Then three paid runs of all 200 cases (`b3-paid-1` to `b3-paid-3`, Claude Haiku 5.5, $0.2979 in all) measured accuracy ([memo](../decisions/memos/b3-rules-before-models.md), [summary](../devlog/b3-runs/paid-summary.md)):
+- **Sensitivity:** 1.000 for both options in every run.
+- **Specificity:** A 0.967, B 0.833 (means of 3 runs). B flagged about a third of the 36 cases the rules end.
+- **No group was measurably worse with the rule screen.**
+- **Parse failures** (defaulted to Maybe): A 2 to 11 per run, B 21 to 26.
+
+The status stays **Proposed** until the Developer decides.
+

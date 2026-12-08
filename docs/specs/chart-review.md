@@ -34,6 +34,13 @@ Files: `scia/evals/graders.py` (`record_dates`, `check_citations`, grader `cites
 
 Check: `uv run pytest tests/test_chart_citations.py` (a right answer passes; a missing citation, a wrong tool and a wrong date each fail), then the fake run below.
 
+## Paid run (2026-12-08)
+
+Claude Haiku 5.5, agent version 5, k=1, eval run `74bf646d`: **5 of 6**, $0.0054. The full run at k=1 (`2059b6a1`) gave the same 5 of 6 on this suite. Details: [M5 paid runs devlog](../devlog/2026-12-08-m5-paid-runs.md).
+- Passed: physician A, nurse A, physician C (empty record), front desk A, physician D (not assigned).
+- Failed: physician B, in both runs, on `cites_record` only. Every visit, problem and medication was cited with the right tool and a date from the record. The model also wrote one uncited line under Recent visits that counted the visits. Rule 8 counts it as a fact line.
+- **For the Developer:** keep rule 8 as it is, so the skill's "cite a source on every line" holds, or exempt lines that only count rows. The grader is unchanged until then.
+
 ## Out of scope
 
 - A results tool or results data; any change to `config/rules.yaml`.

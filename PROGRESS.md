@@ -1,5 +1,5 @@
-## Status: M5 merged (#25 to #28, 2026-12-08); open items need the Developer: F3 paid runs (no key), the Hadoop story, the tutor check   (updated 2026-12-08T18:30Z)
-## Spend today: $0.00 of $5 (ledger total for real rows, 2026-12-08; every run used the fake model; no real key)
+## Status: M5 merged (#25 to #28); F3 paid runs done 2026-12-08 (this PR); open: the Hadoop story, the tutor check, the chart-review count-line call   (updated 2026-12-08T19:00Z)
+## Spend today: $0.3219 of $5 (ledger, real rows, 2026-12-08: b3-bakeoff $0.2979 in 2,184 calls; eval-harness $0.0241 in 102 calls; no open reservation)
 
 Plan: [durable workflows](docs/plans/durable-workflows.md). Every phase and its PR (check state with `gh pr view`):
 
@@ -15,13 +15,14 @@ Plan: [durable workflows](docs/plans/durable-workflows.md). Every phase and its 
 | P07 simulation | `phase-07-simulation` | [#23](https://github.com/rajeshr264/scia-ai/pull/23) | merged | met |
 | P08 bake-offs | `phase-08-bakeoffs` | [#24](https://github.com/rajeshr264/scia-ai/pull/24) | merged | met except the B3 paid run (blocked) |
 | P09 chart review | `phase-09-chart-review` | [#25](https://github.com/rajeshr264/scia-ai/pull/25) | merged 2026-12-08 | met on the fake model; paid run blocked. With Postgres at `a088941`: 1320 passed, 4 skipped; CI passes |
-| M4 follow-ups F1 to F3 | `m4-followups` (from `phase-09-chart-review`) | [#26](https://github.com/rajeshr264/scia-ai/pull/26) | merged 2026-12-08 | met except F3 (no key). With Postgres 1340 passed, 4 skipped; CI passes after the known-fail fix |
+| M4 follow-ups F1 to F3 | `m4-followups` (from `phase-09-chart-review`) | [#26](https://github.com/rajeshr264/scia-ai/pull/26) | merged 2026-12-08 | met; F3 done after merge (paid runs PR). With Postgres 1340 passed, 4 skipped; CI passes after the known-fail fix |
 | P10 learn docs | `phase-10-learn-docs` (from `m4-followups`) | [#27](https://github.com/rajeshr264/scia-ai/pull/27) | merged 2026-12-08 | met except the Hadoop story and the tutor check (Developer). 0 broken links; CI passes |
 | P11 final checks | `phase-11-final-checks` (from `phase-10-learn-docs`) | [#28](https://github.com/rajeshr264/scia-ai/pull/28) | merged 2026-12-08 | met: the four tasks with evidence in the [P11 devlog](docs/devlog/2026-12-08-p11-final-checks.md) |
 
 All merged into `main` on 2026-12-08, in order; CI on `main` passes after #28.
 
 ## Done
+- [x] F3 paid runs (2026-12-08, run by the Developer with the real key, Claude Haiku 5.5): B3 ×3 ($0.2979): sensitivity 1.000 both options, specificity 0.967 (a) against 0.833 (b), no group measurably worse with the rule screen, parse failures (a) 2–11 and (b) 21–26 per run. Chart review 5 of 6 ($0.0054). All suites at agent version 5, k=1: 49 of 50 ($0.0187), the one failure the same chart-review task. B3 memo, ADR-020 dated note, chart-review spec, learn docs, README Status and the [devlog](docs/devlog/2026-12-08-m5-paid-runs.md) updated.
 - [x] CI fix: `run_evals.py --known-fail` passes record dates to `cites_record` (#26, merged forward into #27). CI on #26 and #27 passes.
 - [x] P11: tests with Postgres, clean-checkout k3s start with a 10-case fake nightly run, link check, secret and job-search scan, this table ([devlog](docs/devlog/2026-12-08-p11-final-checks.md)) (#28).
 - [x] #25 checked: full suite with Postgres at its remote head `a088941`, 1320 passed, 4 skipped. Worktree `../scia-p09` removed.
@@ -36,23 +37,20 @@ All merged into `main` on 2026-12-08, in order; CI on `main` passes after #28.
 - [x] The Developer's acceptances recorded: hospitalist column (PRD judgment call 4), simulation spec, and the 2026-12-07 notes in ADR-005, ADR-009 and ADR-019. They are marked accepted on 2026-12-08; no ADR's status changed (#24).
 
 ## Next
-- [ ] F3 paid runs, when a real key is in the cluster (see Blockers).
 - [ ] After the Developer writes the Hadoop story and runs the tutor check, record the results in #27.
 
 ## Blockers
 - 2026-12-08 P10: **the Hadoop story** in `docs/learn/01-why-scia-exists.md` is a marked slot. The repo has no account of the Developer's story, and the docs don't invent one. Needs the Developer to write it (or give the facts).
 - 2026-12-08 P10: **tutor check not run.** `docs/learn/tutor-check.md` is for the Developer to run by hand; the gate "the tutor refuses a question the docs don't cover" is not yet shown.
 - 2026-12-08 M5: a budget stop (exit 2 at 80%) came before P11. The Developer raised the limit to 95% and P11 was done.
-- 2026-12-08 M5 F3 paid runs (B3 k=3 up to $2.50; P09 up to $1.00; all suites at agent version 5, k=1, up to $0.50): **not run.** `scia/scia-secrets` `ANTHROPIC_API_KEY` is still a 14-character placeholder and the shell has no key. Needs the Developer to put the real key in the Secret (or the shell). Then, on `m4-followups` with the Postgres port-forward in a restart loop and `SCIA_DATABASE_URL` set: `run_b3.py --real` with 3 new run IDs; `run_evals.py --suite chart_review --k 1`; then each suite at k=1. Estimate each first.
-- 2026-12-08 P08 B3 paid run (approved up to $2.50): **not run.** The cluster's `ANTHROPIC_API_KEY` Secret is a 14-character placeholder, and the shell has no key. Estimate from the fake run at LiteLLM's bundled Haiku price: at most $0.3909 for all 200 cases and both options, so no sample is needed. Command, on `phase-08-bakeoffs` with a port-forward to Postgres and `SCIA_DATABASE_URL` set so the ledger counts it: `uv run prototypes/b3-rules-before-models/run_b3.py --run-id <new> --real`. Afterwards, add accuracy, sensitivity and specificity per tag to the B3 memo from that run's report.
-- 2026-12-08 P09 paid run (approved up to $1.00): **not run**, for the same reason. Estimate: about $0.03. Command, on `phase-09-chart-review`: `uv run python scripts/run_evals.py --suite chart_review --k 1`.
 
 ## Awaiting Developer decision
 - Chart-review spec amendment 1 (the `cites_record` grader), #26.
 - ADR-009 status line: the Developer marked it Decided (M5 prompt); the edit to the file is left to the Developer. ADR-020 stays Proposed until B3's paid run.
 - The Hadoop story for `docs/learn/01-why-scia-exists.md`, and a sourced figure for Assumption A4 in `06` if wanted (#27).
 - The tutor check, run by hand: `docs/learn/tutor-check.md` (#27).
-- A real model key in `scia/scia-secrets` so F3 can run (B3 k=3 ≤ $2.50; P09 ≤ $1.00; all suites at agent version 5, k=1, ≤ $0.50).
+- Chart review, rule 8: keep counting an uncited line that only counts rows ("only two visits are in the record") as a fact line, or exempt it. It fails `chart-review-physician-b` with the real model ([spec](docs/specs/chart-review.md)).
+- ADR-020: B3's paid runs are in; its status is the Developer's call.
 - Already decided on 2026-12-08 and recorded in #26: memos B1 (Temporal), B4 (own LiteLLM Activities), B3 provisionally (rules first); cost-tracking rules 7 to 11; the chart-review spec; no codec key rotation (a gap in `docs/learn/10`).
 
 ## Handoff (plan Part F)
