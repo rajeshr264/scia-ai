@@ -181,7 +181,15 @@ def estimate(fake_report: dict[str, Any], budget: float) -> dict[str, Any]:
     worst = tokens_in * pin + calls * m.max_tokens * pout
     floor = tokens_in * pin + (o["a"]["output_tokens"] + o["b"]["output_tokens"]) * pout
     fits = min(cases, int(cases * budget / worst)) if worst else cases
-    return {"model": m.litellm_name, "input_per_token": pin, "output_per_token": pout,
+    per_option = {
+        k: {"worst_case_usd": round(v["input_tokens"] * pin
+                                    + v["model_calls"] * m.max_tokens * pout, 6),
+            "worst_case_per_case_usd": round((v["input_tokens"] * pin + v["model_calls"]
+                                              * m.max_tokens * pout) / cases, 6),
+            "floor_usd": round(v["input_tokens"] * pin + v["output_tokens"] * pout, 6)}
+        for k, v in o.items()}
+    return {"per_option": per_option, "model": m.litellm_name, "input_per_token": pin,
+            "output_per_token": pout,
             "fake_run": fake_report["run"]["run_id"], "cases": cases, "calls": calls,
             "input_tokens": tokens_in, "max_tokens": m.max_tokens,
             "worst_case_usd": round(worst, 4), "floor_usd": round(floor, 4),
@@ -223,7 +231,10 @@ def render(report: dict[str, Any]) -> str:
                   f"${e['input_per_token'] * 1e6:.2f} / ${e['output_per_token'] * 1e6:.2f} "
                   f"per million (in / out); output at max_tokens {e['max_tokens']}."),
                   (f"Worst case ${e['worst_case_usd']}; floor ${e['floor_usd']}; budget "
-                  f"${e['budget_usd']}: {e['cases_that_fit']} cases fit.")]
+                  f"${e['budget_usd']}: {e['cases_that_fit']} cases fit."), "",
+                  "| Option | worst case | worst case per case | floor |", "|---|---|---|---|",
+                  *(f"| ({k}) | ${v['worst_case_usd']} | ${v['worst_case_per_case_usd']} | "
+                    f"${v['floor_usd']} |" for k, v in e["per_option"].items())]
     return "\n".join(lines) + "\n"
 
 

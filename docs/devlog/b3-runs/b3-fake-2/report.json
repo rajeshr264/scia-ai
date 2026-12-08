@@ -1406,13 +1406,25 @@
   "calls": 728,
   "cases": 200,
   "cases_that_fit": 200,
-  "fake_run": "b3-fake-1",
+  "fake_run": "b3-fake-2",
   "floor_usd": 0.024,
   "input_per_token": 1e-07,
   "input_tokens": 181895,
   "max_tokens": 1024,
   "model": "anthropic/claude-haiku-5-5",
   "output_per_token": 5e-07,
+  "per_option": {
+   "a": {
+    "floor_usd": 0.009896,
+    "worst_case_per_case_usd": 0.000876,
+    "worst_case_usd": 0.175235
+   },
+   "b": {
+    "floor_usd": 0.014064,
+    "worst_case_per_case_usd": 0.001078,
+    "worst_case_usd": 0.21569
+   }
+  },
   "worst_case_usd": 0.3909
  },
  "options": {
@@ -1456,13 +1468,13 @@
  },
  "run": {
   "cases": 200,
-  "command": "uv run prototypes/b3-rules-before-models/run_b3.py --run-id b3-fake-1",
+  "command": "uv run prototypes/b3-rules-before-models/run_b3.py --run-id b3-fake-2",
   "mode": "fake",
   "model": "anthropic/claude-haiku-5-5",
   "real_spend_usd": 0.0,
-  "run_id": "b3-fake-1",
-  "seconds": 15,
+  "run_id": "b3-fake-2",
+  "seconds": 5,
   "seed": 7,
-  "started_at": "2026-12-08T16:14:50Z"
+  "started_at": "2026-12-08T16:24:35Z"
  }
 }
