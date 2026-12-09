@@ -24,7 +24,7 @@ SCIA's answer has three parts:
 
 *The web app's front page, shown before login: what SCIA is, how one question flows, and who may see what. Further down: the care teams, the five synthetic patients, what is never allowed, and the use cases to try.*
 
-**See it run:** [the use cases and the eval report, as they ran](docs/use-cases-gallery.md): a screenshot of each use case played with the real model, then the eval report that counts the same checks over many runs.
+**See it run:** [the use cases, the eval report and the triage workflow, as they ran](docs/use-cases-gallery.md): a screenshot of each use case played with the real model, the eval report that counts the same checks over many runs, and [the overnight triage workflow in Temporal's Web UI](docs/use-cases-gallery.md#the-triage-workflow-in-temporal).
 
 **New here?** Start with [docs/learn/00-start-here.md](docs/learn/00-start-here.md): ten short pages on why SCIA exists, what it does, its architecture, what it costs and where its limits are, written for a reader who won't read the code.
 
