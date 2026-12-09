@@ -1,0 +1,58 @@
+# A chat-load run inside the cluster (docs/specs/chat-load-and-metrics.md, Part B).
+# A template: scripts/sciactl.py load fills in __NAME__ and __ARGS__ and applies it.
+# It talks to the web app through its Service, as a person's browser would, and writes
+# one row per question to the chat_load table in Postgres. No patient text.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: __NAME__
+  namespace: scia
+  labels:
+    app.kubernetes.io/name: scia-chat-load
+spec:
+  backoffLimit: 0                 # a load run is never repeated by itself
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: scia-chat-load
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: chat-load
+          image: scia:dev
+          imagePullPolicy: Never
+          command: ["/app/.venv/bin/python", "-m", "scia.sim.chatload"]
+          args: __ARGS__
+          env:
+            - name: SCIA_DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: scia-database
+                  key: SCIA_DATABASE_URL
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 256Mi
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 16Mi

@@ -20,6 +20,7 @@ import secrets
 import subprocess
 import sys
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -45,6 +46,7 @@ class CommandFailed(RuntimeError):
 class Shell(Protocol):
     def run(self, *args: str, stdin: str | None = None, check: bool = True) -> str: ...
     def start(self, *args: str) -> int: ...
+    def stream(self, *args: str) -> int: ...
 
 
 class RealShell:
@@ -59,6 +61,10 @@ class RealShell:
         proc = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                                 start_new_session=True)
         return proc.pid
+
+    def stream(self, *args: str) -> int:
+        """Run and pass its output through as it comes (a load run's progress)."""
+        return subprocess.run(args, check=False).returncode
 
 
 @dataclass(frozen=True)
@@ -224,15 +230,82 @@ def down(target: Target, shell: Shell) -> int:
     return 0
 
 
+def job_name(run_id: str) -> str:
+    slug = "".join(c if c.isalnum() else "-" for c in run_id.lower()).strip("-")
+    return f"scia-chat-load-{slug}"[:63]
+
+
+def load(target: Target, args: argparse.Namespace, shell: Shell, root: Path = ROOT) -> int:
+    """Start a chat-load Job and follow it (Part B). Refuses what the rules forbid."""
+    if not target.ready:
+        print(f"target {target.name} is not set up. {target.missing}")
+        return 2
+    if args.users > target.max_users:
+        print(f"{args.users} users is more than target {target.name} allows "
+              f"({target.max_users}, config/targets.yaml).")
+        return 2
+    if args.model == "real" and not args.budget:
+        print("a real-model run needs --budget in dollars (spec rule B3).")
+        return 2
+    kube = Kube(target, shell)
+    running = kube.model()
+    if running != args.model:
+        print(f"the web pods run the {running} model. First: uv run scripts/sciactl.py up "
+              f"--target {target.name} --model {args.model}")
+        return 2
+    state = kube.kill_switch()
+    if state != "run":
+        print(f"SCIA is paused (kill switch: {state}), so no question would be answered. "
+              "Set it to run first (k8s/README.md, The kill switch).")
+        return 2
+    name = job_name(args.run_id)
+    if kube("get", "job", name, "-n", "scia", "-o", "name", check=False).strip():
+        print(f"run ID {args.run_id} was used already (Job {name}). Pick another.")
+        return 2
+    run_args = ["--run-id", args.run_id, "--users", str(args.users), "--minutes",
+                f"{args.minutes:g}", "--model", args.model, "--seed", str(args.seed),
+                "--target", target.name]
+    if args.budget:
+        run_args += ["--budget", f"{args.budget:g}"]
+    template = (root / "k8s" / "job-chat-load.yaml").read_text(encoding="utf-8")
+    job = template.replace("__NAME__", name).replace("__ARGS__", json.dumps(run_args))
+    delay = yaml.safe_load((root / "config" / "chat_load.yaml").read_text(
+        encoding="utf-8")).get("fake_model_delay_s", 0)
+    if args.model == "fake" and delay:
+        kube("-n", "scia", "set", "env", "deployment/scia-web",
+             f"SCIA_FAKE_MODEL_DELAY_S={delay:g}")
+        kube("rollout", "status", "deployment/scia-web", "-n", "scia", "--timeout=300s")
+    try:
+        kube("apply", "-f", "-", stdin=job)
+        print(f"started {name}: {args.users} users for {args.minutes:g} minutes, "
+              f"{args.model} model. Watch it in the web app: Metrics, run {args.run_id}.")
+        kube("wait", "--for=condition=ready", "pod", "-l", f"job-name={name}", "-n", "scia",
+             "--timeout=180s", check=False)
+        shell.stream("kubectl", "--context", target.context, "-n", "scia", "logs", "-f",
+                     f"job/{name}")
+    finally:
+        if args.model == "fake" and delay:
+            kube("-n", "scia", "set", "env", "deployment/scia-web",
+                 "SCIA_FAKE_MODEL_DELAY_S-")
+    return 0
+
+
 def main(argv: list[str] | None = None, shell: Shell | None = None) -> int:
     targets = load_targets()
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = p.add_subparsers(dest="command", required=True)
-    for name in ("up", "status", "down"):
+    for name in ("up", "status", "down", "load"):
         cmd = sub.add_parser(name)
         cmd.add_argument("--target", choices=sorted(targets), default="mac")
-        if name == "up":
+        if name in ("up", "load"):
             cmd.add_argument("--model", choices=sorted(MODELS), default="fake")
+        if name == "load":
+            cmd.add_argument("--run-id",
+                             default=f"L{datetime.now(UTC).strftime('%m%d%H%M')}")
+            cmd.add_argument("--users", type=int, default=10)
+            cmd.add_argument("--minutes", type=float, default=30)
+            cmd.add_argument("--budget", type=float)
+            cmd.add_argument("--seed", type=int, default=7)
     args = p.parse_args(argv)
     shell = shell or RealShell()
     target = targets[args.target]
@@ -241,6 +314,8 @@ def main(argv: list[str] | None = None, shell: Shell | None = None) -> int:
             return up(target, args.model, shell)
         if args.command == "status":
             return status(target, shell)
+        if args.command == "load":
+            return load(target, args, shell)
         return down(target, shell)
     except CommandFailed as error:
         print(f"failed: {error}", file=sys.stderr)

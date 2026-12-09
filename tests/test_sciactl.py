@@ -5,6 +5,7 @@ docs/specs/chat-load-and-metrics.md, Part A. kubectl, docker and colima are repl
 recorder; nothing here touches a real cluster."""
 
 import importlib.util
+import json
 from pathlib import Path
 from types import ModuleType
 
@@ -29,8 +30,12 @@ class Recorder:
     """Stands in for the shell. `missing` names Secrets that don't exist yet; `colima_up`
     says whether Colima is running. Every call is kept, with its stdin."""
 
-    def __init__(self, missing: set[str] = frozenset(), colima_up: bool = True) -> None:
+    def __init__(self, missing: set[str] = frozenset(), colima_up: bool = True,
+                 kill: str = "stop", model: str = "on") -> None:
         self.calls: list[tuple[tuple[str, ...], str | None]] = []
+        self.kill = kill
+        self.model = model
+        self.streamed: list[tuple[str, ...]] = []
         self.missing = set(missing)
         self.colima_up = colima_up
         self.background: list[tuple[str, ...]] = []
@@ -50,14 +55,18 @@ class Recorder:
                 raise cli.CommandFailed(f"secrets \"{name}\" not found")
             return "c2VjcmV0LXZhbHVl"  # base64 of a value the test never expects to see
         if "env" in args and "--list" in args:
-            return "SCIA_FAKE_MODEL=on\n"
+            return f"SCIA_FAKE_MODEL={self.model}\n"
         if args[-2:] == ("scripts/kill_switch.py", "show"):
-            return '{"state": "stop"}\n'
+            return json.dumps({"state": self.kill}) + "\n"
         return ""
 
     def start(self, *args: str) -> int:
         self.background.append(args)
         return 4242
+
+    def stream(self, *args: str) -> int:
+        self.streamed.append(args)
+        return 0
 
     def commands(self) -> list[str]:
         return [" ".join(a) for a, _ in self.calls]
@@ -190,3 +199,54 @@ def test_no_script_hides_the_scia_package():
     # A scripts/scia.py would be imported as `scia` by every script run from scripts/
     # (found on k3s, 2026-12-08: kill_switch.py stopped working in the pod).
     assert not (ROOT / "scripts" / "scia.py").exists()
+
+
+# --- load (Part B) -----------------------------------------------------------------------
+
+
+def load(targets, shell, *extra: str) -> int:
+    return cli.main(["load", "--target", "mac", "--run-id", "L1", *extra], shell=shell)
+
+
+def test_load_refuses_more_users_than_the_target_allows(targets, capsys):
+    shell = Recorder(kill="run")
+    assert load(targets, shell, "--users", "21") == 2
+    assert "20" in capsys.readouterr().out
+
+
+def test_load_refuses_when_the_web_pods_run_another_model(targets, capsys):
+    shell = Recorder(kill="run", model="on")
+    assert load(targets, shell, "--model", "real", "--budget", "1") == 2
+    assert "sciactl.py up --target mac --model real" in capsys.readouterr().out
+
+
+def test_a_real_load_needs_a_budget(targets, capsys):
+    shell = Recorder(kill="run", model="off")
+    assert load(targets, shell, "--model", "real") == 2
+    assert "budget" in capsys.readouterr().out
+
+
+def test_load_refuses_while_scia_is_paused(targets, capsys):
+    shell = Recorder(kill="stop")
+    assert load(targets, shell) == 2
+    assert "kill switch" in capsys.readouterr().out
+
+
+def test_load_applies_the_job_and_follows_it(targets):
+    shell = Recorder(kill="run")
+    assert load(targets, shell, "--users", "5", "--minutes", "3", "--seed", "9") == 0
+    applied = [stdin for args, stdin in shell.calls if args[-3:] == ("apply", "-f", "-")]
+    job = applied[-1]
+    assert "name: scia-chat-load-l1" in job
+    assert '"--run-id", "L1"' in job and '"--users", "5"' in job and '"--seed", "9"' in job
+    assert "__" not in job
+    assert shell.streamed and shell.streamed[0][-3:] == ("logs", "-f", "job/scia-chat-load-l1")
+
+
+def test_a_fake_load_sets_the_fake_delay_and_puts_it_back(targets):
+    shell = Recorder(kill="run")
+    load(targets, shell)
+    joined = shell.commands()
+    on = [i for i, c in enumerate(joined) if "SCIA_FAKE_MODEL_DELAY_S=1.5" in c]
+    off = [i for i, c in enumerate(joined) if c.endswith("SCIA_FAKE_MODEL_DELAY_S-")]
+    assert on and off and on[0] < off[-1]
