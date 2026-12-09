@@ -4,6 +4,8 @@ The runbook for the files in this folder. Spec: [containers E3](../docs/specs/co
 
 Today this targets k3s inside Colima on the laptop: one node, arm64. It uses synthetic data only.
 
+**One command for all of it:** `uv run scripts/sciactl.py up --target mac [--model fake|real]` runs the steps below in order, and each step is safe to repeat. `status` and `down` show and scale it. You still make Secret `scia-secrets` yourself (section 2). Targets are in `config/targets.yaml`; `proxmox` is not set up yet ([spec](../docs/specs/chat-load-and-metrics.md), Part D).
+
 ## Never in git
 
 Four objects are made by the commands below and are never kept in this folder:

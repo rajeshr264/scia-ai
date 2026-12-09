@@ -29,17 +29,17 @@ From "Adoption and Use of LLMs at an Academic Medical Center" (Shah et al., arXi
 
 SCIA adds its own: guard decisions per minute (allowed, denied by reason), and the model each question used (so a local model's run reads the same way later).
 
-## Part A. One command: `scripts/scia.py`
+## Part A. One command: `scripts/sciactl.py`
 
 | Command | What it does |
 |---|---|
-| `uv run scripts/scia.py up --target mac` | Starts Colima with k3s (4 CPUs, 8 GiB) if it is not running; builds `scia:dev`; applies the namespaces, Secrets check, ConfigMap, Postgres, Temporal, collector, Jaeger, the web app and the workers, by the runbook; waits until ready; forwards the web app to `127.0.0.1:18000`; prints the URL |
-| `uv run scripts/scia.py up --target proxmox` | The same against the Proxmox cluster (Part D). Until it is set up, it stops with a message naming what is missing |
+| `uv run scripts/sciactl.py up --target mac` | Starts Colima with k3s (4 CPUs, 8 GiB) if it is not running; builds `scia:dev`; applies the namespaces, Secrets check, ConfigMap, Postgres, Temporal, collector, Jaeger, the web app and the workers, by the runbook; waits until ready; forwards the web app to `127.0.0.1:18000`; prints the URL |
+| `uv run scripts/sciactl.py up --target proxmox` | The same against the Proxmox cluster (Part D). Until it is set up, it stops with a message naming what is missing |
 | `--model fake\|real` | Sets `SCIA_FAKE_MODEL` on the web pods. Default `fake`, as git has it today. `local` comes with B2 |
-| `uv run scripts/scia.py status --target ...` | Pods, the kill switch, the model setting, today's spend |
-| `uv run scripts/scia.py down --target ...` | Stops the port-forward and scales SCIA to zero. Leaves data and Postgres in place |
+| `uv run scripts/sciactl.py status --target ...` | Pods, the kill switch, the model setting, today's spend |
+| `uv run scripts/sciactl.py down --target ...` | Stops the port-forward and scales SCIA to zero. Leaves data and Postgres in place |
 
-Files: `scripts/scia.py`; `config/targets.yaml` (per target: kubeconfig context, image route, node count, the load limits in rule B5); `tests/test_scia_cli.py`, with `kubectl` and `docker` replaced by a recorder. No secret is ever printed or written to a file. Secrets must already exist in the cluster, and the command says which are missing.
+Files: `scripts/sciactl.py`; `config/targets.yaml` (per target: kubeconfig context, image route, node count, the load limits in rule B5); `tests/test_sciactl.py`, with `kubectl` and `docker` replaced by a recorder. No secret is ever printed or written to a file. Secrets must already exist in the cluster, and the command says which are missing.
 
 ## Part B. The chat-load simulation
 
@@ -50,7 +50,7 @@ A load run starts many simulated staff, each holding chat sessions with SCIA ove
 | `scia/sim/chatload.py` | `plan_sessions(config: LoadConfig, seed: int) -> list[PlannedSession]`: who, which patient, which questions, when (Poisson arrivals). `run_load(config, post, clock) -> LoadSummary`: plays the plan with up to `users` sessions at once and records one row per question |
 | `config/chat_load.yaml` | The task mix (rule B2), the share of multi-turn sessions, think time between questions, and the default run sizes |
 | `k8s/job-chat-load.yaml` | The run as a Kubernetes Job inside the cluster, so load scales with the target and the Mac's port-forward is not in the path |
-| `scripts/scia.py load` | `--users 10 --minutes 30 --model fake\|real --budget 1.00 --seed 7 --run-id ...`: starts the Job, follows it, prints the summary |
+| `scripts/sciactl.py load` | `--users 10 --minutes 30 --model fake\|real --budget 1.00 --seed 7 --run-id ...`: starts the Job, follows it, prints the summary |
 | Postgres table `chat_load` | Per question: run ID, session ID, turn number, simulated user and role, patient ID, task label, start time, client-side seconds, HTTP status, `request_id`. No question or answer text |
 | `tests/test_chatload.py` | The plan is the same for the same seed; the mix and multi-turn share match the config within tolerance; concurrency never passes `users`; the run stops at `--budget`; no text in the table |
 
@@ -94,7 +94,7 @@ Same manifests, a different kubeconfig context and an image route that doesn't d
 
 ## Check
 
-On the Mac: `uv run scripts/scia.py up --target mac` brings SCIA up from a stopped Colima and prints the URL. `uv run scripts/scia.py load --users 10 --minutes 10 --model fake --seed 7` runs to the end. The Metrics view shows that run live, and its totals (questions, sessions, tokens, cost, p50 and p95) match a direct SQL query over `chat_load` and `calls` for the run. The same seed gives the same plan. `uv run pytest tests/test_scia_cli.py tests/test_chatload.py tests/test_metrics_api.py` passes.
+On the Mac: `uv run scripts/sciactl.py up --target mac` brings SCIA up from a stopped Colima and prints the URL. `uv run scripts/sciactl.py load --users 10 --minutes 10 --model fake --seed 7` runs to the end. The Metrics view shows that run live, and its totals (questions, sessions, tokens, cost, p50 and p95) match a direct SQL query over `chat_load` and `calls` for the run. The same seed gives the same plan. `uv run pytest tests/test_sciactl.py tests/test_chatload.py tests/test_metrics_api.py` passes.
 
 ## Open questions for the Developer
 
