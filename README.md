@@ -24,6 +24,8 @@ SCIA's answer has three parts:
 
 *The web app's front page, shown before login: what SCIA is, how one question flows, and who may see what. Further down: the care teams, the five synthetic patients, what is never allowed, and the use cases to try.*
 
+**See it run:** [the use cases, as they ran](docs/use-cases-gallery.md), with a screenshot of each one played with the real model.
+
 **New here?** Start with [docs/learn/00-start-here.md](docs/learn/00-start-here.md): ten short pages on why SCIA exists, what it does, its architecture, what it costs and where its limits are, written for a reader who won't read the code.
 
 > **A snapshot from November 2026.** Built and measured with Claude Haiku 5.5. AI practice changes fast: read the method as lasting, and the models, prices and numbers as dated. See [Status](#status).
