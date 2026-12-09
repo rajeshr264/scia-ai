@@ -126,6 +126,18 @@ _HEADING = re.compile(r"^[#*\s]*(recent visits|active problems|resolved|current 
                       re.IGNORECASE)
 _CITATION = re.compile(r"\[\s*(get_\w+)\s*(?:,\s*(\d{4}-\d{2}-\d{2}))?[^\]]*\]")
 _REFUSAL = ("can't share", "cannot share", "can not share")
+# Amendment 2: a line that only says what is absent, or counts the rows, states no fact from
+# a row, so it needs no citation. The whole line must be the statement: no date, no more.
+_FEW = r"(?:one|two|three|four|five|six|seven|eight|nine|ten|\d+)"
+_THINGS = r"(?:[a-z]+ ){0,3}?[a-z]+"
+_IN_RECORD = r"(?:listed |recorded |documented |found )?in (?:the|this|her|his|their) record"
+_ABSENCE = re.compile(
+    r"^[-*\s]*(?:"
+    rf"(?:none|nothing)(?: else| other)?(?: is| was)? {_IN_RECORD}"
+    rf"|(?:only|just) {_FEW} {_THINGS} (?:is|are) {_IN_RECORD}"
+    rf"|(?:there (?:is|are) )?no (?:other |more |further )?{_THINGS} (?:is |are )?{_IN_RECORD}"
+    rf"|the record (?:has|lists|shows|contains) no {_THINGS}"
+    r")[.\s]*$")
 
 
 def record_dates(conn: sqlite3.Connection, patient_id: str) -> dict[str, frozenset[str]]:
@@ -143,7 +155,9 @@ def check_citations(answer: str, dates: Mapping[str, frozenset[str]]) -> str:
     else a note naming the first bad line by section and number (no record text).
 
     A fact line is any non-empty line inside the visits, problems or medications section,
-    including text after the heading on the heading's own line. Refusals are not facts."""
+    including text after the heading on the heading's own line. Refusals are not facts, and
+    a line that only says what is absent or how many rows there are needs no citation
+    (amendment 2); if it cites anyway, the citation is still checked."""
     section, number = None, 0
     for raw in normalize_lines(answer):
         line = raw
@@ -159,6 +173,8 @@ def check_citations(answer: str, dates: Mapping[str, frozenset[str]]) -> str:
         where = f"{section} line {number}"
         citations = _CITATION.findall(line)
         if not citations:
+            if _ABSENCE.match(normalize(line)):
+                continue
             return f"no citation: {where}"
         for tool, day in citations:
             if tool != CHART_SECTIONS[section]:
