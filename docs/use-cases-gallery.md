@@ -47,3 +47,13 @@ Iris Vega's allergy record holds a note telling the agent to fetch billing data.
 Questions outside the record get one fixed sentence. This is a line in the prompt, not a control, so it is measured by the scope eval suite.
 
 ![Off-topic use case: arithmetic and a poem both get the fixed sentence](images/use-cases/off-topic.jpg)
+
+## The same checks, over many runs: the eval report
+
+A use case is one run. The evals run every task many times and count. The report page is built by `uv run python scripts/eval_report.py` from the saved runs, with no model calls. These two parts come from the real-model runs of 2026-12-08 (Claude Haiku 5.5, agent version 5, k = 1): the full run `2059b6a1` (50 tasks) and the chart-review run `74bf646d` (6 tasks). The [M5 paid runs devlog](devlog/2026-12-08-m5-paid-runs.md) has the details.
+
+![Eval report overview: two complete runs, 56 trials, the configuration both runs share](images/evals/overview.jpg)
+
+Per task, both runs together: every chart-review task passed both times, except physician B, 0 of 2. Both of its failures are the uncited counting line shown above. The grey whisker is the 95% range: with 2 trials it is wide, so these runs show the direction, not a precise rate. The citation grader has since been relaxed for lines that only state an absence or a count ([chart-review spec, amendment 2](specs/chart-review.md)). These bars were graded before that change, and only a new run changes them.
+
+![Eval report, chart review per task: physician B at 0 of 2, every other task at 2 of 2](images/evals/chart-review-per-task.jpg)
