@@ -49,7 +49,7 @@ from scia.store.db import StoreUnavailable, is_postgres, probe
 from scia.tools.tools import TOOLS
 from scia.transcript.store import init_transcript_db
 from scia.triage.model import HOSPITALIST_ROLE, TRIAGE_STAFF
-from scia.web import inbox, metrics, use_cases
+from scia.web import about, inbox, metrics, use_cases
 
 MAX_QUESTION_CHARS = 1000
 MODEL_ERROR = "The assistant could not reach the model. Please try again."
@@ -82,6 +82,7 @@ class WebSettings:
     skills_dir: Path  # skills/
     run_state: Path | str  # config/run_state (guard amendment 1), or the Postgres URL
     use_cases_path: Path | None = None  # config/use_cases.yaml (use-cases spec); None: none
+    about_path: Path | None = None  # config/about.yaml (front-page spec); None: no page
 
 
 class LoginRequest(BaseModel):
@@ -116,6 +117,7 @@ def default_settings(root: Path) -> WebSettings:
         skills_dir=root / "skills",
         run_state=config / "run_state",
         use_cases_path=config / "use_cases.yaml",
+        about_path=config / "about.yaml",
     )
 
 
@@ -157,6 +159,7 @@ def settings_from_env(root: Path, environ: Mapping[str, str]) -> WebSettings:
             rules_path=config_dir / "rules.yaml",
             models_path=config_dir / "models.yaml",
             use_cases_path=config_dir / "use_cases.yaml",
+            about_path=config_dir / "about.yaml",
         )
     run_state = path_from(RUN_STATE_VAR)
     if run_state is not None:
@@ -271,6 +274,13 @@ def create_app(
         use_cases.load_use_cases(settings.use_cases_path, settings.patient_db)
         if settings.use_cases_path is not None else [])
     app.include_router(use_cases.router)
+    # Front-page spec: the About page, checked once at start-up against the rules, the
+    # patients and the use cases; a mismatch stops the server.
+    app.state.about = (
+        about.about(app.state.config.guard.rules, settings.patient_db, settings.about_path,
+                    app.state.use_cases)
+        if settings.about_path is not None and settings.about_path.exists() else None)
+    app.include_router(about.router)
     # Chat-load spec, Part C: the metrics read chat_load, calls and audit together, so
     # they need the one Postgres database; with SQLite files there are no runs.
     app.state.metrics_target = (settings.audit_db if is_postgres(settings.audit_db)

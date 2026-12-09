@@ -126,7 +126,7 @@ def test_up_builds_the_image_and_applies_the_runbook(targets):
                   "apply -f k8s/namespace.yaml", "apply -f k8s/infra/",
                   "apply -f k8s/volumes.yaml", "apply -f k8s/deployment.yaml",
                   "apply -f k8s/service.yaml", "apply -f k8s/workers.yaml",
-                  "--from-file=config/use_cases.yaml", "rollout status deployment/scia-web"):
+                  "--from-file=config/about.yaml", "rollout status deployment/scia-web"):
         assert piece in joined, piece
 
 
