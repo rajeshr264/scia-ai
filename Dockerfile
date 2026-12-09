@@ -28,7 +28,7 @@ COPY README.md ./
 COPY scia ./scia
 COPY scripts ./scripts
 COPY skills ./skills
-COPY config/rules.yaml config/models.yaml ./config/
+COPY config/rules.yaml config/models.yaml config/use_cases.yaml ./config/
 COPY data/case_patients ./data/case_patients
 COPY data/staff ./data/staff
 # P04: the 200 synthetic triage cases (labels by construction). Read-only at run time.

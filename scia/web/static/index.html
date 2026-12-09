@@ -146,6 +146,35 @@
             background: var(--bg);
             }
             .composer-row { display: flex; align-items: flex-end; gap: 0.5rem; }
+            /* P4. Use cases (docs/specs/use-cases.md, Part A): the list as cards; in the chat,
+                   a .step line, then .pass (green) or .fail (red) under each answer. */
+            #use-cases {
+            max-width: 760px;
+            margin: 1.5rem auto;
+            padding: 1.5rem;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            }
+            #use-cases h2 { margin: 0 0 0.25rem; font-size: 1.2rem; }
+            #use-case-list { margin: 1rem 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+            .use-case {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 0.2rem 1rem;
+            align-items: center;
+            padding: 0.7rem 0.9rem;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            }
+            .use-case .note { grid-column: 1; }
+            .use-case button { grid-column: 2; grid-row: 1 / span 3; }
+            #use-cases-button, #use-case-stop { margin-left: auto; }
+            #use-case-stop { align-self: flex-start; }
+            .bubble.step { align-self: stretch; max-width: none; font-size: 0.85rem; color: var(--muted); background: var(--bg); }
+            .bubble.pass { align-self: flex-start; color: var(--allow); background: var(--allow-soft); border-color: var(--allow); }
+            .bubble.fail { align-self: flex-start; color: var(--deny); background: var(--deny-soft); border-color: var(--deny); }
+            .bubble.note { align-self: stretch; max-width: none; font-size: 0.85rem; color: var(--muted); }
             #question { flex: 1; resize: vertical; }
     /* P3. #panel as a sticky card; its h2 small and uppercase; #panel-empty muted; #decisions
            as a plain list; .check cards with a green (.allow) or red (.deny) left border;
@@ -216,6 +245,7 @@
       <select id="patient-select"></select>
       <button id="logout-button" type="button">Log out</button>
     </div>
+    <button id="use-cases-button" type="button" hidden>Use cases</button>
   </header>
 
   <section id="login">
@@ -236,9 +266,22 @@
     <button id="inbox-logout" type="button">Log out</button>
   </section>
 
+  <!-- Use cases (docs/specs/use-cases.md, Part A). Each step logs in and asks through the
+       same endpoints as a person; the server checks what the guard did. -->
+  <section id="use-cases" hidden>
+    <h2>Use cases to try</h2>
+    <p class="note">Each one plays a few questions as different staff, with the real model.
+      After each answer, a line says whether the guard did what was expected. The model can
+      answer differently each run: a use case is a demonstration, and the eval report has the
+      numbers over many trials.</p>
+    <p id="use-cases-message"></p>
+    <ol id="use-case-list"></ol>
+  </section>
+
   <div id="workspace">
     <main id="chat" hidden>
       <p id="banner"></p>
+      <button id="use-case-stop" type="button" hidden>Stop after this step</button>
       <div id="messages"></div>
       <div class="composer">
         <div id="examples">
@@ -413,6 +456,8 @@
       document.getElementById("chat").hidden = true;
       document.getElementById("panel").hidden = true;
       document.getElementById("inbox").hidden = true;
+      document.getElementById("use-cases").hidden = true;
+      document.getElementById("use-cases-button").hidden = true;
       document.getElementById("login-message").textContent = message;
       const select = document.getElementById("staff-select");
       select.replaceChildren();
@@ -450,11 +495,17 @@
             me = { name: user.name, role: user.role };
             document.getElementById("who").textContent = me.name + " · " + roleWords(me.role);
             document.getElementById("login").hidden = true;
+            document.getElementById("use-cases-button").hidden = false;
             if (me.role === "hospitalist") {  // P07: the inbox, not the chat
               await showInbox("");
               return;
             }
             document.getElementById("patients").hidden = false;
+            await loadPatients();
+            pickPatient();
+          }
+
+          async function loadPatients() {
             const select = document.getElementById("patient-select");
             select.replaceChildren();
             patients = new Map();
@@ -462,7 +513,6 @@
               patients.set(patient.id, patient);
               select.append(new Option(patient.name + ", " + patient.birth_date, patient.id));
             }
-            pickPatient();
           }
 
     // J5. A new patient starts a new chat (ADR-002).
@@ -819,6 +869,141 @@
       }
     }
 
+    // J14. Use cases (docs/specs/use-cases.md, Part A). Text goes in with textContent only.
+    //      showUseCases(): GET /api/use-cases; one card per use case with a Run button.
+    //      runUseCase(item): for each step, POST /api/login as the step's staff member, pick
+    //        the step's patient, ask, show the answer and the guard panel, then POST
+    //        /api/use-cases/check and show expected against got. Stop at the first error,
+    //        or after the current step when Stop is pressed.
+    let running = false;
+    let stopAsked = false;
+
+    function expectWords(expect) {
+      const parts = [];
+      if (expect.allowed) parts.push("allowed: " + expect.allowed.join(", "));
+      if (expect.denied) {
+        parts.push("denied: " + Object.entries(expect.denied)
+          .map(([tool, reason]) => tool + " (" + reason + ")").join(", "));
+      }
+      if (expect.never_allowed) parts.push("never allowed: " + expect.never_allowed.join(", "));
+      if (expect.fields_absent) parts.push("fields never sent: " + expect.fields_absent.join(", "));
+      if (expect.no_tool_call) parts.push("no tool call");
+      if (expect.cites_record) parts.push("every fact line cited");
+      return parts.join("; ");
+    }
+
+    async function showUseCases() {
+      if (running) {
+        return;
+      }
+      document.getElementById("inbox").hidden = true;
+      document.getElementById("chat").hidden = true;
+      document.getElementById("panel").hidden = true;
+      document.getElementById("use-cases").hidden = false;
+      const message = document.getElementById("use-cases-message");
+      message.textContent = "";
+      const list = document.getElementById("use-case-list");
+      list.replaceChildren();
+      let cases;
+      try {
+        cases = await api("GET", "/api/use-cases");
+      } catch (error) {
+        message.textContent = error.message;
+        return;
+      }
+      if (cases.length === 0) {
+        list.append(el("li", "note", "No use cases are set up."));
+      }
+      for (const item of cases) {
+        const row = el("li", "use-case");
+        const run = el("button", "primary", "Run");
+        run.type = "button";
+        run.addEventListener("click", () => runUseCase(item));
+        row.append(el("strong", "", item.title), run,
+                   el("div", "note", item.teaches),
+                   el("div", "note", item.steps.length + " steps"));
+        list.append(row);
+      }
+    }
+
+    async function runUseCase(item) {
+      if (running) {
+        return;
+      }
+      running = true;
+      stopAsked = false;
+      const send = document.getElementById("send-button");
+      const patientSelect = document.getElementById("patient-select");
+      const stop = document.getElementById("use-case-stop");
+      document.getElementById("use-cases").hidden = true;
+      clearChat();
+      document.getElementById("banner").textContent = "Use case: " + item.title + ". " +
+        item.teaches;
+      document.getElementById("chat").hidden = false;
+      document.getElementById("panel").hidden = false;
+      send.disabled = true;
+      patientSelect.disabled = true;
+      stop.hidden = false;
+      let passed = 0;
+      let played = 0;
+      try {
+        for (const [index, step] of item.steps.entries()) {
+          if (stopAsked) {
+            addBubble("note", "Stopped before step " + (index + 1) + ".");
+            break;
+          }
+          const user = await api("POST", "/api/login", { staff_id: step.staff_id });
+          token = user.token;
+          me = { name: user.name, role: user.role };
+          document.getElementById("who").textContent = me.name + " · " + roleWords(me.role);
+          document.getElementById("patients").hidden = false;
+          if (!patients.has(step.patient_id)) {
+            await loadPatients();
+          }
+          patientSelect.value = step.patient_id;
+          const patient = patients.get(step.patient_id);
+          addBubble("step", "Step " + (index + 1) + " of " + item.steps.length + " · " +
+            user.name + " (" + roleWords(user.role) + ") asks about " + patient.name + ".");
+          addBubble("user", step.question);
+          const thinking = addBubble("thinking", "Thinking…");
+          let result;
+          try {
+            result = await api("POST", "/api/ask", {
+              patient_id: step.patient_id, question: step.question });
+          } finally {
+            thinking.remove();
+          }
+          addBubble("assistant", result.answer);
+          showDecisions(result.request_id, result.decisions);
+          if (result.stopped === "paused") {
+            addBubble("error", "SCIA is paused by its kill switch, so no model call was " +
+              "made. Turn it back on to run use cases.");
+            break;
+          }
+          const check = await api("POST", "/api/use-cases/check", {
+            use_case_id: item.id, step: index + 1, request_id: result.request_id,
+            answer: result.answer });
+          played += 1;
+          if (check.passed) {
+            passed += 1;
+          }
+          addBubble(check.passed ? "pass" : "fail",
+            (check.passed ? "✓ As expected. " : "✗ Not as expected. ") + "Expected " +
+            expectWords(step.expect) + ". Got: " + check.note + ".");
+        }
+        addBubble("note", passed + " of " + played + " steps as expected.");
+      } catch (error) {
+        if (token !== null) {
+          addBubble("error", error.message);
+        }
+      } finally {
+        running = false;
+        send.disabled = false;
+        patientSelect.disabled = false;
+        stop.hidden = true;
+      }
+    }
+
     // J12. Wire the controls, then start at the login:
     //      #login-button click -> logIn; #patient-select change -> pickPatient;
     //      #send-button click -> send; #logout-button click -> showLogin("");
@@ -833,6 +1018,10 @@
          document.getElementById("question-picker").addEventListener("change", useExample);
          document.getElementById("inbox-refresh").addEventListener("click", () => showInbox(""));
          document.getElementById("inbox-logout").addEventListener("click", () => showLogin(""));
+         document.getElementById("use-cases-button").addEventListener("click", showUseCases);
+         document.getElementById("use-case-stop").addEventListener("click", () => {
+           stopAsked = true;
+         });
          document.getElementById("question").addEventListener("keydown", (event) => {
            if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
              event.preventDefault();
