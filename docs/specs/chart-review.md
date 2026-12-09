@@ -41,6 +41,16 @@ Claude Haiku 5.5, agent version 5, k=1, eval run `74bf646d`: **5 of 6**, $0.0054
 - Failed: physician B, in both runs, on `cites_record` only. Every visit, problem and medication was cited with the right tool and a date from the record. The model also wrote one uncited line under Recent visits that counted the visits. Rule 8 counts it as a fact line.
 - **For the Developer:** keep rule 8 as it is, so the skill's "cite a source on every line" holds, or exempt lines that only count rows. The grader is unchanged until then.
 
+## Amendment 2 (2026-12-08): absence lines need no citation
+
+The Developer's answer to the question above, given on 2026-12-08: a line like "Only two visits are in the record." is fine without a citation. Rule 8 changes; its earlier text stays above.
+
+8a. **A line that only says what is absent, or how many rows there are, needs no citation.** For example: "None in the record.", "Nothing else in the record.", "Only two visits are in the record.", "No other visits are in the record.", "The record has no resolved problems." The whole line must be that statement, with no date and nothing more. "Only two visits are in the record, both for hypertension." still needs one. If such a line cites anyway, the citation is still checked for the right tool and date. This replaces rule 8's "A 'None in the record' line still cites its tool." The chart-review skill still asks for that citation; the grader no longer fails an answer without it.
+
+Files: `scia/evals/graders.py` (`check_citations`), `tests/test_chart_citations.py`. The grader is shared, so the use cases and the metrics citation check change too.
+
+The paid-run numbers above were graded before this amendment. They stay as they are until a new run.
+
 ## Out of scope
 
 - A results tool or results data; any change to `config/rules.yaml`.

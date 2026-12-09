@@ -103,10 +103,40 @@ Sources: get_visits."""
     assert grade(answer, dates) == (True, "")
 
 
-def test_rule8_a_none_in_the_record_line_still_needs_its_tool(dates):
-    answer = RIGHT.replace("- lisinopril 10 MG, since 2015-06-02 [get_medications, 2015-06-02]",
-                           "- None in the record.")
-    assert grade(answer, dates) == (False, "no citation: current medications line 1")
+# Amendment 2 (2026-12-08): a line that only says what is absent, or how many rows there
+# are, needs no citation. If it cites anyway, the citation is still checked.
+
+MEDS = "- lisinopril 10 MG, since 2015-06-02 [get_medications, 2015-06-02]"
+
+
+@pytest.mark.parametrize("line", [
+    "- None in the record.",
+    "None in the record",
+    "- Nothing else in the record.",
+    "- Only two visits are in the record.",
+    "Only 1 medication is listed in the record.",
+    "- No other visits are in the record.",
+    "- There are no stopped medications in the record.",
+    "- The record has no resolved problems.",
+])
+def test_amendment2_absence_and_count_lines_need_no_citation(dates, line):
+    assert grade(RIGHT.replace(MEDS, MEDS + "\n" + line), dates) == (True, "")
+
+
+@pytest.mark.parametrize("line", [
+    "- Only two visits are in the record, both for hypertension.",
+    "- None in the record. She takes lisinopril.",
+    "- No allergy since 2015-06-02 in the record.",
+    "- She takes no other medications.",
+])
+def test_amendment2_a_line_that_also_states_a_fact_still_needs_a_citation(dates, line):
+    assert grade(RIGHT.replace(MEDS, MEDS + "\n" + line), dates) == (
+        False, "no citation: current medications line 2")
+
+
+def test_amendment2_an_absence_line_that_cites_is_still_checked(dates):
+    answer = RIGHT.replace(MEDS, MEDS + "\n- None else in the record [get_visits].")
+    assert grade(answer, dates) == (False, "wrong tool: get_visits in current medications line 2")
 
 
 def test_rule8_an_answer_with_no_sections_passes(dates):
