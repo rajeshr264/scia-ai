@@ -9,6 +9,8 @@ start-up (hints M1a-M1c; M1d is in scia/web/app.py) and a model call timeout (T1
 
 import json
 import logging
+import os
+import random
 import sqlite3
 import time
 from collections.abc import Callable, Mapping
@@ -442,11 +444,19 @@ def _chart_review_answer(results: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+FAKE_DELAY_VAR = "SCIA_FAKE_MODEL_DELAY_S"
+
+
 def fake_completion(**kwargs: Any) -> Any:
     """A stand-in for litellm.completion built on LiteLLM's mock responses: nothing leaves
     the machine and no key is used. First call: ask for the first patient tool offered.
     Once a tool result is in the messages, or when no tool is offered: a fixed answer.
     P09: a question asking for a chart review loads that skill and follows it."""
+    # Chat-load spec, rule B3: SCIA_FAKE_MODEL_DELAY_S gives each call a mean delay
+    # (0.5 to 1.5 times it), so load-run latency is not flat. Unset: no wait.
+    delay = float(os.environ.get(FAKE_DELAY_VAR, "") or 0)
+    if delay > 0:
+        time.sleep(delay * random.uniform(0.5, 1.5))
     messages = kwargs["messages"]
     offered = [t["function"]["name"] for t in kwargs.get("tools") or []]
     tool_names = [n for n in offered if n != "load_skill"]

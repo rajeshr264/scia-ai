@@ -1,0 +1,22 @@
+# config/targets.yaml: where scripts/scia.py brings SCIA up (docs/specs/chat-load-and-metrics.md).
+# No addresses, keys or passwords here: a target names a kubeconfig context, and the
+# Developer keeps the kubeconfig itself outside git.
+
+targets:
+
+  mac:
+    context: colima              # k3s inside Colima on the laptop: one node, arm64
+    image_route: colima-docker   # k3s uses Colima's Docker images: no registry
+    colima: {cpu: 4, memory: 8}  # what Postgres, Temporal and SCIA need together (runbook)
+    max_users: 20                # chat-load limit: 2 web pods, 2 model workers (rule B5)
+    ready: true
+
+  proxmox:
+    context: scia-proxmox
+    image_route: registry
+    max_users: 0                 # set after it is measured (Part D)
+    ready: false
+    missing: >-
+      Part D is not built yet. It needs the Developer's answers to spec open question 1:
+      the VMs and their size, whether k3s is on them, the kubeconfig context, and the
+      image route.
