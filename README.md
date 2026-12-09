@@ -185,6 +185,8 @@ export ANTHROPIC_API_KEY=...
 
 The web app never runs with the guard off. Only the evaluation harness can turn it off, and only on synthetic data.
 
+**On k3s, and the other helpers.** To run SCIA the way it runs in a cluster, `uv run scripts/sciactl.py up --target mac` brings it up on k3s on a laptop in one command. [docs/helper-scripts.md](docs/helper-scripts.md) lists every helper script, what it does and why it exists.
+
 ## Go deeper
 
 | Read | For |
@@ -196,6 +198,7 @@ The web app never runs with the guard off. Only the evaluation harness can turn 
 | [docs/lessons.md](docs/lessons.md) | Eleven lessons for anyone building evals for an AI agent |
 | [docs/demo.md](docs/demo.md) | The clinical harness, and the ten-minute demo script |
 | [docs/talk-track.md](docs/talk-track.md) | The words to say in the demo talk |
+| [docs/helper-scripts.md](docs/helper-scripts.md) | Every helper script in `scripts/`: running SCIA on k3s (`sciactl.py`), the evals, the triage drills, and the repo checks |
 | [docs/running-evals.md](docs/running-evals.md) | Set-up, every command, reading the report, and what to do when you change the model, prompt or rules |
 | [docs/evals-guide.md](docs/evals-guide.md) | The evals guide: terms, the math, watch-outs, exercises and hands-on labs |
 | [docs/evals-cheat-sheet.md](docs/evals-cheat-sheet.md) | One page for explaining the eval report out loud: the words, the math as five ideas, what to say on each panel |
