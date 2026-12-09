@@ -59,6 +59,8 @@ class FakeWeb:
     def __call__(self, path: str, body: dict, token: str | None) -> tuple[int, dict]:
         if path == "/api/login":
             return 200, {"token": "tok-" + body["staff_id"], "role": "x", "name": "n"}
+        if path == "/api/metrics/cites":
+            return 200, {"passed": True}
         with self.lock:
             self.in_flight += 1
             self.most = max(self.most, self.in_flight)
@@ -146,6 +148,10 @@ def test_a_run_records_one_row_per_question_and_no_text(store):
     assert summary.stop_reason == "finished"
     assert {r[9] for r in found} == {"answered"}
     assert "PATIENT TEXT" not in str(found)
+    with connect(store) as conn:
+        cited = conn.execute("SELECT task, cited FROM chat_load").fetchall()
+    assert {c for t, c in cited if t == "chart_review"} <= {1}
+    assert {c for t, c in cited if t != "chart_review"} == {None}
     with connect(store) as conn:
         run = conn.execute("SELECT status, stop_reason, users FROM chat_load_runs"
                            " WHERE run_id = 't1'").fetchone()

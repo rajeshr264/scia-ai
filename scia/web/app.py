@@ -49,7 +49,7 @@ from scia.store.db import StoreUnavailable, is_postgres, probe
 from scia.tools.tools import TOOLS
 from scia.transcript.store import init_transcript_db
 from scia.triage.model import HOSPITALIST_ROLE, TRIAGE_STAFF
-from scia.web import inbox, use_cases
+from scia.web import inbox, metrics, use_cases
 
 MAX_QUESTION_CHARS = 1000
 MODEL_ERROR = "The assistant could not reach the model. Please try again."
@@ -271,6 +271,11 @@ def create_app(
         use_cases.load_use_cases(settings.use_cases_path, settings.patient_db)
         if settings.use_cases_path is not None else [])
     app.include_router(use_cases.router)
+    # Chat-load spec, Part C: the metrics read chat_load, calls and audit together, so
+    # they need the one Postgres database; with SQLite files there are no runs.
+    app.state.metrics_target = (settings.audit_db if is_postgres(settings.audit_db)
+                                else None)
+    app.include_router(metrics.router)
     return app
 
 

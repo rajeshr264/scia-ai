@@ -51,7 +51,8 @@ _COLUMNS = """
     seconds     {real} NOT NULL,
     http_status INTEGER NOT NULL,
     outcome     TEXT NOT NULL,
-    request_id  TEXT
+    request_id  TEXT,
+    cited       INTEGER
 """
 _RUNS = """
 CREATE TABLE IF NOT EXISTS chat_load_runs (
@@ -79,7 +80,9 @@ POSTGRES_SCHEMA = (
     + _COLUMNS.format(real="DOUBLE PRECISION") + ")",
     _RUNS.format(real="DOUBLE PRECISION"),
     "CREATE INDEX IF NOT EXISTS chat_load_run ON chat_load (run_id)",
+    "ALTER TABLE chat_load ADD COLUMN IF NOT EXISTS cited INTEGER",  # added in Part C
 )
+CHART_REVIEW = "chart_review"  # its answers get the citation check (Part C)
 
 
 # --- Config and the plan -----------------------------------------------------------------
@@ -253,15 +256,16 @@ def run_load(config: LoadConfig, plan: list[PlannedSession], post: Post, store: 
                 stop.set()
 
     def record(session: PlannedSession, turn: int, role: str, started_at: str,
-               seconds: float, status: int, outcome: str, request_id: str | None) -> None:
+               seconds: float, status: int, outcome: str, request_id: str | None,
+               cited: int | None) -> None:
         with write, connect(store) as conn:
             conn.execute(
                 "INSERT INTO chat_load (run_id, session_id, turn, sim_user, staff_id, role,"
-                " patient_id, task, started_at, seconds, http_status, outcome, request_id)"
-                " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                " patient_id, task, started_at, seconds, http_status, outcome, request_id,"
+                " cited) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (config.run_id, session.session_id, turn, session.sim_user, session.staff_id,
                  role, session.patient_id, session.task, started_at, round(seconds, 4),
-                 status, outcome, request_id))
+                 status, outcome, request_id, cited))
             conn.commit()
 
     def play(session: PlannedSession) -> None:
@@ -295,8 +299,16 @@ def run_load(config: LoadConfig, plan: list[PlannedSession], post: Post, store: 
                 outcome = PAUSED
             else:
                 outcome = "answered"
+            cited = None
+            if session.task == CHART_REVIEW and outcome == "answered":
+                # The answer goes to the citation check and is then dropped; only yes or
+                # no is kept (rule B6).
+                code, check = post("/api/metrics/cites", {"patient_id": session.patient_id,
+                                                          "answer": body.get("answer", "")},
+                                   token)
+                cited = int(bool(check.get("passed"))) if code == 200 else None
             record(session, turn, role, started_at, seconds, status, outcome,
-                   body.get("request_id"))
+                   body.get("request_id"), cited)
             with summary.lock:
                 summary.questions += 1
                 summary.errors += outcome in ("error", "timeout")

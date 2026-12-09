@@ -1,6 +1,7 @@
 # Spec: one command to bring SCIA up on k3s, a long chat-load simulation, and a live metrics dashboard
 
-- **Status:** Approved by the Developer on 2026-12-08. Written by Claude at the Developer's request.
+- **Status:** Approved by the Developer on 2026-12-08. Written by Claude at the Developer's request. Parts A, B and C built on 2026-12-08 (branch `chat-load-a`); Part D waits on open question 1.
+- **Changed while building (2026-12-08):** the command is `scripts/sciactl.py`, not `scripts/scia.py`. A file named `scia.py` in `scripts/` hid the `scia` package from every other script there. The load runner sends each chart-review answer to `POST /api/metrics/cites` and keeps only yes or no (column `cited`). The metrics need Postgres, because they join three tables in one database.
 - **Asked for:** the web app always runs on k3s. One command brings it up, with a switch for k3s on the Mac or containers on the Proxmox machines (for more concurrent load). The web app shows a long-running simulation of many chats, with live metrics: the chat metrics in the ChatEHR paper, plus tokens and cost. Local models come later.
 - **Builds on:** the [k8s runbook](../../k8s/README.md), the router log (`calls`: tokens, seconds, cost, status per request), the audit log, the shared spend ledger, the [use cases](use-cases.md), the [cost per case](cost-tracking.md) work, and the plan's Part D (Proxmox).
 - **Build order:** Part A (the command, Mac only) → Part B (chat load) → Part C (dashboard) → Part D (Proxmox, after open question 1). Each part is its own PR.

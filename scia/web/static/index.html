@@ -175,6 +175,51 @@
             .bubble.pass { align-self: flex-start; color: var(--allow); background: var(--allow-soft); border-color: var(--allow); }
             .bubble.fail { align-self: flex-start; color: var(--deny); background: var(--deny-soft); border-color: var(--deny); }
             .bubble.note { align-self: stretch; max-width: none; font-size: 0.85rem; color: var(--muted); }
+            /* P5. Metrics (docs/specs/chat-load-and-metrics.md, Part C): stat tiles, then chart
+                   cards in a grid. Series colors from the dataviz reference palette (slots 1
+                   and 2, validated there); text stays in the text inks; grid and axes recede. */
+            #metrics {
+            --series-1: #257de0;
+            --series-2: #f47230;
+            --grid: #e8edf2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem;
+            }
+            #metrics h2 { margin: 0; font-size: 1.2rem; }
+            .metrics-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+            #metrics-status { color: var(--muted); font-size: 0.9rem; }
+            #metrics-note { margin: 0.5rem 0 1rem; }
+            #metrics-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+            .tile { padding: 0.75rem 0.9rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+            .tile-label { font-size: 0.8rem; color: var(--muted); }
+            .tile-value { font-size: 1.45rem; font-weight: 650; margin: 0.15rem 0; font-variant-numeric: tabular-nums; }
+            .tile-ref { font-size: 0.72rem; color: var(--muted); }
+            #metrics-charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 0.9rem; }
+            .chart-card { padding: 0.8rem 0.9rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+            .chart-card h3 { margin: 0; font-size: 0.95rem; }
+            .chart-card .tile-ref { margin: 0.15rem 0 0.4rem; }
+            .chart-card svg { display: block; width: 100%; height: auto; overflow: visible; }
+            .chart-card svg text { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+            .chart-card svg text.ink { fill: var(--ink); }
+            .legend { display: flex; gap: 0.9rem; font-size: 0.8rem; color: var(--ink); margin: 0.2rem 0; }
+            .swatch { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 0.35rem; vertical-align: middle; }
+            .chart-card details { margin-top: 0.4rem; font-size: 0.8rem; }
+            .chart-card table { border-collapse: collapse; margin-top: 0.3rem; font-variant-numeric: tabular-nums; }
+            .chart-card th, .chart-card td { padding: 0.15rem 0.6rem 0.15rem 0; text-align: left; border-bottom: 1px solid var(--line); }
+            #viz-tip {
+            position: fixed;
+            z-index: 10;
+            pointer-events: none;
+            padding: 0.35rem 0.55rem;
+            font-size: 0.8rem;
+            color: var(--ink);
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            white-space: pre;
+            }
             #question { flex: 1; resize: vertical; }
     /* P3. #panel as a sticky card; its h2 small and uppercase; #panel-empty muted; #decisions
            as a plain list; .check cards with a green (.allow) or red (.deny) left border;
@@ -246,6 +291,7 @@
       <button id="logout-button" type="button">Log out</button>
     </div>
     <button id="use-cases-button" type="button" hidden>Use cases</button>
+    <button id="metrics-button" type="button" hidden>Metrics</button>
   </header>
 
   <section id="login">
@@ -277,6 +323,23 @@
     <p id="use-cases-message"></p>
     <ol id="use-case-list"></ol>
   </section>
+
+  <!-- Metrics (docs/specs/chat-load-and-metrics.md, Part C): counts only, no patient data. -->
+  <section id="metrics" hidden>
+    <div class="metrics-head">
+      <h2>Chat load metrics</h2>
+      <label for="metrics-run">Run</label>
+      <select id="metrics-run"></select>
+      <span id="metrics-status"></span>
+    </div>
+    <p id="metrics-note" class="note">Simulated staff chatting with SCIA (config/chat_load.yaml),
+      not clinicians. Grey notes give the figure Stanford reports for ChatEHR (Shah et al.,
+      arXiv 2602.00074), for scale. Start a run from the command line:
+      <code>uv run scripts/sciactl.py load --target mac --users 10 --minutes 30</code></p>
+    <div id="metrics-tiles"></div>
+    <div id="metrics-charts"></div>
+  </section>
+  <div id="viz-tip" hidden></div>
 
   <div id="workspace">
     <main id="chat" hidden>
@@ -458,6 +521,8 @@
       document.getElementById("inbox").hidden = true;
       document.getElementById("use-cases").hidden = true;
       document.getElementById("use-cases-button").hidden = true;
+      document.getElementById("metrics").hidden = true;
+      document.getElementById("metrics-button").hidden = true;
       document.getElementById("login-message").textContent = message;
       const select = document.getElementById("staff-select");
       select.replaceChildren();
@@ -496,6 +561,7 @@
             document.getElementById("who").textContent = me.name + " · " + roleWords(me.role);
             document.getElementById("login").hidden = true;
             document.getElementById("use-cases-button").hidden = false;
+            document.getElementById("metrics-button").hidden = false;
             if (me.role === "hospitalist") {  // P07: the inbox, not the chat
               await showInbox("");
               return;
@@ -528,6 +594,8 @@
     //       "" (so the same one can be picked again) and focus #question. It does not send.
     function pickPatient() {
             clearChat();
+            document.getElementById("metrics").hidden = true;
+            document.getElementById("use-cases").hidden = true;
             const patient = patients.get(document.getElementById("patient-select").value);
             document.getElementById("banner").textContent =
               "Chatting about " + patient.name + ", born " + patient.birth_date +
@@ -899,6 +967,7 @@
       document.getElementById("inbox").hidden = true;
       document.getElementById("chat").hidden = true;
       document.getElementById("panel").hidden = true;
+      document.getElementById("metrics").hidden = true;
       document.getElementById("use-cases").hidden = false;
       const message = document.getElementById("use-cases-message");
       message.textContent = "";
@@ -936,6 +1005,7 @@
       const patientSelect = document.getElementById("patient-select");
       const stop = document.getElementById("use-case-stop");
       document.getElementById("use-cases").hidden = true;
+      document.getElementById("metrics").hidden = true;
       clearChat();
       document.getElementById("banner").textContent = "Use case: " + item.title + ". " +
         item.teaches;
@@ -1004,6 +1074,379 @@
       }
     }
 
+    // J15. Metrics (docs/specs/chat-load-and-metrics.md, Part C). Every number comes from
+    //      GET /api/metrics; the page computes nothing new (rule C1). Charts are inline SVG:
+    //      one y-axis each, 2px lines, bars with 2px gaps and 4px rounded data ends, a
+    //      recessive grid, a legend for two series, hover tooltips, and a table under each.
+    let metricsTimer = null;
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    const VIEW_W = 600;
+    const VIEW_H = 210;
+    const PAD = { left: 46, right: 16, top: 10, bottom: 24 };
+
+    function svgEl(tag, attrs) {
+      const node = document.createElementNS(SVG_NS, tag);
+      for (const [key, value] of Object.entries(attrs || {})) {
+        node.setAttribute(key, value);
+      }
+      return node;
+    }
+
+    function num(value, digits) {
+      if (value === null || value === undefined) {
+        return "–";
+      }
+      return Number(value).toLocaleString(undefined, {
+        minimumFractionDigits: digits || 0, maximumFractionDigits: digits || 0 });
+    }
+
+    function money(value) {
+      if (value === null || value === undefined) {
+        return "–";
+      }
+      return "$" + (value < 0.01 && value > 0 ? Number(value).toFixed(5) : Number(value).toFixed(2));
+    }
+
+    // The top of a 4-step y-axis whose step is a round number: 1, 2, 2.5 or 5 times a power
+    // of ten. For counts the step is a whole number, so no tick label repeats.
+    // Axis ticks in dollars: two significant digits, so small costs stay short ($0.0001).
+    function moneyTick(value) {
+      return value ? "$" + Number(Number(value).toPrecision(2)) : "$0";
+    }
+
+    function niceMax(value, whole) {
+      const raw = value > 0 ? value / 4 : 0.25;
+      const power = Math.pow(10, Math.floor(Math.log10(raw)));
+      let step = 10 * power;
+      for (const m of whole ? [1, 2, 5, 10] : [1, 2, 2.5, 5, 10]) {
+        if (m * power >= raw) {
+          step = m * power;
+          break;
+        }
+      }
+      return 4 * (whole ? Math.max(1, Math.round(step)) : step);
+    }
+
+    function showTip(text, event) {
+      const tip = document.getElementById("viz-tip");
+      tip.textContent = text;
+      tip.hidden = false;
+      tip.style.left = (event.clientX + 14) + "px";
+      tip.style.top = (event.clientY + 14) + "px";
+    }
+
+    function hideTip() {
+      document.getElementById("viz-tip").hidden = true;
+    }
+
+    function card(title, ref) {
+      const box = el("div", "chart-card");
+      box.append(el("h3", "", title));
+      if (ref) {
+        box.append(el("p", "tile-ref", ref));
+      }
+      document.getElementById("metrics-charts").append(box);
+      return box;
+    }
+
+    function tableView(box, headers, rows) {
+      const details = el("details");
+      details.append(el("summary", "", "Table"));
+      const table = el("table");
+      const head = el("tr");
+      for (const h of headers) {
+        head.append(el("th", "", h));
+      }
+      table.append(head);
+      for (const row of rows) {
+        const tr = el("tr");
+        for (const cell of row) {
+          tr.append(el("td", "", String(cell)));
+        }
+        table.append(tr);
+      }
+      details.append(table);
+      box.append(details);
+    }
+
+    function yGrid(svg, yMax, format) {
+      const plotH = VIEW_H - PAD.top - PAD.bottom;
+      for (let i = 0; i <= 4; i += 1) {
+        const y = PAD.top + plotH - (plotH * i) / 4;
+        svg.append(svgEl("line", { x1: PAD.left, x2: VIEW_W - PAD.right, y1: y, y2: y,
+          stroke: "var(--grid)", "stroke-width": 1 }));
+        const label = svgEl("text", { x: PAD.left - 6, y: y + 4, "text-anchor": "end" });
+        label.textContent = format((yMax * i) / 4);
+        svg.append(label);
+      }
+    }
+
+    // A line chart over minutes. series: [{key, label, color}], all in one unit.
+    function lineChart(title, ref, rows, series, format, whole) {
+      const box = card(title, ref);
+      if (series.length > 1) {
+        const legend = el("div", "legend");
+        for (const s of series) {
+          const item = el("span");
+          const swatch = el("span", "swatch");
+          swatch.style.background = s.color;
+          item.append(swatch, document.createTextNode(s.label));
+          legend.append(item);
+        }
+        box.append(legend);
+      }
+      const svg = svgEl("svg", { viewBox: "0 0 " + VIEW_W + " " + VIEW_H, role: "img",
+        "aria-label": title });
+      const values = rows.flatMap((r) => series.map((s) => r[s.key] || 0));
+      const yMax = niceMax(Math.max(0, ...values), whole);
+      yGrid(svg, yMax, format);
+      const plotW = VIEW_W - PAD.left - PAD.right;
+      const plotH = VIEW_H - PAD.top - PAD.bottom;
+      const x = (i) => PAD.left + (rows.length > 1 ? (plotW * i) / (rows.length - 1) : plotW / 2);
+      const y = (v) => PAD.top + plotH - (plotH * (v || 0)) / yMax;
+      for (const i of [0, Math.floor((rows.length - 1) / 2), rows.length - 1]) {
+        if (rows[i]) {
+          const label = svgEl("text", { x: x(i), y: VIEW_H - 6, "text-anchor": "middle" });
+          label.textContent = rows[i].minute;
+          svg.append(label);
+        }
+      }
+      for (const s of series) {
+        if (rows.length === 1) {
+          svg.append(svgEl("circle", { cx: x(0), cy: y(rows[0][s.key]), r: 4, fill: s.color }));
+          continue;
+        }
+        const d = rows.map((r, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " +
+          y(r[s.key]).toFixed(1)).join(" ");
+        svg.append(svgEl("path", { d: d, fill: "none", stroke: s.color, "stroke-width": 2,
+          "stroke-linejoin": "round", "stroke-linecap": "round" }));
+      }
+      const cross = svgEl("line", { y1: PAD.top, y2: PAD.top + plotH, stroke: "var(--muted)",
+        "stroke-width": 1, "stroke-dasharray": "3 3", visibility: "hidden" });
+      svg.append(cross);
+      const hit = svgEl("rect", { x: PAD.left, y: PAD.top, width: plotW, height: plotH,
+        fill: "transparent" });
+      hit.addEventListener("mousemove", (event) => {
+        const box = svg.getBoundingClientRect();
+        const vx = ((event.clientX - box.left) / box.width) * VIEW_W;
+        const i = rows.length > 1
+          ? Math.max(0, Math.min(rows.length - 1, Math.round(((vx - PAD.left) / plotW) * (rows.length - 1))))
+          : 0;
+        cross.setAttribute("x1", x(i));
+        cross.setAttribute("x2", x(i));
+        cross.setAttribute("visibility", "visible");
+        showTip(rows[i].minute + "\n" + series.map((s) => s.label + ": " +
+          format(rows[i][s.key])).join("\n"), event);
+      });
+      hit.addEventListener("mouseleave", () => {
+        cross.setAttribute("visibility", "hidden");
+        hideTip();
+      });
+      svg.append(hit);
+      box.append(svg);
+      tableView(box, ["Minute", ...series.map((s) => s.label)],
+        rows.map((r) => [r.minute, ...series.map((s) => format(r[s.key]))]));
+    }
+
+    // A bar with 4px rounded data end, anchored to the baseline at the bottom.
+    function barPath(x, y, w, h) {
+      const r = Math.min(4, w / 2, h);
+      return "M" + x + " " + (y + h) + " V" + (y + r) + " Q" + x + " " + y + " " + (x + r) +
+        " " + y + " H" + (x + w - r) + " Q" + (x + w) + " " + y + " " + (x + w) + " " +
+        (y + r) + " V" + (y + h) + " Z";
+    }
+
+    // A histogram: bins [{lo, hi, count}], one bar per bin, 2px gaps.
+    function histogram(title, ref, bins, unit) {
+      const box = card(title, ref);
+      const svg = svgEl("svg", { viewBox: "0 0 " + VIEW_W + " " + VIEW_H, role: "img",
+        "aria-label": title });
+      const yMax = niceMax(Math.max(0, ...bins.map((b) => b.count)), true);
+      yGrid(svg, yMax, (v) => num(v));
+      const plotW = VIEW_W - PAD.left - PAD.right;
+      const plotH = VIEW_H - PAD.top - PAD.bottom;
+      const w = plotW / Math.max(bins.length, 1);
+      bins.forEach((b, i) => {
+        const h = (plotH * b.count) / yMax;
+        const x = PAD.left + i * w + 1;
+        if (b.count > 0) {
+          svg.append(svgEl("path", { d: barPath(x, PAD.top + plotH - h, w - 2, h),
+            fill: "var(--series-1)" }));
+        }
+        const hit = svgEl("rect", { x: PAD.left + i * w, y: PAD.top, width: w, height: plotH,
+          fill: "transparent" });
+        const text = num(b.lo) + "–" + num(b.hi) + " " + unit + ": " + num(b.count);
+        hit.addEventListener("mousemove", (event) => showTip(text, event));
+        hit.addEventListener("mouseleave", hideTip);
+        svg.append(hit);
+        if (i % 2 === 0) {
+          const label = svgEl("text", { x: PAD.left + i * w, y: VIEW_H - 6, "text-anchor": "middle" });
+          label.textContent = num(b.lo);
+          svg.append(label);
+        }
+      });
+      box.append(svg);
+      tableView(box, ["From", "To", "Count"], bins.map((b) => [num(b.lo), num(b.hi), num(b.count)]));
+    }
+
+    // Horizontal bars for a breakdown: items [{label, value}], shares of total.
+    function breakdown(title, ref, items, total) {
+      const box = card(title, ref);
+      const rowH = 24;
+      const height = Math.max(items.length * rowH + 8, 32);
+      const svg = svgEl("svg", { viewBox: "0 0 " + VIEW_W + " " + height, role: "img",
+        "aria-label": title });
+      const labelW = 170;
+      const valueW = 70;
+      const barW = VIEW_W - labelW - valueW;
+      const most = Math.max(1, ...items.map((i) => i.value));
+      items.forEach((item, i) => {
+        const y = 4 + i * rowH;
+        const name = svgEl("text", { x: labelW - 8, y: y + 15, "text-anchor": "end", class: "ink" });
+        name.textContent = item.label;
+        svg.append(name);
+        const w = Math.max((barW * item.value) / most, 2);
+        svg.append(svgEl("path", { d: "M" + labelW + " " + (y + 3) + " H" + (labelW + w - 4) +
+          " Q" + (labelW + w) + " " + (y + 3) + " " + (labelW + w) + " " + (y + 7) + " V" +
+          (y + 15) + " Q" + (labelW + w) + " " + (y + 19) + " " + (labelW + w - 4) + " " +
+          (y + 19) + " H" + labelW + " Z", fill: "var(--series-1)" }));
+        const share = total ? " (" + num((100 * item.value) / total, 1) + "%)" : "";
+        const value = svgEl("text", { x: labelW + w + 6, y: y + 15 });
+        value.textContent = num(item.value) + share;
+        svg.append(value);
+        const hit = svgEl("rect", { x: 0, y: y, width: VIEW_W, height: rowH, fill: "transparent" });
+        hit.addEventListener("mousemove", (event) => showTip(item.label + ": " + num(item.value) + share, event));
+        hit.addEventListener("mouseleave", hideTip);
+        svg.append(hit);
+      });
+      box.append(svg);
+      tableView(box, ["", "Count", "Share"], items.map((i) => [i.label, num(i.value),
+        total ? num((100 * i.value) / total, 1) + "%" : "–"]));
+    }
+
+    function tile(label, value, ref) {
+      const box = el("div", "tile");
+      box.append(el("div", "tile-label", label), el("div", "tile-value", value));
+      if (ref) {
+        box.append(el("div", "tile-ref", ref));
+      }
+      document.getElementById("metrics-tiles").append(box);
+    }
+
+    function renderMetrics(m) {
+      const t = m.totals;
+      const ref = m.chatehr;
+      const run = m.run;
+      const fake = run.model === "fake";
+      document.getElementById("metrics-status").textContent =
+        (run.status === "running" ? "Live, refreshing every 5 s. " : "Finished (" +
+          run.stop_reason + "). ") + run.users + " users, " + num(run.minutes) + " min, " +
+        run.model + " model, seed " + run.seed + ", target " + run.target + ".";
+      document.getElementById("metrics-tiles").replaceChildren();
+      document.getElementById("metrics-charts").replaceChildren();
+      const last = m.per_minute[m.per_minute.length - 1];
+      tile("Active users, last minute", num(last ? last.active_users : 0), ref.daily_users);
+      tile("Sessions", num(t.sessions), "Multi-turn: " + num(100 * t.multi_turn_share, 0) +
+        "% (ChatEHR about " + num(100 * ref.multi_turn_share, 0) + "%)");
+      tile("Questions", num(t.questions), num(t.answered) + " answered, " + num(t.patients) +
+        " patients");
+      tile("Errors", num(t.errors) + " (" + num(100 * t.error_rate, 1) + "%)",
+        num(t.timeouts) + " time-outs, " + num(t.paused) + " paused");
+      tile("Latency p50 / p95", num(t.latency_p50_s, 1) + " / " + num(t.latency_p95_s, 1) +
+        " s", ref.latency);
+      tile("Tokens in / out", num(t.input_tokens) + " / " + num(t.output_tokens),
+        num(t.tokens_per_question) + " per question");
+      tile("Model cost" + (fake ? " (priced, not spent)" : ""), money(t.cost_usd),
+        ref.monthly_cost);
+      tile("Cost per question", money(t.cost_per_question_usd),
+        "ChatEHR: " + money(ref.cost_per_question_usd) + " a query");
+      tile("Real spend", money(t.real_spend_usd) + (run.budget ? " of " + money(run.budget) : ""),
+        "The $5 daily cap stops every caller");
+      tile("Chart reviews fully cited", num(t.chart_reviews_cited) + " of " +
+        num(t.chart_reviews_checked), "A code check, not ChatEHR's method: " +
+        ref.unsupported_claims);
+      const blue = "var(--series-1)";
+      const orange = "var(--series-2)";
+      lineChart("Questions and errors per minute", "", m.per_minute,
+        [{ key: "questions", label: "Questions", color: blue },
+         { key: "errors", label: "Errors", color: orange }], (v) => num(v), true);
+      lineChart("Latency per minute (seconds)", ref.latency, m.per_minute,
+        [{ key: "latency_p50_s", label: "p50", color: blue },
+         { key: "latency_p95_s", label: "p95", color: orange }], (v) => num(v, 1));
+      lineChart("Tokens per minute", ref.tokens, m.per_minute,
+        [{ key: "input_tokens", label: "Input", color: blue },
+         { key: "output_tokens", label: "Output", color: orange }], (v) => num(v), true);
+      lineChart("Model cost per minute" + (fake ? " (priced, not spent)" : ""), ref.monthly_cost,
+        m.per_minute, [{ key: "cost_usd", label: "Cost", color: blue }], moneyTick);
+      lineChart("Active users per minute", ref.daily_users, m.per_minute,
+        [{ key: "active_users", label: "Users", color: blue }], (v) => num(v), true);
+      histogram("Latency per question (seconds)", ref.latency, m.latency_hist, "s");
+      histogram("Tokens per question", ref.tokens, m.tokens_hist, "tokens");
+      breakdown("Tasks", ref.tasks, m.tasks.map((x) => ({ label: x.task, value: x.questions })),
+        t.questions);
+      breakdown("Record kinds read, per session", ref.record_kinds,
+        m.record_kinds.map((x) => ({ label: TOOL_WORDS[x.tool] || x.tool, value: x.sessions })),
+        t.sessions);
+      breakdown("What the guard decided", "Every tool call, allowed or denied, with its reason",
+        m.guard.map((x) => ({ label: x.decision + ": " + x.reason, value: x.count })), 0);
+      breakdown("Outcomes", "", m.outcomes.map((x) => ({ label: x.outcome, value: x.count })),
+        t.questions);
+    }
+
+    async function showMetrics() {
+      if (running) {
+        return;
+      }
+      for (const id of ["inbox", "chat", "panel", "use-cases"]) {
+        document.getElementById(id).hidden = true;
+      }
+      document.getElementById("metrics").hidden = false;
+      const select = document.getElementById("metrics-run");
+      const keep = select.value;
+      select.replaceChildren();
+      let runs;
+      try {
+        runs = await api("GET", "/api/metrics/runs");
+      } catch (error) {
+        document.getElementById("metrics-status").textContent = error.message;
+        return;
+      }
+      for (const run of runs) {
+        select.append(new Option(run.run_id + " · " + run.status + " · " +
+          run.started_at.slice(0, 16).replace("T", " "), run.run_id));
+      }
+      if (keep && runs.some((r) => r.run_id === keep)) {
+        select.value = keep;
+      }
+      await refreshMetrics();
+    }
+
+    async function refreshMetrics() {
+      clearTimeout(metricsTimer);
+      const view = document.getElementById("metrics");
+      const select = document.getElementById("metrics-run");
+      if (view.hidden || token === null) {
+        return;
+      }
+      if (!select.value) {
+        document.getElementById("metrics-status").textContent = "No load runs yet.";
+        document.getElementById("metrics-tiles").replaceChildren();
+        document.getElementById("metrics-charts").replaceChildren();
+        return;
+      }
+      let m;
+      try {
+        m = await api("GET", "/api/metrics?run_id=" + encodeURIComponent(select.value));
+      } catch (error) {
+        document.getElementById("metrics-status").textContent = error.message;
+        return;
+      }
+      renderMetrics(m);
+      if (m.run.status === "running") {
+        metricsTimer = setTimeout(refreshMetrics, 5000);
+      }
+    }
+
     // J12. Wire the controls, then start at the login:
     //      #login-button click -> logIn; #patient-select change -> pickPatient;
     //      #send-button click -> send; #logout-button click -> showLogin("");
@@ -1019,6 +1462,8 @@
          document.getElementById("inbox-refresh").addEventListener("click", () => showInbox(""));
          document.getElementById("inbox-logout").addEventListener("click", () => showLogin(""));
          document.getElementById("use-cases-button").addEventListener("click", showUseCases);
+         document.getElementById("metrics-button").addEventListener("click", showMetrics);
+         document.getElementById("metrics-run").addEventListener("change", refreshMetrics);
          document.getElementById("use-case-stop").addEventListener("click", () => {
            stopAsked = true;
          });
