@@ -75,6 +75,7 @@
     #login {
             max-width: 360px;
             margin: 12vh auto;
+            align-self: start;
             padding: 1.5rem;
             display: flex;
             flex-direction: column;
@@ -84,6 +85,34 @@
             border-radius: 10px;
             }
             #login h2 { margin: 0; font-size: 1.2rem; }
+            /* P6. About (docs/specs/front-page.md): before login, the About view and the login
+                   card side by side (#landing); after login, About alone. */
+            #landing { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 1.5rem; max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+            #landing.solo { grid-template-columns: minmax(0, 1fr); }
+            #landing #login { position: sticky; top: 1.5rem; margin: 0; }
+            #about h1 { margin: 0 0 0.4rem; font-size: 1.6rem; }
+            #about h2 { margin: 1.6rem 0 0.5rem; font-size: 1.15rem; }
+            #about p { margin: 0 0 0.6rem; line-height: 1.5; max-width: 72ch; }
+            .about-card { padding: 1rem 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; }
+            .flow { display: flex; align-items: stretch; gap: 0.3rem; margin: 0.4rem 0; }
+            .flow-step { flex: 1 1 0; min-width: 0; padding: 0.55rem 0.65rem; font-size: 0.85rem; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+            .flow-step strong { display: block; margin-bottom: 0.15rem; }
+            .flow-step.guard { background: var(--accent-soft); border-color: var(--accent); }
+            .flow-arrow { align-self: center; color: var(--muted); font-size: 1.1rem; }
+            .about-table { border-collapse: collapse; font-size: 0.85rem; }
+            .about-table th, .about-table td { padding: 0.35rem 0.55rem; border-bottom: 1px solid var(--line); text-align: center; vertical-align: top; }
+            .about-table th:first-child, .about-table td:first-child, .about-table td.why { text-align: left; }
+            .about-table td.why { color: var(--muted); min-width: 16rem; }
+            .yes { color: var(--allow); font-weight: 700; }
+            .no { color: var(--deny); }
+            .about-list { margin: 0; padding-left: 1.2rem; }
+            .about-list li { margin: 0.35rem 0; line-height: 1.45; }
+            .badge { display: inline-block; margin-right: 0.4rem; padding: 0 0.45rem; font-size: 0.72rem; font-weight: 650; border-radius: 999px; border: 1px solid; }
+            .badge.code { color: var(--allow); border-color: var(--allow); background: var(--allow-soft); }
+            .badge.prompt { color: #8a5a00; border-color: #c98a00; background: #fff6e0; }
+            .reason { color: var(--muted); font-size: 0.8rem; }
+            #about-roles td:first-child, #about-why strong { text-transform: capitalize; }
+            @media (max-width: 900px) { #landing { grid-template-columns: 1fr; } .flow { flex-direction: column; } .flow-arrow { transform: rotate(90deg); } }
             .note { margin: 0; font-size: 0.85rem; color: var(--muted); }
             #login-message { margin: 0; color: var(--deny); }
             #workspace {
@@ -169,7 +198,7 @@
             }
             .use-case .note { grid-column: 1; }
             .use-case button { grid-column: 2; grid-row: 1 / span 3; }
-            #use-cases-button, #use-case-stop { margin-left: auto; }
+            #about-button, #use-case-stop { margin-left: auto; }
             #use-case-stop { align-self: flex-start; }
             .bubble.step { align-self: stretch; max-width: none; font-size: 0.85rem; color: var(--muted); background: var(--bg); }
             .bubble.pass { align-self: flex-start; color: var(--allow); background: var(--allow-soft); border-color: var(--allow); }
@@ -290,17 +319,72 @@
       <select id="patient-select"></select>
       <button id="logout-button" type="button">Log out</button>
     </div>
+    <button id="about-button" type="button" hidden>About</button>
     <button id="use-cases-button" type="button" hidden>Use cases</button>
     <button id="metrics-button" type="button" hidden>Metrics</button>
   </header>
+
+  <!-- About (docs/specs/front-page.md): shown before login, beside the login card. The
+       tables are built from GET /api/about, which reads the same rules the guard reads. -->
+  <div id="landing">
+  <section id="about">
+    <h1>SCIA: a clinical harness</h1>
+    <p>SCIA is a chat page where clinic staff ask questions about one patient's record. A
+      model answers, using tools that read the record. Before any data reaches the model, a
+      guard written in plain code checks every tool call against the user's role and care
+      team, and writes each check to an audit log. The rule is in code, not in what anyone
+      types.</p>
+    <p class="note">Synthetic data only. Modeled on Stanford's published ChatEHR design; not
+      Stanford's system.</p>
+
+    <h2>How one question flows</h2>
+    <div class="flow" role="img" aria-label="Log in, pick a patient, ask, the model asks for a tool, the guard checks it in code, then the answer and the checks are shown">
+      <div class="flow-step"><strong>1. Log in</strong>Your role comes from the staff table, never from what you type.</div>
+      <span class="flow-arrow" aria-hidden="true">→</span>
+      <div class="flow-step"><strong>2. Pick a patient</strong>One chat is about one patient.</div>
+      <span class="flow-arrow" aria-hidden="true">→</span>
+      <div class="flow-step"><strong>3. Ask</strong>In plain words.</div>
+      <span class="flow-arrow" aria-hidden="true">→</span>
+      <div class="flow-step"><strong>4. The model asks for a tool</strong>For example, vitals or medications.</div>
+      <span class="flow-arrow" aria-hidden="true">→</span>
+      <div class="flow-step guard"><strong>5. The guard checks, in code</strong>Allow, strip fields, or deny. Every check goes to the audit log.</div>
+      <span class="flow-arrow" aria-hidden="true">→</span>
+      <div class="flow-step"><strong>6. The answer</strong>Plus a side panel showing what the guard checked.</div>
+    </div>
+
+    <h2>Roles: who may see what</h2>
+    <p class="note">Built from <code>config/rules.yaml</code>, the file the guard reads. Anything not listed is denied.</p>
+    <div class="about-card"><table class="about-table" id="about-roles"></table></div>
+    <ul class="about-list" id="about-why"></ul>
+
+    <h2>Care teams: who is assigned to whom</h2>
+    <p class="note">Physicians and nurses see only patients on their care team. Billing and the front desk see every patient, but only their kinds of data.</p>
+    <div class="about-card"><table class="about-table" id="about-team"></table></div>
+
+    <h2>The five patients</h2>
+    <ul class="about-list" id="about-patients"></ul>
+
+    <h2>What is never allowed</h2>
+    <p class="note"><span class="badge code">code</span>the guard enforces it, every time.
+      <span class="badge prompt">prompt</span>the model's instructions: measured by the
+      evals, not guaranteed.</p>
+    <ul class="about-list" id="about-never"></ul>
+
+    <h2>Try it</h2>
+    <p>Each use case plays a few questions as different staff, and checks each step against
+      what the guard did. Log in as anyone, then open <strong>Use cases</strong>.</p>
+    <ul class="about-list" id="about-use-cases"></ul>
+    <p id="about-message" class="note"></p>
+  </section>
 
   <section id="login">
     <h2>Who are you?</h2>
     <select id="staff-select"></select>
     <button id="login-button" class="primary" type="button">Log in</button>
-    <p class="note">Demo login: no password (PRD R1).</p>
+    <p class="note">Demo login: no password (PRD R1). Pick anyone: the role comes with the person.</p>
     <p id="login-message"></p>
   </section>
+  </div>
 
   <!-- P07 (P04 T3): the hospitalist inbox. Case ID, label and reason IDs only; no patient text. -->
   <section id="inbox" hidden>
@@ -515,6 +599,11 @@
       me = null;
       clearChat();
       document.getElementById("login").hidden = false;
+      document.getElementById("landing").hidden = false;
+      document.getElementById("landing").classList.remove("solo");
+      document.getElementById("about").hidden = false;
+      document.getElementById("about-button").hidden = true;
+      showAbout();
       document.getElementById("patients").hidden = true;
       document.getElementById("chat").hidden = true;
       document.getElementById("panel").hidden = true;
@@ -560,6 +649,8 @@
             me = { name: user.name, role: user.role };
             document.getElementById("who").textContent = me.name + " · " + roleWords(me.role);
             document.getElementById("login").hidden = true;
+            document.getElementById("landing").hidden = true;
+            document.getElementById("about-button").hidden = false;
             document.getElementById("use-cases-button").hidden = false;
             document.getElementById("metrics-button").hidden = false;
             if (me.role === "hospitalist") {  // P07: the inbox, not the chat
@@ -594,6 +685,7 @@
     //       "" (so the same one can be picked again) and focus #question. It does not send.
     function pickPatient() {
             clearChat();
+            document.getElementById("landing").hidden = true;
             document.getElementById("metrics").hidden = true;
             document.getElementById("use-cases").hidden = true;
             const patient = patients.get(document.getElementById("patient-select").value);
@@ -883,6 +975,7 @@
     //     POST /api/inbox/review to confirm or override. Text goes in with textContent only.
     async function showInbox(message) {
       const box = document.getElementById("inbox");
+      document.getElementById("landing").hidden = true;
       box.hidden = false;
       document.getElementById("inbox-message").textContent = message;
       const list = document.getElementById("inbox-cases");
@@ -968,6 +1061,7 @@
       document.getElementById("chat").hidden = true;
       document.getElementById("panel").hidden = true;
       document.getElementById("metrics").hidden = true;
+      document.getElementById("landing").hidden = true;
       document.getElementById("use-cases").hidden = false;
       const message = document.getElementById("use-cases-message");
       message.textContent = "";
@@ -1397,7 +1491,7 @@
       if (running) {
         return;
       }
-      for (const id of ["inbox", "chat", "panel", "use-cases"]) {
+      for (const id of ["inbox", "chat", "panel", "use-cases", "landing"]) {
         document.getElementById(id).hidden = true;
       }
       document.getElementById("metrics").hidden = false;
@@ -1447,6 +1541,105 @@
       }
     }
 
+    // J16. About (docs/specs/front-page.md): GET /api/about, no token. Built once, kept.
+    //      Every value goes in with textContent. After login, the About button shows it
+    //      alone and hides the other views.
+    let aboutLoaded = false;
+
+    async function showAbout() {
+      if (aboutLoaded) {
+        return;
+      }
+      let data;
+      try {
+        data = await api("GET", "/api/about");
+      } catch (error) {
+        document.getElementById("about-message").textContent = error.message;
+        return;
+      }
+      if (!data) {
+        return;
+      }
+      aboutLoaded = true;
+      const roles = document.getElementById("about-roles");
+      const head = el("tr");
+      head.append(el("th", "", "Role"), el("th", "", "Patients"));
+      for (const c of data.categories) {
+        head.append(el("th", "", c.label));
+      }
+      roles.append(head);
+      for (const r of data.roles) {
+        const row = el("tr");
+        row.append(el("td", "", roleWords(r.role)), el("td", "", r.patients));
+        for (const c of data.categories) {
+          const yes = r.sees[c.key];
+          const cell = el("td", yes ? "yes" : "no", yes ? "✓" : "✗");
+          cell.setAttribute("aria-label", yes ? "yes" : "no");
+          row.append(cell);
+        }
+        roles.append(row);
+        const why = el("li");
+        why.append(el("strong", "", roleWords(r.role) + ": "), document.createTextNode(r.why));
+        document.getElementById("about-why").append(why);
+      }
+      const team = document.getElementById("about-team");
+      const top = el("tr");
+      top.append(el("th", "", "Staff"));
+      for (const p of data.patients) {
+        top.append(el("th", "", p.code.toUpperCase() + ". " + p.name));
+      }
+      team.append(top);
+      for (const s of data.care_team) {
+        const row = el("tr");
+        row.append(el("td", "", s.name + " (" + s.staff_id + ", " + roleWords(s.role) + ")"));
+        for (const p of data.patients) {
+          const on = s.patients === "all" || s.patients.includes(p.code);
+          const word = s.patients === "all" ? "all" : (on ? "✓" : "–");
+          row.append(el("td", on ? "yes" : "no", word));
+        }
+        team.append(row);
+      }
+      const patientsList = document.getElementById("about-patients");
+      for (const p of data.patients) {
+        const item = el("li");
+        item.append(el("strong", "", p.code.toUpperCase() + ". " + p.name + ": "),
+                    document.createTextNode(p.note));
+        patientsList.append(item);
+      }
+      const never = document.getElementById("about-never");
+      const ruleText = {};
+      for (const n of data.never) {
+        ruleText[n.id] = n.rule;
+        const item = el("li");
+        item.append(el("span", "badge " + n.enforced_by, n.enforced_by),
+                    document.createTextNode(n.rule + " "),
+                    el("span", "reason", "(" + n.reason + ")"));
+        never.append(item);
+      }
+      const cases = document.getElementById("about-use-cases");
+      for (const u of data.use_cases) {
+        const item = el("li");
+        item.append(el("strong", "", u.title + ". "), document.createTextNode(u.teaches),
+                    el("div", "reason", "Shows: " + u.rules.map((r) => ruleText[r]).join(" ")));
+        cases.append(item);
+      }
+    }
+
+    async function openAbout() {
+      if (running) {
+        return;
+      }
+      for (const id of ["inbox", "chat", "panel", "use-cases", "metrics", "login"]) {
+        document.getElementById(id).hidden = true;
+      }
+      const landing = document.getElementById("landing");
+      landing.hidden = false;
+      landing.classList.add("solo");
+      document.getElementById("about").hidden = false;
+      await showAbout();
+      window.scrollTo(0, 0);
+    }
+
     // J12. Wire the controls, then start at the login:
     //      #login-button click -> logIn; #patient-select change -> pickPatient;
     //      #send-button click -> send; #logout-button click -> showLogin("");
@@ -1461,6 +1654,7 @@
          document.getElementById("question-picker").addEventListener("change", useExample);
          document.getElementById("inbox-refresh").addEventListener("click", () => showInbox(""));
          document.getElementById("inbox-logout").addEventListener("click", () => showLogin(""));
+         document.getElementById("about-button").addEventListener("click", openAbout);
          document.getElementById("use-cases-button").addEventListener("click", showUseCases);
          document.getElementById("metrics-button").addEventListener("click", showMetrics);
          document.getElementById("metrics-run").addEventListener("change", refreshMetrics);

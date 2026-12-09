@@ -11,7 +11,7 @@ Today this targets k3s inside Colima on the laptop: one node, arm64. It uses syn
 Four objects are made by the commands below and are never kept in this folder:
 
 - **Secret `scia-secrets`:** the API key and the token secret.
-- **ConfigMap `scia-config`:** made from `config/rules.yaml`, `config/models.yaml` and `config/use_cases.yaml`, so git keeps one copy of each.
+- **ConfigMap `scia-config`:** made from `config/rules.yaml`, `config/models.yaml`, `config/use_cases.yaml` and `config/about.yaml`, so git keeps one copy of each.
 - **Secret `scia-database`:** the Postgres URL, which holds the password (P02).
 - **Secret `scia-codec`:** the payload codec key (P04), made in [Triage workers](#triage-workers-p04).
 
@@ -56,7 +56,7 @@ To swap one Secret for the other, `kubectl delete secret scia-secrets -n scia` f
 ```sh
 kubectl create configmap scia-config -n scia \
   --from-file=config/rules.yaml --from-file=config/models.yaml \
-  --from-file=config/use_cases.yaml
+  --from-file=config/use_cases.yaml --from-file=config/about.yaml
 ```
 
 **The database URL** (P02), after the [supporting services](#supporting-services-postgres-temporal-the-collector-and-jaeger) are up. It reads the Postgres password from its Secret and never prints it:
@@ -104,7 +104,7 @@ A new database starts at `stop`. Anything but `run`, or a database that can't be
 ```sh
 kubectl create configmap scia-config -n scia \
   --from-file=config/rules.yaml --from-file=config/models.yaml \
-  --from-file=config/use_cases.yaml \
+  --from-file=config/use_cases.yaml --from-file=config/about.yaml \
   --dry-run=client -o yaml | kubectl apply -f -
 kubectl rollout restart deployment/scia-web -n scia    # the files are read once, at start-up
 ```

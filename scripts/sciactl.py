@@ -169,7 +169,8 @@ def up(target: Target, model: str, shell: Shell, root: Path = ROOT) -> int:
     ensure_secrets(kube)
     config = kube("create", "configmap", "scia-config", "-n", "scia",
                   "--from-file=config/rules.yaml", "--from-file=config/models.yaml",
-                  "--from-file=config/use_cases.yaml", "--dry-run=client", "-o", "yaml")
+                  "--from-file=config/use_cases.yaml",
+                  "--from-file=config/about.yaml", "--dry-run=client", "-o", "yaml")
     kube("apply", "-f", "-", stdin=config)
     kube("apply", "-f", "k8s/infra/")
     kube("rollout", "status", "statefulset/postgres", "-n", "scia-infra", "--timeout=300s")
