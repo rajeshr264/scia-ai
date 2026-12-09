@@ -49,7 +49,7 @@ from scia.store.db import StoreUnavailable, is_postgres, probe
 from scia.tools.tools import TOOLS
 from scia.transcript.store import init_transcript_db
 from scia.triage.model import HOSPITALIST_ROLE, TRIAGE_STAFF
-from scia.web import inbox
+from scia.web import inbox, use_cases
 
 MAX_QUESTION_CHARS = 1000
 MODEL_ERROR = "The assistant could not reach the model. Please try again."
@@ -81,6 +81,7 @@ class WebSettings:
     models_path: Path  # config/models.yaml
     skills_dir: Path  # skills/
     run_state: Path | str  # config/run_state (guard amendment 1), or the Postgres URL
+    use_cases_path: Path | None = None  # config/use_cases.yaml (use-cases spec); None: none
 
 
 class LoginRequest(BaseModel):
@@ -114,6 +115,7 @@ def default_settings(root: Path) -> WebSettings:
         models_path=config / "models.yaml",
         skills_dir=root / "skills",
         run_state=config / "run_state",
+        use_cases_path=config / "use_cases.yaml",
     )
 
 
@@ -154,6 +156,7 @@ def settings_from_env(root: Path, environ: Mapping[str, str]) -> WebSettings:
             settings,
             rules_path=config_dir / "rules.yaml",
             models_path=config_dir / "models.yaml",
+            use_cases_path=config_dir / "use_cases.yaml",
         )
     run_state = path_from(RUN_STATE_VAR)
     if run_state is not None:
@@ -263,6 +266,11 @@ def create_app(
     # P07 (P04 T3): the hospitalist inbox. Tests swap app.state.send_review for a fake.
     app.state.send_review = inbox.sender_from_env()
     app.include_router(inbox.router)
+    # Use-cases spec, Part A: the scripts, checked once at start-up; a bad file stops it.
+    app.state.use_cases = (
+        use_cases.load_use_cases(settings.use_cases_path, settings.patient_db)
+        if settings.use_cases_path is not None else [])
+    app.include_router(use_cases.router)
     return app
 
 
