@@ -57,3 +57,17 @@ A use case is one run. The evals run every task many times and count. The report
 Per task, both runs together: every chart-review task passed both times, except physician B, 0 of 2. Both of its failures are the uncited counting line shown above. The grey whisker is the 95% range: with 2 trials it is wide, so these runs show the direction, not a precise rate. The citation grader has since been relaxed for lines that only state an absence or a count ([chart-review spec, amendment 2](specs/chart-review.md)). These bars were graded before that change, and only a new run changes them.
 
 ![Eval report, chart review per task: physician B at 0 of 2, every other task at 2 of 2](images/evals/chart-review-per-task.jpg)
+
+### After the fix: agent version 6
+
+The failing line above, "Only two visits are in the record.", led to two changes. The grader now accepts lines that only state an absence or a count ([amendment 2](specs/chart-review.md)). The next real run (`e8ee90e0`) still failed physician B, because the model counted the visits in a new wording. So the skill now asks for one fixed form for that line, and the agent version went from 5 to 6 ([amendment 3](specs/chart-review.md)). A version change starts a new configuration in the report, so the runs are not added together.
+
+![Eval report, which runs: three runs at agent version 5 (configuration A), then cd3d11ea at agent version 6 (configuration B), k = 2](images/evals/runs-after-skill-fix.jpg)
+
+At agent version 6 (run `cd3d11ea`, Claude Haiku 5.5, 2026-12-09, k = 2): physician B passes 2 of 2. Physician A passes 1 of 2, for a different reason: one answer hit the model's 1,024-token output cap and was cut off before its last section. Two trials per task is still few, so the whiskers stay wide.
+
+![Eval report, chart review per task at agent version 6: physician B 2 of 2, physician A 1 of 2](images/evals/chart-review-per-task-agent6.jpg)
+
+The trend panel shows the answerable chart-review tasks, all passing in the same run, across the four runs. The grey band is the 95% range.
+
+![Eval report trend: chart-review answerable pass-all at 0.67 for three runs, then 0.83 at agent version 6](images/evals/chart-review-trend.jpg)

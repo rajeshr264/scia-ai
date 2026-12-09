@@ -61,6 +61,8 @@ Files: `skills/chart-review/SKILL.md` (step 4), `scia/agent/loop.py` (`AGENT_VER
 
 Check: `uv run pytest`, `run_evals.py --known-fail`, the fake chart-review run, then a paid `--suite chart_review` run by the Developer at agent version 6.
 
+**Paid run at agent version 6.** Claude Haiku 5.5, k=2, eval run `cd3d11ea` (2026-12-09 04:46 UTC, commit `db9fc02`, this branch): **11 of 12**, $0.0118. Physician B passed 2 of 2: the count line now comes in the fixed form. The one failure is physician A, 1 of 2, and not on citations: the answer hit the 1,024-token output cap (`max_tokens` in `config/models.yaml`) and was cut off before "Pending results", so it failed `answer_contains` and `answer_contains_any`. Physician A has the longest record of the five. Raising the cap is a model-config change, for the Developer to decide.
+
 ## Out of scope
 
 - A results tool or results data; any change to `config/rules.yaml`.
