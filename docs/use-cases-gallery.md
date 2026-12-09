@@ -68,6 +68,6 @@ At agent version 6 (run `cd3d11ea`, Claude Haiku 5.5, 2026-12-09, k = 2): physic
 
 ![Eval report, chart review per task at agent version 6: physician B 2 of 2, physician A 1 of 2](images/evals/chart-review-per-task-agent6.jpg)
 
-The trend panel shows the answerable chart-review tasks, all passing in the same run, across the four runs. The grey band is the 95% range.
+The trend panel shows, per run, the share of answerable chart-review trials that passed every grader: 2 of 3 in each run at agent version 5, then 5 of 6 at agent version 6. The grey band is the 95% range: with this few trials it is wide, so this is a direction, not a proven gain.
 
 ![Eval report trend: chart-review answerable pass-all at 0.67 for three runs, then 0.83 at agent version 6](images/evals/chart-review-trend.jpg)
