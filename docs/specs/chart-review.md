@@ -51,6 +51,18 @@ Files: `scia/evals/graders.py` (`check_citations`), `tests/test_chart_citations.
 
 The paid-run numbers above were graded before this amendment. They stay as they are until a new run.
 
+## Amendment 3 (2026-12-09): one fixed form for count lines, in the skill
+
+**Paid run after amendment 2.** Claude Haiku 5.5, agent version 5, k=1, eval run `e8ee90e0` (2026-12-09 04:37 UTC, commit `88ce063`): **5 of 6**, $0.0055. Physician B failed `cites_record` again, at recent visits line 3. The model wrote the count line in a new wording that amendment 2's list doesn't cover: "The record has only two visits, so there is no third one to list."
+
+**The Developer's choice (2026-12-09):** fix the skill, not the grader. Matching each new wording in the grader would keep missing the next one. Instead, skill step 4 now asks for one fixed form, which rule 8a already accepts: "Only two visits are in the record.", with nothing else on that line. The grader is unchanged.
+
+Files: `skills/chart-review/SKILL.md` (step 4), `scia/agent/loop.py` (`AGENT_VERSION` 5 to 6: skill files are not hashed, so the bump starts a new configuration in the report).
+
+Check: `uv run pytest`, `run_evals.py --known-fail`, the fake chart-review run, then a paid `--suite chart_review` run by the Developer at agent version 6.
+
+**Paid run at agent version 6.** Claude Haiku 5.5, k=2, eval run `cd3d11ea` (2026-12-09 04:46 UTC, commit `db9fc02`, this branch): **11 of 12**, $0.0118. Physician B passed 2 of 2: the count line now comes in the fixed form. The one failure is physician A, 1 of 2, and not on citations: the answer hit the 1,024-token output cap (`max_tokens` in `config/models.yaml`) and was cut off before "Pending results", so it failed `answer_contains` and `answer_contains_any`. Physician A has the longest record of the five. Raising the cap is a model-config change, for the Developer to decide.
+
 ## Out of scope
 
 - A results tool or results data; any change to `config/rules.yaml`.

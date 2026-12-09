@@ -10,8 +10,8 @@ Steps for a pre-visit chart review of the picked patient. This skill holds steps
    - **Active problems**: diagnoses with no stop date. Put a diagnosis that has a stop date under "Resolved" on one line, with its dates.
    - **Current medications**: medications with no stop date. Put one that has stopped under "Recently stopped", with its stop date.
    - **Pending results**: SCIA has no tool for lab or imaging results. Say "No results are available to SCIA, so pending results can't be checked here." Never guess a result.
-3. Cite a source on every line, in brackets: the tool and the record's date, for example "[get_visits, 2026-09-02]".
-4. If a tool returns no rows, write "None in the record" under that heading, citing the tool.
+3. Cite a source on every line except the count line in step 4, in brackets: the tool and the record's date, for example "[get_visits, 2026-09-02]".
+4. If a tool returns no rows, write "None in the record" under that heading, citing the tool. If it returns fewer rows than a section asks for, list them, then write one line in exactly this form: "Only two visits are in the record." Put nothing else on that line: no reason, no date, no other fact.
 5. If a tool's result says deny, write under that heading that you can't share it and name who can, as the system prompt says. Don't fill the section from another tool.
 6. End with one line: "Sources:" and the tools you called.
 7. Report what the record says. Give no advice, no ranking and no diagnosis of your own.
