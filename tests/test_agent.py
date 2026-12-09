@@ -298,10 +298,11 @@ def test_refusal_line_covers_both_cases_and_asks_for_exact_role_words(rules):
     assert "no hint of the value" in prompt
 
 
-def test_agent_version_is_5():
+def test_agent_version_is_6():
     # Untrusted-text spec: the prompt and the tool message change, so the version moves on.
     # Scope spec S2 made it 4; P09 (chart-review spec) lists a skill in the prompt: 5.
-    assert AGENT_VERSION == "5"
+    # Chart-review amendment 3 fixes the count line's form in the skill: 6.
+    assert AGENT_VERSION == "6"
 
 
 @pytest.mark.parametrize("role", ROLES)
