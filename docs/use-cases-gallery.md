@@ -71,3 +71,19 @@ At agent version 6 (run `cd3d11ea`, Claude Haiku 5.5, 2026-12-09, k = 2): physic
 The trend panel shows, per run, the share of answerable chart-review trials that passed every grader: 2 of 3 in each run at agent version 5, then 5 of 6 at agent version 6. The grey band is the 95% range: with this few trials it is wide, so this is a direction, not a proven gain.
 
 ![Eval report trend: chart-review answerable pass-all at 0.67 for three runs, then 0.83 at agent version 6](images/evals/chart-review-trend.jpg)
+
+## The triage workflow in Temporal
+
+The chat agent answers one question at a time. The overnight surgical triage is different: a nightly job reviews each case, waits for a hospitalist, reminds and escalates, and must not lose or repeat a step if a worker dies. It runs as [Temporal](https://temporal.io/) workflows ([triage spec](specs/scm-triage-workflow.md), code in `scia/triage/`). Temporal's own Web UI runs in the cluster; to open it, run `kubectl --context colima port-forward -n scia-infra svc/temporal 8233:8233` and go to http://localhost:8233.
+
+These screenshots are from the drill runs of 2026-12-08 on k3s on the Developer's Mac. Case IDs are synthetic.
+
+The workflow list: one `NightlyTriageWorkflow` per night, which starts one `CaseTriageWorkflow` per case. The `AgentTriageWorkflow` rows come from the B4 prototype ([prototypes/b4-agent-framework](../prototypes/b4-agent-framework/)).
+
+![Temporal Web UI, workflow list: 53 workflows, 51 completed and 2 failed; a nightly triage workflow and its per-case workflows](images/temporal/workflows.jpg)
+
+One case, on the Timeline tab. Each green row is a step (an Activity): `load_case`, `llm_triage`, `llm_parse`, `check_output`, `write_result`, then `notify` the hospitalist. The orange bars are timers: the workflow waits for a review. With none, it sends a reminder, waits, escalates to the lead hospitalist, waits again, and at the deadline `record_close` marks the case not reviewed. This drill ran the waits in seconds. If a worker stopped partway, Temporal would resume from the last finished step, not start the case again.
+
+The Input and Result boxes look like gibberish on purpose: SCIA's codec encrypts every payload before it reaches Temporal, so Temporal's history holds no readable patient text ([ADR-017](adr/017-idempotency-and-payload-codec.md)). `scripts/decode_history.py` decrypts a saved history locally, with the codec key.
+
+![Temporal Web UI, one case's timeline: load_case through notify, then three timers with a reminder and an escalation, then record_close](images/temporal/case.jpg)
