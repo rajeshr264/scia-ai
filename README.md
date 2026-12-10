@@ -198,6 +198,7 @@ The web app never runs with the guard off. Only the evaluation harness can turn 
 | [docs/lessons.md](docs/lessons.md) | Eleven lessons for anyone building evals for an AI agent |
 | [docs/demo.md](docs/demo.md) | The clinical harness, and the ten-minute demo script |
 | [docs/talk-track.md](docs/talk-track.md) | The words to say in the demo talk |
+| [docs/bugs-and-features.md](docs/bugs-and-features.md) | What to do when you see a bug or get a feature request: working with Claude Code, prototyping, specs and test-first changes |
 | [docs/helper-scripts.md](docs/helper-scripts.md) | Every helper script in `scripts/`: running SCIA on k3s (`sciactl.py`), the evals, the triage drills, and the repo checks |
 | [docs/running-evals.md](docs/running-evals.md) | Set-up, every command, reading the report, and what to do when you change the model, prompt or rules |
 | [docs/evals-guide.md](docs/evals-guide.md) | The evals guide: terms, the math, watch-outs, exercises and hands-on labs |
@@ -226,6 +227,8 @@ What ages first: model names and prices in `config/models.yaml`, then the number
 ## Contributing
 
 This is a demo and training repo with one maintainer. Pull requests are welcome as feedback and are not merged: see [Feedback wanted](#feedback-wanted). You are free to fork it. Details: [CONTRIBUTING.md](CONTRIBUTING.md). Security problems: [SECURITY.md](SECURITY.md).
+
+How a bug or a feature request is handled here, from the first conversation with Claude Code through prototyping, a spec, failing tests and a pull request: [docs/bugs-and-features.md](docs/bugs-and-features.md).
 
 ## Licence
 
