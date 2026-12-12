@@ -90,7 +90,7 @@ Claude built option (b), a careful plain worker on a Postgres job table, and ran
 - **Pinning:** option (b) failed the deploy-while-waiting scenario, because it has no version pinning.
 - **Code:** option (b) needs 475 lines of its own engine and worker code; Temporal needs 317.
 
-The provisional default stays **Temporal**. This note is a proposal for the Developer's review, not a decision.
+The Developer chose **Temporal** on 2026-12-08 (recorded in #26) and confirmed it on 2026-12-10.
 
 ### Update, 2026-12-08: bake-off B4 measured (fake model)
 

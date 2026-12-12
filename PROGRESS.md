@@ -46,12 +46,12 @@ All merged into `main` on 2026-12-08, in order; CI on `main` passes after #28.
 
 ## Awaiting Developer decision
 - Chart-review spec amendment 1 (the `cites_record` grader), #26.
-- ADR-009 status line: the Developer marked it Decided (M5 prompt); the edit to the file is left to the Developer. ADR-020 stays Proposed until B3's paid run.
 - The Hadoop story for `docs/learn/01-why-scia-exists.md`, and a sourced figure for Assumption A4 in `06` if wanted (#27).
 - The tutor check, run by hand: `docs/learn/tutor-check.md` (#27).
 - Chart review, rule 8: keep counting an uncited line that only counts rows ("only two visits are in the record") as a fact line, or exempt it. It fails `chart-review-physician-b` with the real model ([spec](docs/specs/chart-review.md)).
 - ADR-020: B3's paid runs are in; its status is the Developer's call.
 - Already decided on 2026-12-08 and recorded in #26: memos B1 (Temporal), B4 (own LiteLLM Activities), B3 provisionally (rules first); cost-tracking rules 7 to 11; the chart-review spec; no codec key rotation (a gap in `docs/learn/10`).
+- B1 confirmed by the Developer on 2026-12-10: ADR-009 reads Decided, and its 2026-12-08 note and the B1 memo's status line now record the decision (#46).
 
 ## Handoff (plan Part F)
 

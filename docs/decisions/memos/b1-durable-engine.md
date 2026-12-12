@@ -1,6 +1,5 @@
 # Should triage run on a durable engine (Temporal) or on a careful plain worker with a Postgres job table?
-Status: Awaiting Developer decision
-Provisional default: (a) Temporal, used by later phases until decided
+Status: Decided by the Developer on 2026-12-08: (a) Temporal (recorded in #26). Status line updated 2026-12-10, when the Developer confirmed the choice.
 
 Bake-off B1 of the [durable workflows plan](../../plans/durable-workflows.md) (P08). Decision records: [ADR-009](../../adr/009-temporal.md) and [ADR-019](../../adr/019-simulation-and-faults.md). Written by Claude on 2026-12-08.
 
