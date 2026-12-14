@@ -1,0 +1,80 @@
+# T2 answer key: 15 questions, each with one right note ID in SimSUM notes 0-499.
+# Approved by the Developer on 2026-12-14. Spec: docs/specs/rag-basic.md
+# type: own_words (reuses the note's words), other_words (same idea, other words), any.
+# phrase: the words in the note that answer it; code counted 0 other notes with it.
+
+- id: 1
+  type: own_words
+  question: Which patient speculates their cough is related to changes in climate or airline travel conditions?
+  note_id: 227
+  phrase: changes in climate or airline travel conditions
+- id: 2
+  type: own_words
+  question: Which patient is an avid runner with dyspnea exclusively during exercise?
+  note_id: 378
+  phrase: avid runner
+- id: 3
+  type: own_words
+  question: Which asthma patient with nocturnal dyspnea says the albuterol inhaler sometimes provides incomplete relief?
+  note_id: 126
+  phrase: sometimes provides incomplete relief
+- id: 4
+  type: own_words
+  question: Which patient's itchy skin rash became more pronounced after gardening?
+  note_id: 413
+  phrase: became more pronounced after gardening
+- id: 5
+  type: own_words
+  question: Whose food diary suggests possible triggers might include dairy and high-fat meals?
+  note_id: 429
+  phrase: Food diary suggests possible triggers might include dairy and high-fat meals
+- id: 6
+  type: other_words
+  question: Whose fever comes and goes but climbs every night toward bedtime, along with a stuffy, runny nose?
+  note_id: 488
+  phrase: consistently spikes towards the late evening
+- id: 7
+  type: other_words
+  question: Whose sharp pain at the front of the chest gets worse when breathing in hard and eases if they keep still?
+  note_id: 231
+  phrase: alleviating somewhat by remaining still
+- id: 8
+  type: other_words
+  question: Which smoker lights up as soon as they get out of bed, which makes their early-day cough worse?
+  note_id: 136
+  phrase: smoking immediately upon waking
+- id: 9
+  type: other_words
+  question: Whose long-standing low back ache flared up from doing yard work around the house?
+  note_id: 7
+  phrase: exacerbated recently by physical activity related to landscaping at home
+- id: 10
+  type: other_words
+  question: Who has had to pass water as often as once an hour during the past seven days?
+  note_id: 45
+  phrase: frequent urination over the last week, sometimes every hour
+- id: 11
+  type: any
+  question: Which feverish patient, sweating heavily, had a temperature of 102.5°F on exam?
+  note_id: 82
+  phrase: 102.5°F
+- id: 12
+  type: any
+  question: Which patient with a low-grade fever for three days measured 100.8°F at the visit?
+  note_id: 217
+  phrase: 100.8°F
+- id: 13
+  type: any
+  question: Which smoker of 1 pack per day for 10 years has mild shortness of breath on exertion?
+  note_id: 474
+  phrase: 1 pack per day for the last 10 years
+- id: 14
+  type: any
+  question: Which patient with a gurgling cough has smoked 15 cigarettes a day for 20 years?
+  note_id: 464
+  phrase: 15 cigarettes per day for the past 20 years
+- id: 15
+  type: any
+  question: Who wanted their skin checked because of new moles that appeared in the last six months?
+  note_id: 426
+  phrase: a few new moles noticed in the past 6 months
